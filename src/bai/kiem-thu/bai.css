@@ -1,9 +1,38 @@
-.kt9 .bai-mau ol {font-size:.92em;line-height:1.48}
-.kt9 .bai-mau li {list-style:decimal;margin-bottom:.22em}
-.kt9 .bai-mau:not(:has(> :first-child:not(ol)))::before {content:'Viết vào bài thi';display:block;font-weight:600;color:var(--xanh);font-size:.82em}
-.kt9.bang-ca .so-sanh :is(td,th){padding:.32em .65em;font-size:.93em}
+.kt-luong { display:flex; align-items:stretch; gap:12px }
+.kt-luong-muc { flex:1; display:flex; align-items:stretch; gap:12px; min-width:0 }
+.kt-luong-mui { align-self:center; color:var(--xanh); font-weight:700; flex:none }
+.kt-the {
+  flex:1; display:flex; flex-direction:column; justify-content:flex-start; gap:8px;
+  padding:16px 18px; background:var(--card); border:1px solid var(--edge);
+  border-top:3px solid var(--xanh); border-radius:var(--r2); box-shadow:var(--lift);
+}
+.kt-the strong { color:var(--ink); font-size:.96em }
+.kt-the div { color:var(--ink-2); font-size:.88em; line-height:1.45 }
 
-.kt9.mau-26h1-i-3 svg {width:84%!important}
-.kt9.mau-26h1-i-3 .bai-mau {font-size:.88em;margin:0;padding:0}
-.kt9:is(.ho-tro,.he-thong,.giao-dien,.chap-nhan,.tai,.bien,.tdd) p {margin-block:.45em}
-.kt9 .hoi {margin-top:.5em}
+.kt-doi-chieu { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch }
+.kt-doi-chieu section {
+  display:flex; flex-direction:column; gap:8px; padding:18px 22px;
+  background:var(--card); border:1px solid var(--edge); border-radius:var(--r2); box-shadow:var(--lift);
+}
+.kt-doi-chieu h3 { color:var(--xanh); font-size:1em }
+.kt-doi-chieu p { color:var(--ink-2); font-size:.92em }
+
+.kt-hai-cot { display:grid; grid-template-columns:1.08fr .92fr; gap:24px; align-items:start }
+.kt-danh-gia {
+  padding:16px 22px; background:var(--card); border:1px solid var(--edge);
+  border-radius:var(--r2); box-shadow:var(--lift); color:var(--ink-2);
+}
+.kt-danh-gia section + section { margin-top:14px; padding-top:14px; border-top:1px solid var(--line) }
+
+.kt-ghi-chu-vi { font-size:.86em; color:var(--ink-2); margin-bottom:10px }
+.kt-bang-ca .so-sanh :is(td,th) { padding:7px 14px; font-size:.84em }
+.kt-chu-v-mau { display:flex; flex-direction:column; gap:8px; width:100% }
+.kt-chu-v-mau .so-do { width:100% }
+.kt-chu-v-mau .bai-mau { font-size:.86em; line-height:1.45 }
+.kt-chu-v-mau .bai-mau li { padding:5px 0 5px .35em }
+.kt-chu-v-mau .nhan-bai-mau { margin-bottom:4px }
+
+@media(max-width:900px) {
+  .kt-luong, .kt-doi-chieu, .kt-hai-cot { flex-direction:column; grid-template-columns:1fr }
+  .kt-luong-mui { display:none }
+}
