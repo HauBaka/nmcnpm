@@ -11,7 +11,12 @@
 
 .noi-dung:has(.ld-luoi) > .so-do > svg[viewBox],
 .noi-dung:has(.ld-cot) > .so-do > svg[viewBox] {
-  max-height: 244px;
+  max-height: 236px;
+}
+
+.noi-dung:has(.ld-luoi) > .so-do > svg[viewBox="0 0 960 384"],
+.noi-dung:has(.ld-cot) > .so-do > svg[viewBox="0 0 960 384"] {
+  max-height: 324px;
 }
 
 .ld-luoi {
