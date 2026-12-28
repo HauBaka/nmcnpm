@@ -2,6 +2,7 @@ import './luyen-de.css'
 import { moDauSlides } from './mo-dau'
 import { de26h1Slides } from './de-26h1'
 import { de25h1Slides } from './de-25h1'
+import { de24h1Slides } from './de-24h1'
 
 export default {
   id: 'luyen-de',
@@ -12,5 +13,6 @@ export default {
     ...moDauSlides,
     ...de26h1Slides,
     ...de25h1Slides,
+    ...de24h1Slides,
   ],
 }
