@@ -85,7 +85,7 @@ export const de22h3bSlides = [
               <strong>Hay mất điểm:</strong> Nhầm 3 hệ thống con (Web, Mobile, Server) thành 3 actor thay vì vẽ đúng 3 vai trò người dùng và 2 dịch vụ bên thứ ba.
             </div>
             <div className="ld-scb">
-              <strong>Đối chiếu SCB:</strong> Giống hệt SCB (Khách hàng, Chủ sân, Admin bên trái; OpenStreetMap, Brevo bên phải). Lưu ý: bản nháp AR 4.1 của SCB từng đặt Brevo bên trái — vào phòng thi luôn đặt dịch vụ ngoài sang phải.
+              <strong>Đối chiếu SCB:</strong> Giống hệt SCB (Khách hàng, Chủ sân, Admin bên trái; OpenStreetMap, Brevo bên phải). Bản nháp AR 4.1 của SCB từng đặt Brevo bên trái, nhưng vào phòng thi luôn đặt dịch vụ ngoài sang phải.
             </div>
           </div>
         </Buoc>

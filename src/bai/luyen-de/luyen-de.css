@@ -383,6 +383,51 @@
   font-size: 0.9em;
 }
 
+/* Chỗ trống tự điền ở phần Tự đánh giá */
+.ld-dien {
+  border: 1px dashed var(--xanh);
+  background: var(--field);
+  border-radius: var(--r);
+  padding: 8px 12px;
+  margin-top: 8px;
+  font-size: 0.94em;
+  color: var(--ink);
+}
+
+/* Danh sách tự kiểm trước khi đi thi */
+.ld-kiem {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ld-kiem li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  padding: 8px 12px;
+  font-size: 0.86em;
+  line-height: 1.38;
+}
+
+.ld-kiem a {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--xanh);
+  border: 1px solid var(--xanh);
+  background: var(--nen-nut);
+  border-radius: var(--r);
+  padding: 3px 9px;
+  text-decoration: none;
+}
+
 @media (max-width: 1000px) {
   .ld-luoi {
     grid-template-columns: 1fr;
