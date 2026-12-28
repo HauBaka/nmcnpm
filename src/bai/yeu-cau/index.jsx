@@ -175,7 +175,7 @@ export default {
           { tu: 'goc', den: 'ng', tuCanh: 'duoi', denCanh: 'tren', b: 3 },
         ]} />
         <Buoc n={3}>
-          <Nho>Ở SCB: tải dưới 3s là <Thi>sản phẩm</Thi>, dùng FastAPI và sao lưu 23h là <Thi>tổ chức</Thi>, ghi nguồn OpenStreetMap là <Thi>bên ngoài</Thi>.</Nho>
+          <Nho>Ở SCB: tải trang dưới 3 giây là <Thi>sản phẩm</Thi>, mỗi PR phải có một người duyệt và vượt qua CI trước khi gộp là <Thi>tổ chức</Thi>, ghi nguồn OpenStreetMap là <Thi>bên ngoài</Thi>.</Nho>
         </Buoc>
       </>,
     },
@@ -189,7 +189,7 @@ export default {
         <p className="yc-gon">Viết "dễ dùng" hay "nhanh" thì không kiểm thử được. Mỗi thuộc tính chất lượng phải gắn một thước đo cụ thể.</p>
         <div className="yc-bang">
           <SoSanh cot={['Thuộc tính', 'Thước đo cụ thể', 'Ví dụ áp dụng']} hang={[
-            ['Tốc độ (Speed)', 'Giao dịch/giây, thời gian phản hồi', '95% lượt tải trang tìm sân dưới 3 giây.'],
+            ['Tốc độ (Speed)', 'Giao dịch/giây, thời gian phản hồi', '95% lượt tải trang tìm sân và lịch trống mất tối đa 3 giây trên mạng 4G với 50 cơ sở. API đọc phản hồi dưới 1 giây ở 95% yêu cầu với 20 người đồng thời.'],
             ['Kích thước (Size)', 'Dung lượng MB, GB lưu trữ', 'Lưu 20.000 đơn trong gói 20 GB.'],
             { b: 2, o: ['Dễ dùng (Ease of use)', 'Thời gian đào tạo, số lỗi/giờ', 'Bác sĩ dùng hết chức năng sau 4 giờ đào tạo, tối đa 2 lỗi/giờ.'] },
             { b: 2, o: ['Độ tin cậy (Reliability)', 'Xác suất ngừng, độ sẵn sàng', 'Ngừng có kế hoạch tối đa 1 giờ/tuần.'] },
@@ -236,7 +236,7 @@ export default {
             <div className="yc-hang yc-buoc">
               <span className="yc-mo-ho">Hệ thống phản hồi nhanh khi người dùng tìm kiếm.</span>
               <span className="yc-mui">→</span>
-              <span className="yc-do">95% lượt tìm sân trả kết quả trong tối đa 2 giây với 50 cơ sở.</span>
+              <span className="yc-do">95% lượt tải trang tìm sân và lịch trống mất tối đa 3 giây trên mạng 4G với 50 cơ sở; API đọc phản hồi dưới 1 giây ở 95% yêu cầu với 20 người đồng thời.</span>
             </div>
           </Buoc>
         </div>
@@ -248,14 +248,14 @@ export default {
       nguon: 'Bài 4, trang 12–24',
       noiDung: <>
         <HoiNhanh
-          hoi='Câu nào sau đây là một yêu cầu phi chức năng viết ĐẠT chuẩn kiểm thử được?'
+          hoi='Câu nào là yêu cầu phi chức năng về hiệu năng có thể kiểm thử?'
           luaChon={[
             'A. Hệ thống phải chạy thật nhanh và bảo mật cao.',
             'B. Khách hàng có thể hủy đơn đặt sân trước giờ chơi.',
             'C. 95% yêu cầu đặt sân phản hồi dưới 2 giây với 20 người dùng đồng thời.',
             'D. Dữ liệu thuế phải lưu tối thiểu 10 năm theo Luật Kế toán.',
           ]}
-          dapAn='Đáp án C. Câu A là NFR nhưng mơ hồ, không đo được. Câu B là yêu cầu chức năng (FR). Câu D là yêu cầu bên ngoài về pháp lý (hoặc miền ứng dụng), còn câu C là NFR hiệu năng có con số rõ ràng để kiểm thử.'
+          dapAn='Đáp án C. Câu A nói về hiệu năng nhưng mơ hồ, không đo được. Câu B là yêu cầu chức năng (FR). Câu D là yêu cầu bên ngoài về pháp lý, không phải hiệu năng. Câu C là NFR về hiệu năng có con số rõ ràng để kiểm thử.'
         />
       </>,
     },
@@ -303,20 +303,59 @@ export default {
     },
     {
       id: 'bai-mau-fr-nfr',
-      ten: 'Liệt kê yêu cầu chức năng và phi chức năng theo vai trò',
-      tomTat: 'Cách liệt kê FR theo vai trò và NFR khi đề hỏi đóng vai BA',
+      ten: 'Liệt kê ít nhất 7 FR và 3 NFR cho ứng dụng hội họp trực tuyến',
+      tomTat: 'Liệt kê 7 FR và 3 NFR cho ứng dụng hội họp trực tuyến',
       nguon: 'Bài 4, trang 12–24 · Bổ sung',
-      thi: thiFr,
+      thi: ['23h1/II.1a'],
       buoc: 2,
       noiDung: <>
-        <p className="yc-gon">Đề 23h1/II.1a (hội họp trực tuyến: 7 FR + 3 NFR) và 24h1/II.1a (ngân hàng số) đòi hỏi gom nhóm rõ theo từng vai trò.</p>
+        <BaiMau>
+          <div className="yc-hai">
+            <div>
+              <h3>7 yêu cầu chức năng (FR)</h3>
+              <ol className="yc-ol">
+                <li><Thi>Đăng nhập, quản lý tài khoản</Thi> (người tổ chức và tham gia).</li>
+                <li><Thi>Tạo phòng, sinh mã mời</Thi>, lên lịch họp định kỳ (tổ chức).</li>
+                <li><Thi>Duyệt phòng chờ</Thi> và cấp quyền đồng chủ trì (tổ chức).</li>
+                <li><Thi>Tắt micro, mời người vi phạm ra</Thi>, khóa phòng (tổ chức).</li>
+                <li><Thi>Ghi hình cuộc họp</Thi> và tải tệp lưu trữ (tổ chức).</li>
+                <li><Thi>Vào phòng bằng mã</Thi>, bật/tắt mic, camera, giơ tay (tham gia).</li>
+                <li><Thi>Chia sẻ màn hình, nhắn tin</Thi> và gửi tệp trong phòng (tham gia).</li>
+              </ol>
+            </div>
+            <Buoc n={2}>
+              <div>
+                <h3>3 yêu cầu phi chức năng (NFR)</h3>
+                <ol className="yc-ol" start={8}>
+                  <li><Thi>Hiệu năng</Thi>: Độ trễ âm thanh và hình ảnh dưới 300 ms với phòng 100 người đồng thời.</li>
+                  <li><Thi>Bảo mật</Thi>: Mã hóa đầu cuối luồng gọi, mật khẩu phòng băm an toàn, khóa sau 5 lần sai.</li>
+                  <li><Thi>Khả chuyển &amp; sẵn sàng</Thi>: Chạy trên 2 bản mới nhất của Chrome, Edge, Safari, di động; sẵn sàng tối thiểu 99,9%/tháng.</li>
+                </ol>
+              </div>
+            </Buoc>
+          </div>
+        </BaiMau>
+      </>,
+    },
+    {
+      id: 'bai-mau-fr-ngan-hang',
+      ten: 'Đóng vai BA, liệt kê các tính năng chính của ứng dụng ngân hàng số',
+      tomTat: 'Liệt kê các tính năng chính của ngân hàng số (vai trò người dùng)',
+      nguon: 'Bài 4, trang 12–16 · Bổ sung',
+      thi: ['24h1/II.1a'],
+      buoc: 2,
+      noiDung: <>
+        <p className="yc-gon">Đề 24h1/II.1a hỏi các tính năng chính của ứng dụng ngân hàng số ở vai trò khách hàng cá nhân.</p>
         <Buoc n={2}>
           <BaiMau>
             <ol className="yc-ol">
-              <li><Thi>Nhóm tài khoản (mọi vai trò)</Thi>: Đăng ký, đăng nhập, xác thực 2 lớp, đổi mật khẩu và quản lý hồ sơ cá nhân.</li>
-              <li><Thi>Vai trò chính 1 (Người tổ chức họp)</Thi>: Tạo phòng và sinh mã mời; lên lịch họp định kỳ; duyệt người vào; bật/tắt mic hoặc mời người vi phạm ra; ghi hình và tải biên bản.</li>
-              <li><Thi>Vai trò chính 2 (Người tham gia)</Thi>: Vào phòng bằng mã/đường dẫn; bật/tắt micro, camera; chia sẻ màn hình; nhắn tin trong phòng và giơ tay phát biểu.</li>
-              <li><Thi>Nhóm phi chức năng (có số đo)</Thi>: Độ trễ âm thanh/hình ảnh dưới 300 ms với phòng 100 người; mã hóa đầu cuối luồng gọi; chạy ổn định trên Chrome, Edge, Safari mới nhất và di động.</li>
+              <li><Thi>Đăng nhập và xác thực</Thi>: Đăng ký, đăng nhập bằng mật khẩu hoặc sinh trắc học, đổi mật khẩu và xác thực OTP cho giao dịch.</li>
+              <li><Thi>Xem số dư và lịch sử giao dịch</Thi>: Tra cứu số dư các tài khoản thanh toán, lọc và xuất sao kê giao dịch theo thời gian.</li>
+              <li><Thi>Chuyển tiền</Thi>: Chuyển tiền nội bộ hoặc liên ngân hàng 24/7 theo số tài khoản, số thẻ hoặc danh bạ đã lưu.</li>
+              <li><Thi>Thanh toán QR</Thi>: Quét mã QR tại điểm bán hoặc chọn ảnh QR từ máy để thanh toán nhanh.</li>
+              <li><Thi>Thanh toán hóa đơn</Thi>: Nạp tiền điện thoại, thanh toán điện, nước, internet và lưu mẫu hóa đơn định kỳ.</li>
+              <li><Thi>Quản lý thẻ</Thi>: Xem thông tin thẻ, khóa hoặc mở khóa thẻ tạm thời, đổi PIN và đặt hạn mức chi tiêu.</li>
+              <li><Thi>Tiết kiệm và thông báo</Thi>: Mở hoặc tất toán sổ tiết kiệm trực tuyến và nhận thông báo biến động số dư tức thời.</li>
             </ol>
           </BaiMau>
         </Buoc>
@@ -356,24 +395,45 @@ export default {
     },
     {
       id: 'dac-ta-cau-truc-bang',
-      ten: 'Form chuẩn, User Story và bảng quyết định khóa chặt sự mơ hồ',
-      nguon: 'Bài 4, trang 31–35 · Quản lý yêu cầu, trang 8',
+      ten: 'Form chuẩn và User Story giúp viết yêu cầu bớt mơ hồ',
+      nguon: 'Bài 4, trang 31–33 · Quản lý yêu cầu, trang 8',
       buoc: 3,
       noiDung: <>
-        <p className="yc-gon">Form chuẩn (như máy bơm insulin) cố định 7 mục: hàm, đầu vào/nguồn, đầu ra/đích, dữ liệu phụ, hành động, tiền/hậu điều kiện và hiệu ứng phụ.</p>
+        <p>Khi ngôn ngữ tự nhiên chưa đủ chặt, kỹ sư dùng biểu mẫu cố định (structured specification) để mọi yêu cầu đi theo đúng một khung.</p>
         <Buoc n={2}>
-          <ViDu ten="User Story">
-            "Là [Vai trò], tôi muốn [làm gì] để [lợi ích]." SCB: Là khách hàng, tôi muốn xem trước tổng tiền và cọc để kiểm tra trước khi đặt.
-          </ViDu>
+          <div className="yc-luoi2 yc-buoc">
+            <div className="yc-o">
+              <strong>7 mục của Form chuẩn (máy bơm insulin)</strong>
+              Gồm: Tên hàm, Mô tả, Đầu vào và nguồn, Đầu ra và đích, Dữ liệu phụ cần dùng, Hành động cần làm, Tiền điều kiện, Hậu điều kiện và Hiệu ứng phụ.
+            </div>
+            <div className="yc-o">
+              <strong>User Story (Agile)</strong>
+              Mẫu: "Là [Vai trò], tôi muốn [làm gì] để [lợi ích]." Ví dụ SCB: Là khách hàng, tôi muốn xem trước tổng tiền và cọc để kiểm tra trước khi đặt.
+            </div>
+          </div>
         </Buoc>
         <Buoc n={3}>
-          <div className="yc-bang">
-            <SoSanh cot={['Bảng quyết định QĐ5 SCB (nhiều nhánh điều kiện)', 'Hành động của hệ thống']} hang={[
-              ['Hủy trước giờ chơi từ 24 giờ trở lên', 'Hoàn 80% tiền cọc về ví khách, 20% về ví chủ sân.'],
-              ['Hủy từ 12 giờ đến dưới 24 giờ', 'Hoàn 50% tiền cọc về ví khách, 50% về ví chủ sân.'],
-              ['Hủy dưới 12 giờ trước giờ chơi', 'Hoàn 0%, chuyển 100% tiền cọc về ví chủ sân.'],
-            ]} />
-          </div>
+          <Nho>Form chuẩn hợp với hệ thống có logic tính toán chặt; User Story hợp với nhóm Agile trao đổi nhanh với khách hàng.</Nho>
+        </Buoc>
+      </>,
+    },
+    {
+      id: 'bang-quyet-dinh',
+      ten: 'Bảng quyết định tách rõ từng nhánh điều kiện và công thức tính',
+      nguon: 'Bài 4, trang 33–35 · SCB QĐ5',
+      buoc: 3,
+      noiDung: <>
+        <div className="yc-bang">
+          <SoSanh cot={['Điều kiện (QĐ5 hoàn cọc SCB)', 'Hành động của hệ thống']} hang={[
+            ['Hủy trước giờ chơi từ 24 giờ trở lên', 'Hoàn 80% tiền cọc về ví khách, 20% về ví chủ sân.'],
+            { b: 2, o: ['Hủy từ 12 giờ đến dưới 24 giờ', 'Hoàn 50% tiền cọc về ví khách, 50% về ví chủ sân.'] },
+            { b: 2, o: ['Hủy dưới 12 giờ trước giờ chơi', 'Hoàn 0%, chuyển 100% tiền cọc về ví chủ sân.'] },
+          ]} />
+        </div>
+        <Buoc n={3}>
+          <ViDu ten="Công thức tính liều máy bơm insulin (Bài 4, trang 33–35)">
+            Đường huyết giảm, ổn định hoặc tăng chậm dần thì CompDose bằng 0. Nếu tăng đều hoặc nhanh dần thì làm tròn (r2 − r1)/4; kết quả làm tròn bằng 0 thì dùng MinimumDose.
+          </ViDu>
         </Buoc>
       </>,
     },
@@ -493,18 +553,18 @@ export default {
       nguon: 'Bài 4, trang 49–55 · Quản lý yêu cầu, trang 9',
       buoc: 3,
       noiDung: <>
-        <p className="yc-gon">Khách hàng dễ góp ý khi nhìn thấy tình huống thực tế (story, scenario) hơn là đọc đặc tả khô khan.</p>
-        <SoDo w={920} h={148} ten="Từ User Story sang Scenario và Use Case" nut={{
-          st: { x: 16, y: 12, w: 260, h: 124, ten: 'User Story', phu: 'Thu ngân quét QR MoMo để khách đỡ chờ' },
-          sc: { x: 332, y: 12, w: 268, h: 124, ten: 'Scenario (5 phần)', phu: 'Ban đầu, luồng chính, trục trặc, đồng thời, kết thúc', loai: 'nhan', b: 2 },
-          uc: { x: 656, y: 12, w: 248, h: 124, ten: 'Use Case (UML)', phu: 'Vẽ actor và tương tác (Bài 5)', b: 3 },
+        <p className="yc-gon">Khách hàng dễ góp ý khi nhìn tình huống thực tế (story, scenario) hơn là đọc đặc tả khô khan.</p>
+        <SoDo w={920} h={156} ten="Từ User Story sang Scenario và Use Case" nut={{
+          st: { x: 8, y: 16, w: 228, h: 124, ten: 'User Story', phu: 'Thu ngân tạo QR MoMo, khách quét' },
+          sc: { x: 356, y: 16, w: 228, h: 124, ten: 'Scenario (5 phần)', phu: 'Ban đầu, luồng chính, trục trặc, đồng thời, kết thúc', loai: 'nhan', b: 2 },
+          uc: { x: 704, y: 16, w: 208, h: 124, ten: 'Use Case (UML)', phu: 'Vẽ actor và tương tác (Bài 5)', b: 3 },
         }} noi={[
           { tu: 'st', den: 'sc', nhan: 'Cấu trúc hóa', chay: true, b: 2 },
           { tu: 'sc', den: 'uc', nhan: 'Mô hình hóa', chay: true, b: 3 },
         ]} />
         <Buoc n={2}>
-          <ViDu ten="Kịch bản QR MoMo (và iLearn tải ảnh)">
-            Tiền điều kiện: POS chờ thanh toán. Luồng chính: chọn MoMo, hiện QR, khách quét, xác nhận trong 3 giây, in hóa đơn. Ngoại lệ: quá 60 giây báo hết hạn; mất mạng chuyển tiền mặt.
+          <ViDu ten="Kịch bản QR MoMo và iLearn tải ảnh">
+            MoMo: POS chờ thanh toán, thu ngân tạo QR, khách quét và xác nhận trong 3 giây rồi in hóa đơn (quá 60 giây báo hết hạn, mất mạng chuyển tiền mặt). Với iLearn: người dùng tải ảnh, hệ thống báo người duyệt, xử lý trùng tên và đặt ảnh ở trạng thái chờ duyệt.
           </ViDu>
         </Buoc>
       </>,
@@ -528,11 +588,11 @@ export default {
     },
     {
       id: 'tham-dinh-tieu-chi',
-      ten: 'Thẩm định yêu cầu sớm để tránh trả giá gấp 100 lần sau bàn giao',
+      ten: 'Thẩm định yêu cầu sớm vì sửa sau bàn giao có thể tốn gấp 100 lần',
       nguon: 'Bài 4, trang 57–58',
       buoc: 3,
       noiDung: <>
-        <p className="yc-gon">Thẩm định yêu cầu (validation) kiểm tra bộ yêu cầu có đúng nhu cầu khách hàng không. Sửa lỗi yêu cầu sau bàn giao tốn gấp 100 lần sửa lỗi lập trình.</p>
+        <p className="yc-gon">Thẩm định yêu cầu (validation) kiểm tra bộ yêu cầu có đúng nhu cầu khách hàng không. Sửa lỗi yêu cầu sau bàn giao có thể tốn gấp 100 lần sửa lỗi cài đặt.</p>
         <BieuDoChiPhiSuaLoi />
         <Buoc n={3}>
           <div className="yc-chip yc-buoc">
@@ -652,7 +712,7 @@ export default {
           </div>
           <div className="yc-o">
             <strong>4. Quy trình RE là vòng lặp</strong>
-            Khả thi → Thu thập → Phân tích &amp; SRS → Thẩm định (sửa muộn tốn gấp 100 lần) → Quản trị thay đổi có lần vết.
+            Khả thi → Thu thập → Phân tích &amp; SRS → Thẩm định (sửa muộn có thể tốn gấp 100 lần) → Quản trị thay đổi có lần vết.
           </div>
         </div>
         <Nho>Sang Bài 5, bạn chuyển yêu cầu chữ thành sơ đồ Use Case, đặc tả Use Case và Class Diagram.</Nho>

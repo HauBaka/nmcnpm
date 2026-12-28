@@ -249,23 +249,23 @@ export default {
       thi: thiUseCase,
       buoc: 3,
       noiDung: <>
-        <SoDo w={920} h={216} ten="Ba quan hệ include, extend và kế thừa trong Use Case" nut={{
-          a1: { x: 16, y: 8, w: 224, h: 56, ten: 'Đặt sân và giữ chỗ', loai: 'usecase' },
-          b1: { x: 368, y: 8, w: 196, h: 56, ten: 'Xem trước tiền', loai: 'usecase' },
-          c1: { x: 604, y: 8, w: 300, h: 56, ten: 'Bắt buộc: đặt sân luôn gọi xem tiền' },
-          a2: { x: 16, y: 80, w: 224, h: 56, ten: 'Đặt cọc 30%', loai: 'usecase', b: 2 },
-          b2: { x: 368, y: 80, w: 196, h: 56, ten: 'Mở bài ghép đội', loai: 'usecase', b: 2 },
-          c2: { x: 604, y: 80, w: 300, h: 56, ten: 'Tùy chọn: ghép đội mở rộng đặt cọc', b: 2 },
-          a3: { x: 16, y: 152, w: 224, h: 52, ten: 'Chủ sân', b: 3 },
-          b3: { x: 368, y: 152, w: 196, h: 52, ten: 'Khách hàng', loai: 'nhan', b: 3 },
-          c3: { x: 604, y: 152, w: 300, h: 52, ten: 'Kế thừa: chủ sân dùng như khách', b: 3 },
+        <SoDo w={920} h={228} ten="Ba quan hệ include, extend và kế thừa trong Use Case" nut={{
+          a1: { x: 8, y: 12, w: 212, h: 56, ten: 'Đặt sân và giữ chỗ', loai: 'usecase' },
+          b1: { x: 364, y: 12, w: 196, h: 56, ten: 'Xem trước tiền', loai: 'usecase' },
+          c1: { x: 584, y: 12, w: 328, h: 56, ten: 'Bắt buộc: đặt sân luôn gọi xem tiền' },
+          a2: { x: 8, y: 84, w: 212, h: 56, ten: 'Đặt cọc 30%', loai: 'usecase', b: 2 },
+          b2: { x: 364, y: 84, w: 196, h: 56, ten: 'Mở bài ghép đội', loai: 'usecase', b: 2 },
+          c2: { x: 584, y: 84, w: 328, h: 56, ten: 'Tùy chọn: ghép đội mở rộng đặt cọc', b: 2 },
+          a3: { x: 8, y: 156, w: 212, h: 60, ten: 'Khách hàng / Chủ sân', b: 3 },
+          b3: { x: 364, y: 156, w: 196, h: 60, ten: 'Người dùng đã đăng nhập', loai: 'nhan', b: 3 },
+          c3: { x: 584, y: 156, w: 328, h: 60, ten: 'Cùng kế thừa; mỗi vai trò thêm quyền riêng', b: 3 },
         }} noi={[
           { tu: 'a1', den: 'b1', kieu: 'phuThuoc', nhan: '<<include>>' },
           { tu: 'b2', den: 'a2', kieu: 'phuThuoc', nhan: '<<extend>>', b: 2 },
           { tu: 'a3', den: 'b3', kieu: 'keThua', b: 3 },
         ]} />
         <Buoc n={3}>
-          <Nho>Mẹo nhớ: <Thi>include</Thi> bắn từ ca chính sang ca bị gọi (bắt buộc); <Thi>extend</Thi> bắn từ ca phụ về ca chính (tùy chọn); <Thi>kế thừa</Thi> bắn tam giác rỗng từ con về cha.</Nho>
+          <Nho>Khách hàng và Chủ sân cùng kế thừa Người dùng đã đăng nhập, mỗi vai trò có thêm chức năng riêng. Mẹo nhớ: <Thi>include</Thi> bắn từ ca chính sang ca bị gọi; <Thi>extend</Thi> bắn từ ca phụ về ca chính.</Nho>
         </Buoc>
       </>,
     },
@@ -298,6 +298,9 @@ export default {
             </div>
           </Buoc>
         </div>
+        <Buoc n={2}>
+          <Nho>Lời giải từng đề ở bài <a href="#/luyen-de">Luyện đề</a>.</Nho>
+        </Buoc>
       </>,
     },
     {
@@ -306,14 +309,14 @@ export default {
       nguon: 'Bài 5, trang 19–22',
       noiDung: <>
         <HoiNhanh
-          hoi='Trong ứng dụng sổ tay điện tử (đề 25h1), khi người dùng "Tạo sổ tay" thì hệ thống LUÔN tự động "Tóm tắt bằng LLM". Còn sau khi "Hỏi đáp", người dùng CÓ THỂ chọn "Chia sẻ phản hồi". Cặp quan hệ nào vẽ ĐÚNG?'
+          hoi='Trong ứng dụng sổ tay điện tử (đề 25h1), khi người dùng "Tạo sổ tay" thì hệ thống LUÔN tự động "Tóm tắt bằng LLM". Còn người dùng CÓ THỂ "Chia sẻ phản hồi đã lưu" khi "Xem lại phản hồi đã lưu". Cặp quan hệ nào vẽ ĐÚNG?'
           luaChon={[
-            'A. Tạo sổ tay --<<include>>--> Tóm tắt bằng LLM; Chia sẻ phản hồi --<<extend>>--> Hỏi đáp.',
-            'B. Tóm tắt bằng LLM --<<include>>--> Tạo sổ tay; Hỏi đáp --<<extend>>--> Chia sẻ phản hồi.',
-            'C. Tạo sổ tay --<<extend>>--> Tóm tắt bằng LLM; Hỏi đáp --<<include>>--> Chia sẻ phản hồi.',
+            'A. Tạo sổ tay --<<include>>--> Tóm tắt bằng LLM; Chia sẻ phản hồi đã lưu --<<extend>>--> Xem lại phản hồi đã lưu.',
+            'B. Tóm tắt bằng LLM --<<include>>--> Tạo sổ tay; Xem lại phản hồi đã lưu --<<extend>>--> Chia sẻ phản hồi đã lưu.',
+            'C. Tạo sổ tay --<<extend>>--> Tóm tắt bằng LLM; Xem lại phản hồi đã lưu --<<include>>--> Chia sẻ phản hồi đã lưu.',
             'D. Nối thẳng bằng đường liền hai chiều là đủ.',
           ]}
-          dapAn='Đáp án A. "Tạo sổ tay" luôn cần "Tóm tắt bằng LLM" nên bắn <<include>> sang "Tóm tắt bằng LLM". "Chia sẻ phản hồi" là phần mở rộng tùy chọn nên bắn <<extend>> ngược về "Hỏi đáp".'
+          dapAn='Đáp án A. "Tạo sổ tay" luôn cần "Tóm tắt bằng LLM" nên bắn <<include>> sang "Tóm tắt bằng LLM". "Chia sẻ phản hồi đã lưu" là phần mở rộng tùy chọn khi xem lại phản hồi đã lưu nên bắn <<extend>> ngược về "Xem lại phản hồi đã lưu".'
         />
       </>,
     },
@@ -326,18 +329,25 @@ export default {
       noiDung: <>
         <div className="mh-dacta">
           <div className="mh-khung">
-            <h3>Đầu mục &amp; Điều kiện (ATM Withdraw Cash)</h3>
-            <p><strong>Tên &amp; Mô tả:</strong> Withdraw Cash. Khách rút tiền mặt từ tài khoản qua ATM.</p>
+            <h3>Đầu mục &amp; Điều kiện (Withdraw Cash)</h3>
+            <p><strong>Tên &amp; Mô tả:</strong> Withdraw Cash. Khách rút tiền mặt từ tài khoản qua máy ATM.</p>
             <p><strong>Actors:</strong> Bank Customer, ATM, Bank.</p>
             <p><strong>Tiền điều kiện:</strong> ATM nối mạng ngân hàng; khách có thẻ hợp lệ đang hoạt động.</p>
-            <p><strong>Hậu điều kiện:</strong> Thành công: khách nhận tiền, tài khoản bị trừ. Thất bại: trả thẻ, không trừ tiền.</p>
+            <p><strong>Hậu điều kiện:</strong> Thành công: khách nhận tiền mặt, tài khoản bị trừ tương ứng. Thất bại: máy trả thẻ, số dư tài khoản không đổi.</p>
           </div>
           <Buoc n={2}>
             <div className="mh-khung mh-buoc">
-              <h3>Luồng chính &amp; Luồng thay thế</h3>
-              <p><strong>Luồng chính (Basic Flow):</strong> Đưa thẻ → ATM xác thực thẻ với Bank → hỏi PIN → nhập PIN → Bank duyệt → chọn Rút tiền và số tiền → kiểm số dư, hạn mức, tiền máy → trừ tiền, trả thẻ, nhả tiền → khách nhận.</p>
+              <h3>Luồng chính (Basic Flow)</h3>
+              <ol className="mh-ol">
+                <li>Khách đưa thẻ vào khe đọc; ATM xác thực thẻ với Bank.</li>
+                <li>ATM yêu cầu nhập PIN; khách nhập và Bank xác thực.</li>
+                <li>Khách chọn Rút tiền và nhập số tiền muốn rút.</li>
+                <li>ATM kiểm tra số dư tài khoản, hạn mức và lượng tiền trong máy.</li>
+                <li>Bank trừ tiền; ATM trả thẻ, nhả tiền mặt và in biên lai nếu chọn.</li>
+                <li>Khách nhận thẻ và tiền mặt, kết thúc phiên.</li>
+              </ol>
               <Buoc n={3}>
-                <p className="mh-buoc"><strong>Luồng thay thế / Ngoại lệ:</strong> Thẻ lỗi (báo lỗi, trả thẻ); Sai PIN (thử lại rồi khóa thẻ); Không đủ số dư; Máy hết tiền; Quên lấy thẻ/tiền (cảnh báo rồi thu hồi).</p>
+                <p className="mh-buoc mh-alt"><strong>Luồng thay thế:</strong> 1a. Thẻ lỗi → báo lỗi, trả thẻ. 2a. Sai PIN → cho thử lại hoặc khóa thẻ. 4a. Thiếu số dư hoặc máy hết tiền → từ chối. 6a. Quên lấy thẻ/tiền → cảnh báo rồi thu hồi.</p>
               </Buoc>
             </div>
           </Buoc>
@@ -354,24 +364,24 @@ export default {
         <div className="mh-dacta">
           <div className="mh-khung">
             <h3>U014: Đặt sân và giữ chỗ</h3>
-            <p><strong>Mô tả:</strong> Khách tạo đơn cho một hoặc nhiều khung giờ; giữ chỗ tối đa 10 phút chờ cọc.</p>
+            <p><strong>Mô tả:</strong> Khách tạo đơn cho một hoặc nhiều khung giờ. Hạn giữ chỗ là thời điểm sớm hơn giữa lúc đặt cộng 10 phút và giờ bắt đầu chơi.</p>
             <p><strong>Actors:</strong> Khách hàng.</p>
             <p><strong>Tiền điều kiện:</strong> Đã đăng nhập; đã chọn ít nhất 1 khung giờ.</p>
-            <p><strong>Hậu điều kiện:</strong> Thành công: đơn Chờ đặt cọc kèm hạn 10 phút, chưa trừ ví. Thất bại: không tạo đơn, không giữ giờ, ví không đổi.</p>
+            <p><strong>Hậu điều kiện:</strong> Thành công: đơn ở trạng thái Chờ đặt cọc kèm hạn giữ chỗ, chưa trừ ví. Thất bại: không tạo đơn, không giữ giờ, ví không đổi.</p>
           </div>
           <Buoc n={2}>
             <div className="mh-khung mh-buoc">
               <h3>Luồng chính (6 bước)</h3>
               <ol className="mh-ol">
-                <li>Khách xem trước tiền rồi bấm đặt sân.</li>
+                <li>Khách xem trước tổng tiền rồi bấm đặt sân.</li>
                 <li>Hệ thống giải phóng đơn giữ chỗ quá hạn trên khung giờ đó.</li>
-                <li>Kiểm tra khung giờ trống, trong giờ mở cửa, chưa qua giờ bắt đầu.</li>
-                <li>Tính tiền và đặt hạn giữ chỗ 10 phút.</li>
+                <li>Kiểm tra khung giờ trống, trong giờ mở cửa và chưa qua giờ bắt đầu.</li>
+                <li>Tính tiền và đặt hạn giữ chỗ là mốc sớm hơn giữa lúc đặt + 10 phút và giờ bắt đầu chơi.</li>
                 <li>Tạo đơn, lưu hệ số và giá tại thời điểm đặt.</li>
-                <li>Trả mã đơn, tiền cọc và hạn giữ chỗ.</li>
+                <li>Trả mã đơn, số tiền cọc và hạn giữ chỗ cho khách.</li>
               </ol>
               <Buoc n={3}>
-                <p className="mh-buoc"><strong>Luồng thay thế:</strong> 3a. Đã có đơn: từ chối. 3b. Quá giờ bắt đầu: từ chối. 3c. Ngoài giờ mở cửa / sân ngưng: từ chối.</p>
+                <p className="mh-buoc mh-alt"><strong>Luồng thay thế:</strong> 3a. Khung giờ đã có đơn → từ chối. 3b. Đã qua giờ bắt đầu → từ chối. 3c. Ngoài giờ mở cửa hoặc sân ngưng hoạt động → từ chối.</p>
               </Buoc>
             </div>
           </Buoc>
@@ -406,11 +416,14 @@ export default {
             <ol className="mh-ol">
               <li><Thi>Tên, Mô tả ngắn và Actors</Thi>: Ghi đúng tên đề, tóm mục đích 1–2 câu, đủ tác nhân chính và hệ thống ngoài (LLM, ngân hàng).</li>
               <li><Thi>Tiền điều kiện (Preconditions)</Thi>: Trạng thái phải có trước khi chạy (đã đăng nhập, đã liên kết tài khoản, có kết nối mạng).</li>
-              <li><Thi>Hậu điều kiện (Postconditions)</Thi>: Tách rõ <Thi>Thành công</Thi> (dữ liệu lưu gì, trạng thái mới) và <Thi>Thất bại</Thi> (dữ liệu và số dư không đổi).</li>
+              <li><Thi>Hậu điều kiện (Postconditions)</Thi>: Tách rõ <Thi>Thành công</Thi> và <Thi>Thất bại</Thi>, nêu trạng thái thực tế của hệ thống sau mỗi kết quả.</li>
               <li><Thi>Luồng chính (Basic Flow)</Thi>: Đánh số 1, 2, 3... theo nhịp "Người dùng làm → Hệ thống kiểm tra và trả kết quả".</li>
-              <li><Thi>Luồng thay thế / Ngoại lệ</Thi>: Gắn đúng số bước rẽ (2a, 3a, 4a...) cho tối thiểu 3 lỗi: nhập sai/thiếu, không đủ điều kiện (hết tiền, trùng lịch), và mất mạng hoặc bấm Hủy.</li>
+              <li><Thi>Luồng thay thế / Ngoại lệ</Thi>: Gắn đúng số bước rẽ (2a, 3a, 4a...) cho các nhánh thay thế phù hợp nghiệp vụ (nhập sai, không đủ điều kiện, hết hạn hoặc hủy).</li>
             </ol>
           </BaiMau>
+        </Buoc>
+        <Buoc n={2}>
+          <Nho>Lời giải từng đề ở bài <a href="#/luyen-de">Luyện đề</a>.</Nho>
         </Buoc>
       </>,
     },
@@ -436,9 +449,9 @@ export default {
       noiDung: <>
         <p className="mh-gon">Mô hình cấu trúc gồm dạng tĩnh (thiết kế) và động (lúc chạy). Mỗi lớp có 3 ngăn: Tên lớp, Thuộc tính, Thao tác.</p>
         <SoDo w={920} h={168} ten="Các lớp cốt lõi đặt sân SCB và bội số" nut={{
-          kh: { x: 16, y: 12, w: 236, h: 144, loai: 'lop', ten: 'KhachHang', thuocTinh: ['- maKhach', '- hoTen'], phuongThuc: ['+ datSan()'] },
-          don: { x: 344, y: 12, w: 236, h: 144, loai: 'lop', ten: 'DonDatSan', thuocTinh: ['- maDon', '- trangThai'], phuongThuc: ['+ huyDon()'], b: 2 },
-          san: { x: 672, y: 12, w: 232, h: 144, loai: 'lop', ten: 'SanCon', thuocTinh: ['- maSan', '- tenSan'], phuongThuc: ['+ conTrong()'], b: 2 },
+          kh: { x: 8, y: 12, w: 204, h: 144, loai: 'lop', ten: 'KhachHang', thuocTinh: ['- maKhach', '- hoTen'], phuongThuc: ['+ datSan()'] },
+          don: { x: 356, y: 12, w: 204, h: 144, loai: 'lop', ten: 'DonDatSan', thuocTinh: ['- maDon', '- trangThai'], phuongThuc: ['+ huyDon()'], b: 2 },
+          san: { x: 704, y: 12, w: 208, h: 144, loai: 'lop', ten: 'SanCon', thuocTinh: ['- maSan', '- tenSan'], phuongThuc: ['+ conTrong()'], b: 2 },
         }} noi={[
           { tu: 'kh', den: 'don', kieu: 'lienKet', soTu: '1', soDen: '0..*', nhan: 'đặt', b: 2 },
           { tu: 'don', den: 'san', kieu: 'lienKet', soTu: '0..*', soDen: '1', nhan: 'thuộc', b: 2 },
@@ -470,7 +483,7 @@ export default {
           { tu: 'don', den: 'kg', kieu: 'hopThanh', soTu: '1', soDen: '1..*', b: 3 },
         ]} />
         <Buoc n={3}>
-          <Nho><Thi>Kế thừa (Generalization)</Thi>: con hưởng thuộc tính, thao tác của cha (Doctor → Hospital doctor). <Thi>Kết tập (Aggregation)</Thi>: thoi rỗng, tách ra vẫn sống. <Thi>Hợp thành (Composition)</Thi>: thoi đặc, xóa cha mất con.</Nho>
+          <Nho><Thi>Kế thừa (Generalization)</Thi>: con hưởng thuộc tính, thao tác của cha (Hospital doctor → Doctor, tam giác rỗng hướng về lớp cha Doctor). <Thi>Kết tập (Aggregation)</Thi>: thoi rỗng, tách ra vẫn sống. <Thi>Hợp thành (Composition)</Thi>: thoi đặc, xóa cha mất con.</Nho>
         </Buoc>
       </>,
     },
@@ -490,6 +503,9 @@ export default {
             { b: 3, o: ['Bội số', 'Ghi hai đầu: 1, 0..1, 1..*, 0..*.', 'Chân quạ (crow foot) hoặc 1-1, 1-N, N-N.'] },
           ]} />
         </div>
+        <Buoc n={3}>
+          <Nho>Lời giải từng đề ở bài <a href="#/luyen-de">Luyện đề</a>.</Nho>
+        </Buoc>
       </>,
     },
     {
@@ -544,23 +560,23 @@ export default {
     },
     {
       id: 'bieu-do-trang-thai',
-      ten: 'Biểu đồ trạng thái theo dõi vòng đời đối tượng qua từng sự kiện',
+      ten: 'Biểu đồ trạng thái theo dõi phản ứng của hệ thống qua từng sự kiện',
       nguon: 'Bài 5, trang 47–51 · SCB QĐ7',
       buoc: 3,
       noiDung: <>
-        <p className="mh-gon">Mỗi nút là một trạng thái, mỗi mũi tên là sự kiện chuyển đổi (kèm hành động <strong>do:</strong> hoặc <strong>exit:</strong>).</p>
-        <SoDo w={920} h={196} ten="Vòng đời trạng thái của một Đơn đặt sân SCB" nut={{
-          st: { x: 16, y: 32, w: 24, h: 24, loai: 'batdau' },
-          cho: { x: 84, y: 8, w: 188, h: 64, ten: 'Chờ đặt cọc', phu: 'do: giữ chỗ 10p' },
-          coc: { x: 372, y: 8, w: 188, h: 64, ten: 'Đã đặt cọc', loai: 'nhan', phu: 'Khóa khung giờ', b: 2 },
-          xong: { x: 660, y: 8, w: 172, h: 64, ten: 'Hoàn tất', phu: 'Kết toán ví', b: 2 },
-          huy: { x: 372, y: 124, w: 188, h: 60, ten: 'Đã hủy', phu: 'Nhả khung giờ', b: 3 },
-          en: { x: 876, y: 84, w: 28, h: 28, loai: 'ketthuc', b: 3 },
+        <p className="mh-gon">Ghi <strong>do</strong> và <strong>exit</strong> trong trạng thái. Trên cung chuyển ghi sự kiện, điều kiện gác và hành động chuyển nếu có.</p>
+        <SoDo w={920} h={228} ten="Vòng đời trạng thái của một Đơn đặt sân SCB" nut={{
+          st: { x: 8, y: 40, w: 24, h: 24, loai: 'batdau' },
+          cho: { x: 56, y: 12, w: 196, h: 80, ten: 'Chờ đặt cọc', phu: 'do: giữ chỗ đến hạn' },
+          coc: { x: 376, y: 16, w: 176, h: 72, ten: 'Đã đặt cọc', loai: 'nhan', phu: 'Khóa khung giờ', b: 2 },
+          xong: { x: 688, y: 16, w: 156, h: 72, ten: 'Hoàn tất', phu: 'Kết toán ví', b: 2 },
+          huy: { x: 376, y: 152, w: 176, h: 68, ten: 'Đã hủy', phu: 'Nhả khung giờ', b: 3 },
+          en: { x: 880, y: 100, w: 28, h: 28, loai: 'ketthuc', b: 3 },
         }} noi={[
           { tu: 'st', den: 'cho' },
           { tu: 'cho', den: 'coc', nhan: 'Đặt cọc 30%', chay: true, b: 2 },
           { tu: 'coc', den: 'xong', nhan: 'Xác nhận xong', chay: true, b: 2 },
-          { tu: 'cho', den: 'huy', tuCanh: 'duoi', denCanh: 'trai', nhan: 'Quá 10p', b: 3 },
+          { tu: 'cho', den: 'huy', tuCanh: 'duoi', denCanh: 'trai', nhan: 'Quá hạn', b: 3 },
           { tu: 'coc', den: 'huy', tuCanh: 'duoi', denCanh: 'tren', nhan: 'Khách hủy', b: 3 },
           { tu: 'xong', den: 'en', b: 3 },
           { tu: 'huy', den: 'en', b: 3 },
@@ -576,11 +592,11 @@ export default {
       nguon: 'Mô hình hóa, trang 7 · Bổ sung',
       buoc: 2,
       noiDung: <>
-        <p className="mh-gon">Phân biệt bằng câu hỏi: bạn đang vẽ <strong>quy trình làm việc</strong> hay <strong>vòng đời một đối tượng</strong>?</p>
+        <p className="mh-gon">Phân biệt bằng câu hỏi: bạn đang vẽ <strong>quy trình làm việc</strong> hay <strong>phản ứng với sự kiện và trạng thái</strong>?</p>
         <div className="mh-bang">
           <SoSanh cot={['Điểm so sánh', 'Activity Diagram', 'State Machine Diagram']} hang={[
-            ['Trọng tâm', 'Chuỗi hành động trong quy trình (qua nhiều vai trò).', 'Trạng thái rời rạc của ĐÚNG MỘT đối tượng.'],
-            ['Đẩy đi tiếp', 'Xong hành động trước thì sang bước sau.', 'Đứng yên đến khi có SỰ KIỆN xảy ra.'],
+            ['Trọng tâm', 'Chuỗi hành động trong quy trình (qua nhiều vai trò).', 'Cách một đối tượng hoặc cả hệ thống phản ứng với sự kiện bên trong và bên ngoài.'],
+            ['Đẩy đi tiếp', 'Xong hành động trước thì sang bước sau.', 'Đứng yên ở trạng thái hiện tại đến khi có sự kiện kích hoạt.'],
             { b: 2, o: ['Ví dụ SCB', 'Chọn giờ → kiểm trống → giữ chỗ → cọc.', 'Đơn đặt sân: Chờ cọc → Đã cọc → Hoàn tất / Hủy.'] },
             { b: 2, o: ['Ví dụ đề 26h1', 'Quy trình tiếp nhận và xác minh khiếu nại.', 'Hồ sơ: Chờ xử lí → Đã tiếp nhận → Đang xác minh → Hoàn tất.'] },
           ]} />
@@ -612,7 +628,7 @@ export default {
         <div className="mh-luoi2">
           <div className="mh-o">
             <strong>1. Use Case Diagram (7/8 đề)</strong>
-            4 bước: Actor (kể cả hệ thống ngoài) → Use Case (động từ) → Ranh giới → include/extend/kế thừa. Tránh vẽ nút bấm và ngược mũi tên.
+            Trình tự: chốt ranh giới, tìm tác nhân, xác định và đặc tả use case, dựng kịch bản rồi nối các quan hệ. Tránh vẽ nút bấm và ngược mũi tên.
           </div>
           <div className="mh-o">
             <strong>2. Đặc tả Use Case (7/8 đề)</strong>
@@ -623,8 +639,8 @@ export default {
             Gạch danh từ tìm lớp; ghi bội số 2 đầu; phân biệt Kế thừa (tam giác rỗng), Kết tập (thoi rỗng), Hợp thành (thoi đặc). ERD không có phương thức.
           </div>
           <div className="mh-o">
-            <strong>4. Toàn cảnh UML và C4</strong>
-            5 biểu đồ UML (Use Case, Activity, Sequence, Class, State) + 4 mức C4 (Context, Container, Component, Code). Container C4 không phải Docker.
+            <strong>4. Toàn cảnh UML, C4 và bài tập</strong>
+            5 biểu đồ UML + 4 mức C4 (Container C4 không phải Docker). Bài tập cuối bài: vẽ sơ đồ use case của đồ án, đặc tả hai use case quan trọng nhất rồi vẽ biểu đồ tuần tự cho từng use case.
           </div>
         </div>
         <Nho>Sang Bài 6, bạn phóng to mức Container và Component để chọn kiến trúc phần mềm.</Nho>
