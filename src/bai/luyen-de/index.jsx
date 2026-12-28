@@ -1,0 +1,12 @@
+import './luyen-de.css'
+import { moDauSlides } from './mo-dau'
+
+export default {
+  id: 'luyen-de',
+  so: 11,
+  ten: 'Luyện đề',
+  tomTat: 'Cấu trúc đề 90 phút và lời giải gợi ý phần thực hành của các đề thật.',
+  slides: [
+    ...moDauSlides,
+  ],
+}
