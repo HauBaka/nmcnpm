@@ -1,0 +1,182 @@
+// Đề thi cuối kỳ các năm, chép lại từ ảnh chụp đề. Mã câu dùng ở slide: '<mã đề>/<câu>', ví dụ '23h1/I.2a'.
+
+export const CHU_DE = {
+  'so-sanh-quy-trinh': 'Truyền thống và linh hoạt',
+  'quy-trinh': 'Mô hình quy trình',
+  'scrum-xp': 'Agile, Scrum, XP, TDD',
+  'v-model': 'V-Model',
+  'pha-kiem-thu': 'Kiểm thử: mục đích, các pha, phân loại',
+  'vai-tro': 'Vai trò, công việc, thành phẩm',
+  'ke-hoach': 'Lập kế hoạch dự án',
+  'yeu-cau': 'Liệt kê yêu cầu, yêu cầu phi chức năng',
+  'use-case': 'Sơ đồ use case',
+  'dac-ta': 'Đặc tả use case',
+  'lop-erd': 'Class diagram, ERD',
+  'kien-truc': 'Kiến trúc phần mềm',
+  'giao-dien': 'Thiết kế giao diện',
+  'test-case': 'Viết test case',
+  'tu-danh-gia': 'Tự đánh giá đồ án',
+}
+
+const SO_TAY = [
+  'Trong thời đại công nghệ phát triển vượt bậc, các hệ thống chatbot dựa trên mô hình ngôn ngữ lớn (LLM) ngày càng quan trọng trong việc hỗ trợ con người xử lý và khám phá thông tin. Là trưởng nhóm phát triển, bạn cần xây dựng một ứng dụng trên nền tảng Web cho phép người dùng quản lý nguồn tri thức, tài liệu liên quan dưới dạng một sổ tay điện tử (notebook) và truy vấn thông tin trên sổ tay này. Người dùng cũng có thể mời bạn bè đóng góp tài liệu và truy vấn từ sổ tay của mình.',
+  'Để bắt đầu, người dùng tạo tài khoản, đăng nhập và tạo mới một sổ tay. Đầu tiên phải cung cấp tên gọi cho sổ tay, sau đó lần lượt cung cấp các nguồn tri thức: địa chỉ web, địa chỉ video YouTube, tài liệu pdf, doc từ máy tính, hoặc một đoạn văn bản. Khi hoàn tất, ứng dụng tự động kết nối hệ thống LLM của Google để tóm tắt nhanh nội dung các nguồn và lưu tóm tắt vào sổ tay.',
+  'Người dùng truy cập từng sổ tay để hỏi đáp, tìm kiếm câu trả lời qua một giao diện chat đơn giản. Với mỗi câu hỏi, ứng dụng tra cứu trong các nguồn tri thức và tạo phản hồi phù hợp. Người dùng có thể đánh giá phản hồi hoặc lưu lại để dùng về sau. Phản hồi đã lưu có thể loại bỏ hoặc chia sẻ với bạn bè qua mạng xã hội.',
+  'Người dùng có thể mời bạn bè cùng tham gia. Người được mời nhận yêu cầu xác nhận trong thời hạn 3 ngày. Sau khi xác nhận, họ có thể bổ sung nguồn tri thức, hỏi đáp, đánh giá, lưu trữ phản hồi, và có thể rời khỏi sổ tay bất kỳ lúc nào.',
+  'Chủ nhân sổ tay có thể loại bỏ nguồn tri thức không phù hợp, loại bỏ thành viên, và xem thống kê về việc đóng góp cũng như khai thác thông tin của các thành viên.',
+]
+
+export const DE_THI = [
+  {
+    ma: '26h1', ten: 'HK1 2025-2026', ghiChu: 'Đề ghi lại theo trí nhớ của sinh viên, không chắc đúng từng chữ',
+    tinhHuong: { ten: 'Phần mềm chấm điểm hành vi', moTa: [
+      'Xây dựng phần mềm chấm điểm hành vi. Các thành viên phải đăng ký và xác thực. Thang điểm A, B, C, D, mỗi thang có quyền lợi và hạn chế riêng.',
+      'Thành viên có thể bổ sung hành vi tích cực kèm minh chứng để được cộng điểm. Có hệ thống giám sát vi phạm và trừ điểm.',
+      'Thành viên bị trừ điểm có thể khiếu nại trong 30 ngày. Bộ phận xử lí khiếu nại tiếp nhận và xử lí hồ sơ với 4 trạng thái: Chờ xử lí, Đã tiếp nhận, Đang xác minh, Hoàn tất.',
+    ] },
+    cau: [
+      { cau: 'I.1', chuDe: 'scrum-xp', noiDung: 'Hãy nêu 4 nguyên tắc trong XP và đặc điểm.' },
+      { cau: 'I.2', chuDe: 'scrum-xp', noiDung: 'Nêu đặc trưng, điểm mạnh, điểm yếu của test-driven development.' },
+      { cau: 'I.3', chuDe: 'v-model', noiDung: 'Vẽ sơ đồ V-Model và nêu ngắn gọn các đặc điểm của nó.' },
+      { cau: 'I.4', chuDe: 'pha-kiem-thu', noiDung: 'Phân biệt performance testing và stress testing.' },
+      { cau: 'II.1', chuDe: 'use-case', noiDung: 'Vẽ use case diagram.' },
+      { cau: 'II.2', chuDe: 'dac-ta', noiDung: 'Viết đặc tả cho chức năng "Hành vi tích cực".' },
+      { cau: 'II.3', chuDe: 'kien-truc', noiDung: 'Vẽ component diagram và mô tả các thành phần.' },
+      { cau: 'II.4a', chuDe: 'test-case', noiDung: 'Cho 2 test case của chức năng "Khiếu nại".' },
+      { cau: 'II.4b', chuDe: 'giao-dien', noiDung: 'Thiết kế giao diện cho chức năng khiếu nại.' },
+      { cau: 'III.1', chuDe: 'tu-danh-gia', noiDung: 'Đồ án nhóm em có sử dụng AI Agent hay không? Nếu chưa, hãy đề xuất ý tưởng tích hợp AI Agent vào đồ án.' },
+      { cau: 'III.2', chuDe: 'tu-danh-gia', noiDung: 'AI ngày càng làm tốt việc coding cơ bản. Với vai trò Junior Dev, theo em cần chuyển sang kỹ năng nào?' },
+      { cau: 'III.3', chuDe: 'tu-danh-gia', noiDung: 'Nêu nhiệm vụ tư duy mà AI hiện tại gặp khó khăn.' },
+    ],
+  },
+  {
+    ma: '25h1', ten: 'HK1 2024-2025', ghiChu: 'Thi ngày 08/01/2025, lớp đại trà',
+    tinhHuong: { ten: 'Ứng dụng hỗ trợ tổ chức và khám phá tri thức', moTa: SO_TAY },
+    cau: [
+      { cau: 'I.1a', chuDe: 'vai-tro', noiDung: 'Liệt kê các công việc mà trưởng dự án (Project Manager) phải thực hiện trong quá trình phát triển phần mềm.' },
+      { cau: 'I.1b', chuDe: 'vai-tro', noiDung: 'Liệt kê các thành phẩm (artifact) được tạo ra bởi trưởng dự án trong quá trình phát triển phần mềm.' },
+      { cau: 'I.2a', chuDe: 'kien-truc', noiDung: 'Các yêu cầu phi chức năng ảnh hưởng như thế nào đến việc thiết kế kiến trúc của một phần mềm? Nêu ít nhất 02 ví dụ.' },
+      { cau: 'I.2b', chuDe: 'kien-truc', noiDung: 'Trình bày đặc điểm, ưu khuyết điểm của kiến trúc phân tầng (Layered Architecture). Nêu ít nhất 02 tình huống nên áp dụng.' },
+      { cau: 'II.1', diem: 1.5, chuDe: 'ke-hoach', noiDung: 'Lập kế hoạch nhân sự, thời gian, chi phí để hoàn thành ứng dụng theo mô tả.' },
+      { cau: 'II.2a', chuDe: 'use-case', noiDung: 'Vẽ sơ đồ use case cho ứng dụng.' },
+      { cau: 'II.2b', chuDe: 'dac-ta', noiDung: 'Viết đặc tả use case "Tạo sổ tay điện tử".' },
+      { cau: 'II.3a', chuDe: 'kien-truc', noiDung: 'Đề xuất và vẽ sơ đồ kiến trúc phần mềm phù hợp cho ứng dụng.' },
+      { cau: 'II.3b', chuDe: 'kien-truc', noiDung: 'Nêu ít nhất 02 lý do giải thích việc lựa chọn kiến trúc nêu trên.' },
+      { cau: 'III.a', chuDe: 'tu-danh-gia', noiDung: 'Trong quá trình thực hiện đồ án môn học, khó khăn lớn nhất mà nhóm bạn gặp phải là gì?' },
+      { cau: 'III.b', chuDe: 'tu-danh-gia', noiDung: 'Giả sử bạn là trưởng nhóm, bạn sẽ giải quyết những khó khăn nêu trên như thế nào?' },
+    ],
+  },
+  {
+    ma: '25h1-tn', ten: 'HK1 2024-2025, lớp Tài năng', ghiChu: 'Thi ngày 08/01/2025, dùng chung tình huống với đề đại trà',
+    tinhHuong: { ten: 'Ứng dụng hỗ trợ tổ chức và khám phá tri thức', moTa: SO_TAY },
+    cau: [
+      { cau: 'I.1a', chuDe: 'quy-trinh', noiDung: 'Liệt kê các công việc chính mà tiến trình phát triển phần mềm nào cũng phải thực hiện.' },
+      { cau: 'I.1b', chuDe: 'quy-trinh', noiDung: 'Nêu những khó khăn, thách thức khi thực hiện từng công việc chính này trên thực tế và cách vượt qua hay giảm bớt.' },
+      { cau: 'I.2a', diem: 1, chuDe: 'kien-truc', noiDung: 'Các yêu cầu phi chức năng ảnh hưởng như thế nào đến việc thiết kế kiến trúc của một phần mềm? Nêu ít nhất 02 ví dụ.' },
+      { cau: 'II.1', diem: 1.5, chuDe: 'giao-dien', noiDung: 'Vẽ phát thảo lại một màn hình giao diện chính của phần mềm trên điện thoại mà bạn thường sử dụng và yêu thích. Phân tích chi tiết các thành phần và chỉ ra những điểm hay trong cách thiết kế.' },
+      { cau: 'II.2a', chuDe: 'use-case', noiDung: 'Vẽ sơ đồ use case cho ứng dụng.' },
+      { cau: 'II.2b', chuDe: 'dac-ta', noiDung: 'Viết đặc tả use case "Tạo sổ tay điện tử".' },
+      { cau: 'II.3a', chuDe: 'kien-truc', noiDung: 'Đề xuất và vẽ sơ đồ kiến trúc phần mềm phù hợp cho ứng dụng.' },
+      { cau: 'II.3b', chuDe: 'kien-truc', noiDung: 'Nêu ít nhất 02 lý do giải thích việc lựa chọn kiến trúc nêu trên.' },
+      { cau: 'III.a', chuDe: 'tu-danh-gia', noiDung: 'Nhóm bạn gồm những thành viên nào? Chủ đề seminar của nhóm là gì? Mỗi thành viên được phân công nhiệm vụ ra sao?' },
+      { cau: 'III.b', chuDe: 'tu-danh-gia', noiDung: 'Trình bày ngắn gọn những điểm quan trọng về chủ đề seminar mà nhóm bạn phụ trách.' },
+    ],
+  },
+  {
+    ma: '24h1', ten: 'HK1 2023-2024', ghiChu: 'Tiêu đề trên đề in nhầm là 2020-2021, ngày thi là 16/01/2024',
+    tinhHuong: { ten: 'Ứng dụng ngân hàng số của ngân hàng X', moTa: [
+      'Sự phổ biến của điện thoại thông minh thúc đẩy các ngân hàng truyền thống xây dựng ứng dụng ngân hàng số trên nền tảng di động (e-mobile banking). Ngân hàng X đặt hàng công ty ABC phát triển một ứng dụng như vậy. Khách hàng của ngân hàng X có thể cài đặt ứng dụng trên thiết bị di động để thực hiện các chức năng cơ bản trên tài khoản của mình.',
+    ] },
+    cau: [
+      { cau: 'I.1a', chuDe: 'so-sanh-quy-trinh', noiDung: 'So sánh ưu khuyết điểm phương pháp phát triển phần mềm truyền thống và phương pháp phát triển phần mềm linh hoạt (agile approach).' },
+      { cau: 'I.1b', chuDe: 'scrum-xp', noiDung: 'Nêu đặc điểm, ưu, nhược điểm của quy trình Scrum.' },
+      { cau: 'I.2a', chuDe: 'v-model', noiDung: 'Mô tả mô hình V-Model trong quá trình phát triển phần mềm.' },
+      { cau: 'I.2b', chuDe: 'pha-kiem-thu', noiDung: 'Liệt kê các pha trong quy trình kiểm thử. Mô tả ngắn gọn mỗi pha.' },
+      { cau: 'II.1a', chuDe: 'yeu-cau', noiDung: 'Đóng vai trò BA, hãy liệt kê tất cả các tính năng chính của một ngân hàng số (ở vai trò người dùng).' },
+      { cau: 'II.1b', chuDe: 'dac-ta', noiDung: 'Viết đặc tả cho yêu cầu "Người dùng có thể thực hiện thanh toán bằng QR code từ ứng dụng ngân hàng số trên thiết bị di động".' },
+      { cau: 'II.1c', chuDe: 'yeu-cau', noiDung: 'Nêu ít nhất 3 yêu cầu phi chức năng liên quan đến ứng dụng ngân hàng số.' },
+      { cau: 'II.2a', chuDe: 'giao-dien', noiDung: 'Thiết kế và viết đặc tả giao diện màn hình chính của người dùng sau khi đã đăng nhập thành công trên thiết bị di động. Lý giải tính hợp lý trong thiết kế.' },
+      { cau: 'II.2b', chuDe: 'test-case', noiDung: 'Viết ít nhất 04 test case quan trọng nhất cho chức năng thanh toán bằng QR code.' },
+      { cau: 'III.a', chuDe: 'tu-danh-gia', noiDung: 'Nêu tên các thành viên và vai trò của từng thành viên trong nhóm đồ án.' },
+      { cau: 'III.b', chuDe: 'tu-danh-gia', noiDung: 'Nêu và mô tả từng thành phẩm mà bạn đã đóng góp trong đồ án của nhóm.' },
+    ],
+  },
+  {
+    ma: '23h2', ten: 'HK2 2022-2023',
+    tinhHuong: { ten: 'Hệ thống thanh toán hợp nhất UPI', moTa: [
+      'Mỗi ngân hàng đều cung cấp ứng dụng riêng, nên người dùng phải cài nhiều ứng dụng ngân hàng khác nhau. UPI (Unified Payments Interface) là hệ thống thanh toán liên ngân hàng theo thời gian thực cho phép gởi/chuyển hoặc yêu cầu nhận tiền. Nhiều tài khoản ngân hàng có thể liên kết với một ứng dụng duy nhất; tiền được gởi hoặc yêu cầu bằng số tài khoản, số điện thoại, hoặc mã QR.',
+      'Khách có thể đăng nhập hệ thống để sử dụng các chức năng thanh toán, và xem thông tin về các dịch vụ mà ứng dụng cung cấp.',
+      'Người dùng (đã đăng nhập) có thể quản lý profile, tài khoản ngân hàng, giao dịch và danh sách người nhận. Họ có thể gởi tiền, yêu cầu nhận tiền, Scan&Pay (quét mã QR và thanh toán), quản lý số PIN, chia sẻ QR.',
+      'Quản trị viên quản lý người dùng hệ thống, xem tất cả giao dịch trong một khoảng thời gian (ngày, tuần, tháng...), và lọc theo tiêu chí (số tiền lớn, số tài khoản, thời gian...).',
+      'Người nhận tiền khởi tạo giao dịch bằng chức năng Yêu cầu nhận tiền: chọn tài khoản liên kết để nhận tiền, số tiền yêu cầu, nội dung giao dịch, rồi ấn nút Tạo yêu cầu. Hệ thống hiển thị lại toàn bộ thông tin để xác nhận hoặc huỷ bỏ. Sau khi xác nhận, một mã QR được tạo ra để người gởi tiền quét bằng Scan&Pay. Sau khi quét, người gởi tiền có thể chọn thanh toán hoặc huỷ bỏ.',
+    ] },
+    cau: [
+      { cau: 'I.1a', chuDe: 'so-sanh-quy-trinh', noiDung: 'Phân biệt quy trình hoạch định sẵn (plan-driven process) và quy trình linh hoạt (agile process).' },
+      { cau: 'I.1b', chuDe: 'quy-trinh', noiDung: 'Chọn một quy trình hoạch định sẵn đã học: mô tả quy trình, nêu ưu nhược điểm và khi nào nên sử dụng.' },
+      { cau: 'I.2', diem: 2, chuDe: 'pha-kiem-thu', noiDung: 'Mục đích của kiểm thử phần mềm là gì? Liệt kê và mô tả các pha trong quy trình kiểm thử phần mềm.' },
+      { cau: 'II.1a', chuDe: 'yeu-cau', noiDung: 'Đưa ra ít nhất 03 yêu cầu phi chức năng.' },
+      { cau: 'II.1b', chuDe: 'use-case', noiDung: 'Vẽ biểu đồ use case cho Hệ thống thanh toán hợp nhất UPI.' },
+      { cau: 'II.1c', chuDe: 'dac-ta', noiDung: 'Viết đặc tả use case cho chức năng "Tạo một yêu cầu nhận tiền".' },
+      { cau: 'II.2', chuDe: 'giao-dien', noiDung: 'Thiết kế giao diện trên thiết bị di động cho phép người nhận tiền "Tạo một yêu cầu nhận tiền".' },
+      { cau: 'II.3', chuDe: 'test-case', noiDung: 'Viết ít nhất 04 test case (tên, mô tả, dữ liệu đầu vào, kết quả mong đợi, các bước kiểm thử) cho chức năng "Tạo một yêu cầu nhận tiền".' },
+      { cau: 'III', chuDe: 'tu-danh-gia', noiDung: 'Liệt kê tên và công việc chính của từng thành viên khác trong nhóm. Mô tả cách làm việc, giao tiếp giữa các thành viên khi thực hiện đồ án.' },
+    ],
+  },
+  {
+    ma: '23h1', ten: 'HK1 2022-2023', ghiChu: 'Thi ngày 05/01/2023',
+    tinhHuong: { ten: 'Ứng dụng hội họp trực tuyến', moTa: [
+      'Sau khi từ bỏ chiến dịch Zero-COVID, mọi sinh hoạt gần như trở về trước dịch, nhưng hội họp trực tuyến lại trở thành một thói quen mới. Chính phủ quyết định xây dựng một ứng dụng hội họp trực tuyến nhằm đáp ứng nhu cầu của người lao động cả nước.',
+    ] },
+    cau: [
+      { cau: 'I.1a', chuDe: 'vai-tro', noiDung: 'Liệt kê các tác vụ (task) mà developer và tester phải thực hiện trong quá trình phát triển phần mềm.' },
+      { cau: 'I.1b', chuDe: 'vai-tro', noiDung: 'Liệt kê các thành phẩm (artifact) được tạo ra bởi developer và tester trong quá trình phát triển phần mềm.' },
+      { cau: 'I.2a', chuDe: 'pha-kiem-thu', noiDung: 'Phân biệt verification và validation trong kiểm thử phần mềm. Vì sao một dự án cần thực hiện cả hai trong suốt quá trình phát triển?' },
+      { cau: 'I.2b', chuDe: 'so-sanh-quy-trinh', noiDung: 'Liệt kê những điểm khác nhau cơ bản giữa quy trình truyền thống (đại diện là Waterfall) và quy trình linh hoạt (đại diện là Scrum).' },
+      { cau: 'II.1a', chuDe: 'yeu-cau', noiDung: 'Đóng vai người tổ chức và người tham gia cuộc họp, liệt kê ít nhất 10 mong muốn đối với ứng dụng: ít nhất 03 phi chức năng (hiệu năng, bảo mật...) và 07 chức năng.' },
+      { cau: 'II.1b', chuDe: 'use-case', noiDung: 'Vẽ sơ đồ use case cho ứng dụng.' },
+      { cau: 'II.1c', chuDe: 'dac-ta', noiDung: 'Viết đặc tả use case cho 01 chức năng quan trọng của ứng dụng.' },
+      { cau: 'II.2a', chuDe: 'lop-erd', noiDung: 'Vẽ sơ đồ mô hình hoá dữ liệu (ERD hoặc Class Diagram) của ứng dụng.' },
+      { cau: 'II.2b', chuDe: 'test-case', noiDung: 'Đóng vai tester, viết ít nhất 05 test case cho 02 chức năng quan trọng (khác chức năng đã chọn ở câu II.1c).' },
+      { cau: 'III.a', chuDe: 'tu-danh-gia', noiDung: 'Trong các vai trò khác nhau của một dự án phần mềm, bạn thích đóng vai trò nào nhất? Tại sao?' },
+      { cau: 'III.b', chuDe: 'tu-danh-gia', noiDung: 'Mô tả lại cách nhóm bạn đã áp dụng kiến thức và kỹ năng của môn học vào quá trình phát triển đồ án.' },
+    ],
+  },
+  {
+    ma: '22h3-a', ten: 'HK3 2021-2022, CLC tiếng Anh', ghiChu: 'Thi ngày 10/08/2022, lớp 20CLC09 và 20CLC11',
+    tinhHuong: { ten: 'Crypto Trading System (CTS)', moTa: [
+      'CTS hỗ trợ người dùng xem thông tin tiền mã hoá và trao đổi (mua, bán, swap) NFT cùng các token khác, qua ứng dụng di động hoặc website.',
+      'Khách (guest) xem thông tin thị trường hiện tại và tìm một token nếu biết ký hiệu. Muốn giao dịch, khách phải đăng nhập, hoặc tạo tài khoản nếu chưa có.',
+      'Người dùng đã đăng nhập xem được thông tin như khách, ngoài ra có thể mua, bán, swap token, kết nối ví, xem phân tích giao dịch và thống kê token mình sở hữu. Trước khi giao dịch phải kết nối ví (MetaMask, WalletConnect...).',
+      'Quản trị viên xác minh KYC, quản lý người dùng, xem thống kê về người dùng và token họ sở hữu.',
+      'Để swap: người dùng nhấn Swap, chọn token From và nhập số lượng, rồi chọn token To. Hệ thống kiểm tra số lượng From có hợp lệ không (số dư trong ví phải lớn hơn hoặc bằng số lượng swap cộng phí giao dịch ước tính), hiển thị số To ước tính theo tỉ giá, cùng Minimum received, Price impact và Liquidity Provider Fee (0,30%).',
+      'Nếu đồng ý, người dùng nhấn Swap. Hệ thống tự chuyển sang ví đã kết nối để ký giao dịch. Nếu thành công, hệ thống hiển thị thông báo về giao dịch và số dư From, To hiện tại trong ví.',
+    ] },
+    cau: [
+      { cau: 'I.1', diem: 1.5, chuDe: 'scrum-xp', noiDung: 'List five main principles of agile methods and give a brief description of each principle. When should we apply this approach?' },
+      { cau: 'I.2', diem: 1.5, chuDe: 'scrum-xp', noiDung: 'Your company closes several offices and lets staff work from home, but software is developed using Scrum. Explain how you could use technology to support Scrum in a distributed environment. What problems are you likely to encounter?' },
+      { cau: 'II.1', diem: 2, chuDe: 'use-case', noiDung: 'Draw a use case diagram that shows the interactions between actors and the system.' },
+      { cau: 'II.2', diem: 2, chuDe: 'dac-ta', noiDung: 'Give the use case specification for the requirement: "The system allows users to swap directly between two types of tokens in an atomic transaction."' },
+      { cau: 'II.3', diem: 2, chuDe: 'giao-dien', noiDung: 'Draw UI screen(s) for the requirement: "A user can use CTS mobile application to swap tokens".' },
+      { cau: 'III', diem: 1, chuDe: 'tu-danh-gia', noiDung: 'List main contributions of each team member (name, task assigned, effort). What is the most challenging problem your team encountered? How did your team solve it? (more than 100 words)' },
+    ],
+  },
+  {
+    ma: '22h3-b', ten: 'HK3 2021-2022, CLC', ghiChu: 'Thi ngày 10/08/2022, lớp 20CLC08 và 20CLC10, được mang một tờ A4 viết tay',
+    tinhHuong: { ten: 'Hotel Booking System', moTa: [
+      'Hệ thống đặt phòng khách sạn gồm ba hệ thống con: back-end Server, front-end Web và front-end Mobile App.',
+      'Web cho chủ khách sạn quảng cáo phòng, cập nhật tình trạng phòng, xem thống kê mức sử dụng và doanh thu. Mobile App cho du khách tìm phòng phù hợp, đặt phòng và thanh toán trực tuyến. Back-end Server cho quản trị viên quản lý hồ sơ chủ khách sạn và du khách.',
+      'Toàn hệ thống dùng dịch vụ bên thứ ba để hiển thị bản đồ và thanh toán trực tuyến.',
+    ] },
+    cau: [
+      { cau: '1a', chuDe: 'v-model', noiDung: 'Describe phases of the V-Model in Software Testing. Why do we call it V-Model?' },
+      { cau: '1b', chuDe: 'quy-trinh', noiDung: 'Identify the main characteristics of Evolutionary models. What kinds of projects are Evolutionary models more suitable for?' },
+      { cau: '2a', chuDe: 'use-case', noiDung: 'Draw Use Case diagram for the whole system.' },
+      { cau: '2b', chuDe: 'lop-erd', noiDung: 'Draw Class diagram to describe domain objects in the system.' },
+      { cau: '2c', chuDe: 'test-case', noiDung: 'Write necessary test cases for the functional requirement "Book hotel rooms".' },
+      { cau: '3', diem: 2, chuDe: 'tu-danh-gia', noiDung: 'Write in English (150 words) to describe three things you have learned from this course.' },
+    ],
+  },
+]
+
+// Tra nhanh một câu theo mã '<mã đề>/<câu>'
+export const CAU_THI = Object.fromEntries(DE_THI.flatMap((d) => d.cau.map((c) => [`${d.ma}/${c.cau}`, { ...c, ma: `${d.ma}/${c.cau}`, de: d }])))
