@@ -1,0 +1,30 @@
+.mh-mo { display:flex; align-items:center; gap:32px }
+.mh-mo>div { display:grid; gap:12px; flex:1 }
+.mh-mo svg { flex:none; max-width:100% }
+.mh-hai { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start }
+.mh-luoi2 { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.mh-luoi3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+.mh-o { background:var(--nhat); padding:10px 14px; border-radius:6px; font-size:.78em; line-height:1.38 }
+.mh-o strong { display:block; color:var(--xanh); margin-bottom:2px }
+.mh-loi { border-left:4px dashed var(--mo) }
+.mh-loi strong { color:currentColor }
+.mh-ol { list-style:decimal; padding-left:1.3em; display:grid; gap:5px; font-size:.74em; line-height:1.36 }
+.mh-ol li { padding-left:4px }
+.mh-dacta { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; font-size:.86em; line-height:1.45; align-items:stretch }
+.mh-khung { background:var(--nhat); padding:16px 20px; border-radius:8px; display:flex; flex-direction:column; gap:10px }
+.mh-khung h3 { font-size:20px; color:var(--xanh); margin-bottom:2px }
+.mh-khung p { margin:0 }
+.mh-khung .mh-ol { font-size:.96em; gap:6px; line-height:1.42 }
+.mh-alt { border-top:1px solid var(--ke); padding-top:8px; margin-top:4px }
+.mh-bang { font-size:.8em }
+.mh-bang .so-sanh td,.mh-bang .so-sanh th { padding:7px 12px }
+.mh-gon { font-size:.84em; line-height:1.38 }
+.mh-buoc { animation:hien .32s ease-out }
+.mh-ve { stroke-dasharray:1; animation:ve .7s ease-out both }
+.mh-buoc-chu { display:flex; gap:8px; flex-wrap:wrap; font-size:.76em }
+.mh-buoc-chu span { padding:3px 10px; border-radius:16px; background:var(--nhat); border:1px solid var(--ke) }
+.mh-buoc-chu .mh-dang { border-color:var(--xanh); color:var(--xanh); font-weight:700 }
+@media(max-width:960px) {
+  .mh-mo { flex-direction:column }
+  .mh-hai,.mh-luoi2,.mh-luoi3,.mh-dacta { grid-template-columns:1fr }
+}
