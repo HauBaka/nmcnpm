@@ -4,6 +4,8 @@ Bài giảng tự học môn Nhập môn Công nghệ phần mềm (HCMUS), làm
 
 Chỗ tô vàng là ý từng ra thi. Mã bên cạnh cho biết đề nào hỏi, ví dụ `25h1 · I.2a`. Bài 11 giải 8 đề cũ.
 
+Xem luôn tại https://nmcnpm.haubaka.xyz
+
 ## Chạy
 
 Cần Node.js 22.12 trở lên.
