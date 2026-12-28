@@ -19,8 +19,8 @@ export function TamGiacDuAn() {
         <rect x="320" y="220" width="152" height="36" rx="6" fill="var(--giay)" stroke="var(--xanh)" strokeWidth="2" />
         <text x="396" y="244" textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor">Chi phí (Cost)</text>
 
-        <circle cx="240" cy="156" r="52" fill="var(--giay)" stroke="var(--cam)" strokeWidth="2.5" />
-        <text x="240" y="152" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--cam)">Chất lượng</text>
+        <circle cx="240" cy="156" r="52" fill="var(--giay)" stroke="var(--xanh)" strokeWidth="2.5" />
+        <text x="240" y="152" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--xanh)">Chất lượng</text>
         <text x="240" y="172" textAnchor="middle" fontSize="13" fill="var(--mo)">(Quality)</text>
 
         {b >= 2 && (
@@ -30,7 +30,7 @@ export function TamGiacDuAn() {
             <text x="20" y="66" fontSize="14" fill="currentColor">• Thời gian cố định: 9 tuần (5 sprint).</text>
             <text x="20" y="94" fontSize="14" fill="currentColor">• Nhân lực cố định: 5 sinh viên.</text>
             <text x="20" y="124" fontSize="14" fill="currentColor">• Khi trễ vì lịch thi, nhóm cắt dần phạm vi:</text>
-            <text x="32" y="148" fontSize="14" fontWeight="700" fill="var(--cam)">Cắt tính năng 5 → rút gọn tính năng 4</text>
+            <text x="32" y="148" fontSize="14" fontWeight="700" fill="var(--xanh)">Cắt tính năng 5 → rút gọn tính năng 4</text>
             <text x="20" y="178" fontSize="14" fill="currentColor">• Giữ nguyên chất lượng luồng đặt – cọc – hủy.</text>
             <text x="20" y="202" fontSize="13" fill="var(--mo)">Ép giữ đủ 3 cạnh sẽ làm sụp chất lượng ở giữa.</text>
           </g>
@@ -43,32 +43,32 @@ export function TamGiacDuAn() {
 export function CoCauChiPhi() {
   const b = useBuoc()
   const khoan = [
-    { ten: '1. Nhân lực', phu: 'Lương dev, QA, PM\n(tính theo man-month)', x: 8, y: 12, w: 224, mau: 'var(--xanh)', chu: 'var(--giay)', buoc: 1 },
-    { ten: '2. Hạ tầng & Phần cứng', phu: 'Cloud (AWS/GCP/Azure)\nDev/Staging/UAT, thiết bị', x: 248, y: 12, w: 224, mau: 'var(--giay)', chu: 'currentColor', buoc: 1 },
-    { ten: '3. Phần mềm & License', phu: 'DB, CDN, SSL, API ngoài\n(Brevo, Map, LLM), CI/CD', x: 488, y: 12, w: 224, mau: 'var(--giay)', chu: 'currentColor', buoc: 2 },
-    { ten: '4. Vận hành & Đào tạo', phu: 'Hỗ trợ triển khai onsite,\nhướng dẫn người dùng', x: 728, y: 12, w: 224, mau: 'var(--giay)', chu: 'currentColor', buoc: 2 },
+    { ten: '1. Nhân lực', phu: 'Lương dev, QA, PM\n(tính theo man-month)', x: 8, y: 12, w: 224, mau: 'var(--nhat)', vien: 'var(--xanh)', chu: 'var(--xanh)', buoc: 1 },
+    { ten: '2. Hạ tầng & Phần cứng', phu: 'Cloud (AWS/GCP/Azure)\nDev/Staging/UAT, thiết bị', x: 248, y: 12, w: 224, mau: 'var(--giay)', vien: 'var(--ke)', chu: 'currentColor', buoc: 1 },
+    { ten: '3. Phần mềm & License', phu: 'DB, CDN, SSL, API ngoài\n(Brevo, Map, LLM), CI/CD', x: 488, y: 12, w: 224, mau: 'var(--giay)', vien: 'var(--ke)', chu: 'currentColor', buoc: 2 },
+    { ten: '4. Vận hành & Đào tạo', phu: 'Hỗ trợ triển khai onsite,\nhướng dẫn người dùng', x: 728, y: 12, w: 224, mau: 'var(--giay)', vien: 'var(--ke)', chu: 'currentColor', buoc: 2 },
   ]
   return (
-    <div className="so-do ql-hinh" role="region" aria-label="Cấu trúc sáu khoản chi phí của dự án phần mềm">
+    <div className="so-do" role="region" aria-label="Cấu trúc sáu khoản chi phí của dự án phần mềm">
       <svg viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Chi phí gồm nhân lực, hạ tầng, bản quyền, vận hành, dự phòng 10 đến 20 phần trăm và bảo hành 10 đến 15 phần trăm">
-        {khoan.map((k, i) => b >= k.buoc && (
+        {khoan.map(k => b >= k.buoc && (
           <g key={k.ten} className="ql-hien" transform={`translate(${k.x} ${k.y})`}>
-            <rect width={k.w} height="92" rx="6" fill={k.mau} stroke="var(--xanh)" strokeWidth="2" />
+            <rect width={k.w} height="92" rx="6" fill={k.mau} stroke={k.vien} strokeWidth="2" />
             <text x={k.w / 2} y="28" textAnchor="middle" fontSize="15" fontWeight="700" fill={k.chu}>{k.ten}</text>
             {k.phu.split('\n').map((s, j) => (
-              <text key={j} x={k.w / 2} y={54 + j * 20} textAnchor="middle" fontSize="13" fill={i === 0 ? 'var(--giay)' : 'var(--mo)'}>{s}</text>
+              <text key={j} x={k.w / 2} y={54 + j * 20} textAnchor="middle" fontSize="13" fill="var(--mo)">{s}</text>
             ))}
           </g>
         ))}
 
         {b >= 3 && (
           <g className="ql-hien">
-            <rect x="8" y="124" width="464" height="84" rx="6" fill="var(--nhat)" stroke="var(--cam)" strokeWidth="2.5" />
-            <text x="240" y="154" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--cam)">5. Dự phòng rủi ro (Risk Buffer): 10% – 20%</text>
+            <rect x="8" y="124" width="464" height="84" rx="6" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2" />
+            <text x="240" y="154" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--xanh)">5. Dự phòng rủi ro (Risk Buffer): 10% – 20%</text>
             <text x="240" y="182" textAnchor="middle" fontSize="14" fill="currentColor">Tính trên tổng chi phí phát triển cho biến động scope &amp; kỹ thuật</text>
 
-            <rect x="488" y="124" width="464" height="84" rx="6" fill="var(--nhat)" stroke="var(--lam)" strokeWidth="2.5" />
-            <text x="720" y="154" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--lam)">6. Bảo hành &amp; Bảo trì (Warranty): 10% – 15%</text>
+            <rect x="488" y="124" width="464" height="84" rx="6" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2" strokeDasharray="6 4" />
+            <text x="720" y="154" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--xanh)">6. Bảo hành &amp; Bảo trì (Warranty): 10% – 15%</text>
             <text x="720" y="182" textAnchor="middle" fontSize="14" fill="currentColor">Hỗ trợ kỹ thuật 3–6 tháng sau Go-live (tính theo giá trị hợp đồng)</text>
           </g>
         )}
@@ -86,9 +86,9 @@ export function NonBatDinhVaPoker() {
         <line x1="48" y1="36" x2="48" y2="196" stroke="var(--ke)" strokeWidth="2" />
         <line x1="48" y1="116" x2="424" y2="116" stroke="var(--ke)" strokeWidth="1.5" strokeDasharray="5 4" />
         <path d="M52 40 Q200 84 416 116 Q200 148 52 192 Z" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2" />
-        <text x="40" y="48" textAnchor="end" fontSize="12" fill="var(--do)">4x</text>
+        <text x="40" y="48" textAnchor="end" fontSize="12" fill="var(--mo)">4x</text>
         <text x="40" y="120" textAnchor="end" fontSize="12" fill="var(--xanh)">1x</text>
-        <text x="40" y="192" textAnchor="end" fontSize="12" fill="var(--do)">0.25x</text>
+        <text x="40" y="192" textAnchor="end" fontSize="12" fill="var(--mo)">0.25x</text>
         {[['Khả thi', 64], ['Yêu cầu', 152], ['Thiết kế', 240], ['Code', 328], ['Giao', 404]].map(([t, x]) => (
           <text key={t} x={x} y="214" textAnchor="middle" fontSize="12" fill="var(--mo)">{t}</text>
         ))}
@@ -127,14 +127,14 @@ export function CongThucCOCOMO() {
           <g className="ql-hien">
             {[
               ['E (Effort)', 'Nỗ lực cần thiết\n(người-tháng)', 8, 'var(--xanh)'],
-              ['A (Hằng số)', 'Phụ thuộc đặc thù\ntổ chức & quy trình', 200, 'var(--lam)'],
-              ['S (Size)', 'Kích thước phần mềm\n(KLOC / điểm CN)', 392, 'var(--cam)'],
-              ['b (Số mũ > 1)', 'Độ phức tạp tăng\nphi tuyến theo cỡ', 584, 'var(--do)'],
-              ['F (Hệ số nhân)', 'Kinh nghiệm nhóm,\ncông cụ, tin cậy', 776, 'var(--lam)'],
+              ['A (Hằng số)', 'Phụ thuộc đặc thù\ntổ chức & quy trình', 200, 'var(--mo)'],
+              ['S (Size)', 'Kích thước phần mềm\n(KLOC / điểm CN)', 392, 'var(--xanh)'],
+              ['b (Số mũ > 1)', 'Độ phức tạp tăng\nphi tuyến theo cỡ', 584, 'var(--xanh)'],
+              ['F (Hệ số nhân)', 'Kinh nghiệm nhóm,\ncông cụ, tin cậy', 776, 'var(--mo)'],
             ].map(([t, p, x, mau]) => (
               <g key={t} transform={`translate(${x} 72)`}>
                 <rect width="176" height="90" rx="6" fill="var(--giay)" stroke={mau} strokeWidth="2" />
-                <text x="88" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill={mau}>{t}</text>
+                <text x="88" y="28" textAnchor="middle" fontSize="14" fontWeight="700" fill={mau === 'var(--xanh)' ? 'var(--xanh)' : 'currentColor'}>{t}</text>
                 {p.split('\n').map((s, j) => (
                   <text key={j} x="88" y={54 + j * 19} textAnchor="middle" fontSize="13" fill="currentColor">{s}</text>
                 ))}
@@ -184,7 +184,7 @@ export function MangCongViec12() {
             <path d="M0 1 L7 4 L0 7 Z" fill="var(--mo)" />
           </marker>
           <marker id="ql-mui-gang" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-            <path d="M0 1 L7 4 L0 7 Z" fill="var(--do)" />
+            <path d="M0 1 L7 4 L0 7 Z" fill="var(--xanh)" />
           </marker>
         </defs>
 
@@ -197,9 +197,9 @@ export function MangCongViec12() {
               key={c.key}
               d={d}
               fill="none"
-              stroke={toSang ? 'var(--do)' : 'var(--mo)'}
+              stroke={toSang ? 'var(--xanh)' : 'var(--mo)'}
               strokeWidth={toSang ? 3 : 1.5}
-              opacity={b >= 3 && !c.laGang ? 0.45 : 1}
+              opacity={b >= 3 && !c.laGang ? 0.4 : 1}
               markerEnd={toSang ? 'url(#ql-mui-gang)' : 'url(#ql-mui)'}
             />
           )
@@ -215,10 +215,10 @@ export function MangCongViec12() {
                 height={H}
                 rx="6"
                 fill={laGang ? 'var(--nhat)' : 'var(--giay)'}
-                stroke={laGang ? 'var(--do)' : 'var(--xanh)'}
+                stroke={laGang ? 'var(--xanh)' : 'var(--ke)'}
                 strokeWidth={laGang ? 2.5 : 1.5}
               />
-              <text x={W / 2} y={b >= 2 ? 20 : 34} textAnchor="middle" fontSize="15" fontWeight="700" fill={laGang ? 'var(--do)' : 'currentColor'}>
+              <text x={W / 2} y={b >= 2 ? 20 : 34} textAnchor="middle" fontSize="15" fontWeight="700" fill={laGang ? 'var(--xanh)' : 'currentColor'}>
                 {v.id} ({v.ngay}d)
               </text>
               {b >= 2 && (
@@ -264,7 +264,7 @@ export function BieuDoGantt12() {
           const fw = v.duTruToanPhan * cw
           return (
             <g key={v.id}>
-              <text x="16" y={y + 12} fontSize="13" fontWeight={v.gang ? 700 : 400} fill={v.gang ? 'var(--do)' : 'currentColor'}>
+              <text x="16" y={y + 12} fontSize="13" fontWeight={v.gang ? 700 : 400} fill={v.gang ? 'var(--xanh)' : 'currentColor'}>
                 {v.id} ({v.ngay}d)
               </text>
               <rect
@@ -273,7 +273,7 @@ export function BieuDoGantt12() {
                 width={w}
                 height="14"
                 rx="3"
-                fill={v.gang ? 'var(--do)' : 'var(--xanh)'}
+                fill={v.gang ? 'var(--xanh)' : 'var(--mo)'}
                 className="ql-thanh"
               />
               {b >= 2 && fw > 0 && (
@@ -284,7 +284,7 @@ export function BieuDoGantt12() {
                   height="10"
                   rx="2"
                   fill="var(--nhat)"
-                  stroke="var(--cam)"
+                  stroke="var(--xanh)"
                   strokeWidth="1.2"
                   strokeDasharray="4 2"
                   className="ql-hien"
@@ -298,17 +298,17 @@ export function BieuDoGantt12() {
         })}
 
         <g transform="translate(84 268)">
-          <rect width="14" height="10" rx="2" fill="var(--do)" />
+          <rect width="14" height="10" rx="2" fill="var(--xanh)" />
           <text x="20" y="9" fontSize="12" fill="currentColor">Công việc găng (TF = 0)</text>
-          <rect x="200" width="14" height="10" rx="2" fill="var(--xanh)" />
+          <rect x="200" width="14" height="10" rx="2" fill="var(--mo)" />
           <text x="220" y="9" fontSize="12" fill="currentColor">Công việc không găng</text>
           {b >= 2 && (
             <>
-              <rect x="396" width="14" height="10" rx="2" fill="var(--nhat)" stroke="var(--cam)" strokeDasharray="3 2" />
+              <rect x="396" width="14" height="10" rx="2" fill="var(--nhat)" stroke="var(--xanh)" strokeDasharray="3 2" />
               <text x="416" y="9" fontSize="12" fill="currentColor">Khoảng dự trữ toàn phần (TF)</text>
             </>
           )}
-          <text x="680" y="9" fontSize="12" fontWeight="700" fill="var(--do)">Tổng thời gian: {tongNgay} ngày</text>
+          <text x="680" y="9" fontSize="12" fontWeight="700" fill="var(--xanh)">Tổng thời gian: {tongNgay} ngày</text>
         </g>
       </svg>
     </div>
@@ -318,20 +318,20 @@ export function BieuDoGantt12() {
 export function ThapMaslow() {
   const b = useBuoc()
   const tang = [
-    { ten: '5. Tự thực hiện (Self-realization)', phu: 'Đào tạo, giao trách nhiệm, học kỹ năng mới', y: 8, w: 340, mau: 'var(--xanh)', chu: 'var(--giay)', buoc: 2 },
+    { ten: '5. Tự thực hiện (Self-realization)', phu: 'Đào tạo, giao trách nhiệm, học kỹ năng mới', y: 8, w: 340, mau: 'var(--nhat)', chu: 'var(--xanh)', buoc: 2 },
     { ten: '4. Lòng tự trọng (Esteem)', phu: 'Công nhận thành tựu, khen thưởng hợp lý', y: 56, w: 460, mau: 'var(--nhat)', chu: 'currentColor', buoc: 2 },
     { ten: '3. Nhu cầu xã hội (Social)', phu: 'Tiện ích chung, giao tiếp thân mật trong nhóm', y: 104, w: 580, mau: 'var(--nhat)', chu: 'currentColor', buoc: 2 },
     { ten: '2. An toàn (Safety)', phu: 'Việc làm ổn định, môi trường làm việc an tâm', y: 152, w: 700, mau: 'var(--giay)', chu: 'var(--mo)', buoc: 1 },
     { ten: '1. Sinh lý (Physiological)', phu: 'Lương đủ sống, ăn ở, nghỉ ngơi cơ bản', y: 200, w: 820, mau: 'var(--giay)', chu: 'var(--mo)', buoc: 1 },
   ]
   return (
-    <div className="so-do ql-hinh" role="region" aria-label="Tháp nhu cầu Maslow áp dụng cho nhóm phần mềm">
+    <div className="so-do" role="region" aria-label="Tháp nhu cầu Maslow áp dụng cho nhóm phần mềm">
       <svg viewBox="0 0 920 256" width="920" height="256" role="img" aria-label="Năm tầng tháp Maslow, nhóm phần mềm tập trung vào 3 tầng trên">
         {tang.map((t, i) => b >= t.buoc && (
           <g key={t.ten} className="ql-hien" transform={`translate(${(920 - t.w) / 2} ${t.y})`}>
-            <rect width={t.w} height="42" rx="6" fill={t.mau} stroke={i < 3 ? 'var(--xanh)' : 'var(--ke)'} strokeWidth={i < 3 ? 2 : 1.5} />
+            <rect width={t.w} height="42" rx="6" fill={t.mau} stroke={i < 3 ? 'var(--xanh)' : 'var(--ke)'} strokeWidth={i === 0 ? 2.5 : i < 3 ? 1.8 : 1.5} />
             <text x={t.w / 2} y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill={t.chu}>{t.ten}</text>
-            <text x={t.w / 2} y="35" textAnchor="middle" fontSize="12" fill={i === 0 ? 'var(--giay)' : 'var(--mo)'}>{t.phu}</text>
+            <text x={t.w / 2} y="35" textAnchor="middle" fontSize="12" fill="var(--mo)">{t.phu}</text>
           </g>
         ))}
       </svg>
@@ -363,7 +363,7 @@ export function GanttSoTayTriThuc() {
           return (
             <g key={ten}>
               <text x="8" y={y + 12} fontSize="12" fill="currentColor">{ten}</text>
-              <rect x={ox + tu * cw} y={y + 1} width={dai * cw} height="13" rx="3" fill={i === 3 ? 'var(--cam)' : 'var(--xanh)'} />
+              <rect x={ox + tu * cw} y={y + 1} width={dai * cw} height="13" rx="3" fill={i === 3 ? 'var(--xanh)' : 'var(--mo)'} />
               <text x={ox + (tu + dai) * cw + 6} y={y + 12} fontSize="11" fill="var(--mo)">{ai}</text>
             </g>
           )

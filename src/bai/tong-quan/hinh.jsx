@@ -9,7 +9,7 @@ export function MoBaiSCB() {
       <text x="92" y="36" textAnchor="middle" fontSize="17" fontWeight="700" fill="currentColor">Cách cũ</text>
       <text x="92" y="64" textAnchor="middle" fontSize="14" fill="var(--mo)">Nhắn Zalo, gọi điện</text>
       <text x="92" y="88" textAnchor="middle" fontSize="14" fill="var(--mo)">Ghi sổ tay, trùng lịch</text>
-      <text x="92" y="112" textAnchor="middle" fontSize="14" fill="var(--do)">Hoàn cọc tùy ý</text>
+      <text x="92" y="112" textAnchor="middle" fontSize="14" fontWeight="600" fill="currentColor">Hoàn cọc tùy ý</text>
 
       {b >= 2 && (
         <g className="tq-hien">
@@ -82,19 +82,19 @@ export function ThoiGianKySu() {
 export function CongNghePhanTang() {
   const b = useBuoc()
   const tang = [
-    { ten: 'Nền tảng: Tập trung vào chất lượng (Quality focus)', phu: 'Mọi bước đều hướng tới phần mềm tin cậy và đúng nhu cầu', y: 196, mau: 'var(--xanh)', chu: 'var(--giay)', buoc: 1 },
-    { ten: 'Quy trình (Process model)', phu: 'Khung gắn kết các hoạt động để giao sản phẩm đúng hạn', y: 136, mau: 'var(--nhat)', chu: 'currentColor', buoc: 2 },
-    { ten: 'Phương pháp (Methods)', phu: 'Cách làm kỹ thuật: phân tích yêu cầu, thiết kế, lập trình, kiểm thử', y: 76, mau: 'var(--giay)', chu: 'currentColor', buoc: 3 },
-    { ten: 'Công cụ (Tools)', phu: 'Phần mềm hỗ trợ tự động một phần quy trình và phương pháp (Git, Jira, IDE)', y: 16, mau: 'var(--giay)', chu: 'currentColor', buoc: 3 },
+    { ten: 'Nền tảng: Tập trung vào chất lượng (Quality focus)', phu: 'Mọi bước đều hướng tới phần mềm tin cậy và đúng nhu cầu', y: 196, mau: 'var(--nhat)', vien: 'var(--xanh)', day: 2.5, chu: 'var(--xanh)', buoc: 1 },
+    { ten: 'Quy trình (Process model)', phu: 'Khung gắn kết các hoạt động để giao sản phẩm đúng hạn', y: 136, mau: 'var(--giay)', vien: 'var(--xanh)', day: 2, chu: 'currentColor', buoc: 2 },
+    { ten: 'Phương pháp (Methods)', phu: 'Cách làm kỹ thuật: phân tích yêu cầu, thiết kế, lập trình, kiểm thử', y: 76, mau: 'var(--giay)', vien: 'var(--ke)', day: 1.5, chu: 'currentColor', buoc: 3 },
+    { ten: 'Công cụ (Tools)', phu: 'Phần mềm hỗ trợ tự động một phần quy trình và phương pháp (Git, Jira, IDE)', y: 16, mau: 'var(--giay)', vien: 'var(--ke)', day: 1.5, chu: 'currentColor', buoc: 3 },
   ]
   return (
-    <div className="so-do tq-hinh" role="region" aria-label="Mô hình bốn tầng của Công nghệ phần mềm">
+    <div className="so-do" role="region" aria-label="Mô hình bốn tầng của Công nghệ phần mềm">
       <svg viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="Bốn tầng công nghệ phân tầng: Chất lượng, Quy trình, Phương pháp, Công cụ">
         {tang.map((t, i) => b >= t.buoc && (
           <g key={t.ten} className="tq-hien" transform={`translate(${40 + i * 24} ${t.y})`}>
-            <rect width={800 - i * 48} height="52" rx="6" fill={t.mau} stroke="var(--xanh)" strokeWidth="2" />
+            <rect width={800 - i * 48} height="52" rx="6" fill={t.mau} stroke={t.vien} strokeWidth={t.day} />
             <text x={(800 - i * 48) / 2} y="22" textAnchor="middle" fontSize="16" fontWeight="700" fill={t.chu}>{t.ten}</text>
-            <text x={(800 - i * 48) / 2} y="42" textAnchor="middle" fontSize="13" fill={i === 0 ? 'var(--giay)' : 'var(--mo)'}>{t.phu}</text>
+            <text x={(800 - i * 48) / 2} y="42" textAnchor="middle" fontSize="13" fill="var(--mo)">{t.phu}</text>
           </g>
         ))}
       </svg>
@@ -107,8 +107,8 @@ export function PhamViCNPM() {
   return (
     <div className="so-do tq-hinh" role="region" aria-label="So sánh CNPM với Khoa học máy tính và Công nghệ hệ thống">
       <svg viewBox="0 0 960 192" width="960" height="192" role="img" aria-label="Khoa học máy tính làm nền lý thuyết, CNPM nằm trong Công nghệ hệ thống">
-        <rect x="16" y="16" width="384" height="160" rx="10" fill="var(--nhat)" stroke="var(--lam)" strokeWidth="2" />
-        <text x="208" y="46" textAnchor="middle" fontSize="18" fontWeight="700" fill="var(--lam)">Khoa học máy tính (CS)</text>
+        <rect x="16" y="16" width="384" height="160" rx="10" fill="var(--giay)" stroke="var(--mo)" strokeWidth="2" />
+        <text x="208" y="46" textAnchor="middle" fontSize="18" fontWeight="700" fill="currentColor">Khoa học máy tính (CS)</text>
         <text x="208" y="76" textAnchor="middle" fontSize="15" fill="currentColor">Tập trung vào lý thuyết và nền tảng:</text>
         <text x="208" y="102" textAnchor="middle" fontSize="14" fill="var(--mo)">thuật toán, cấu trúc dữ liệu, tính toán.</text>
         <text x="208" y="144" textAnchor="middle" fontSize="14" fill="currentColor">Ví dụ: thuật toán tìm đường ngắn nhất.</text>
@@ -133,12 +133,12 @@ export function PhamViCNPM() {
 export function ChiPhiVongDoi() {
   const b = useBuoc()
   const muc = [
-    { ten: 'Yêu cầu (Requirements)', pt: 2, mau: 'var(--lam)' },
-    { ten: 'Đặc tả (Specifications)', pt: 5, mau: 'var(--lam)' },
-    { ten: 'Thiết kế (Design)', pt: 6, mau: 'var(--lam)' },
-    { ten: 'Lập trình (Coding)', pt: 5, mau: 'var(--lam)' },
-    { ten: 'Kiểm thử đơn vị (Unit)', pt: 7, mau: 'var(--cam)' },
-    { ten: 'Tích hợp (Integration)', pt: 8, mau: 'var(--cam)' },
+    { ten: 'Yêu cầu (Requirements)', pt: 2, mau: 'var(--ke)' },
+    { ten: 'Đặc tả (Specifications)', pt: 5, mau: 'var(--ke)' },
+    { ten: 'Thiết kế (Design)', pt: 6, mau: 'var(--ke)' },
+    { ten: 'Lập trình (Coding)', pt: 5, mau: 'var(--ke)' },
+    { ten: 'Kiểm thử đơn vị (Unit)', pt: 7, mau: 'var(--mo)' },
+    { ten: 'Tích hợp (Integration)', pt: 8, mau: 'var(--mo)' },
     { ten: 'Bảo trì (Maintenance)', pt: 67, mau: 'var(--xanh)', nhan: true },
   ]
   return (
@@ -187,9 +187,9 @@ export function SuCoAriane5() {
         <line x1="60" y1="36" x2="908" y2="36" stroke="var(--ke)" strokeWidth="3" />
         {moc.map((m, i) => b >= m.buoc && (
           <g key={m.giay} className="tq-hien">
-            <circle cx={m.x + 104} cy="36" r="12" fill={m.loi ? 'var(--do)' : 'var(--xanh)'} />
-            <text x={m.x + 104} y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill={m.loi ? 'var(--do)' : 'var(--xanh)'}>{m.giay}</text>
-            <rect x={m.x} y="60" width="208" height="88" rx="8" fill={m.loi && i === 3 ? 'var(--nhat)' : 'var(--giay)'} stroke={m.loi ? 'var(--do)' : 'var(--xanh)'} strokeWidth="2" />
+            <circle cx={m.x + 104} cy="36" r="12" fill={m.loi ? 'var(--xanh)' : 'var(--mo)'} />
+            <text x={m.x + 104} y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill={m.loi ? 'var(--xanh)' : 'var(--mo)'}>{m.giay}</text>
+            <rect x={m.x} y="60" width="208" height="88" rx="8" fill={m.loi && i === 3 ? 'var(--nhat)' : 'var(--giay)'} stroke={m.loi ? 'var(--xanh)' : 'var(--ke)'} strokeWidth={m.loi ? 2 : 1.5} strokeDasharray={m.loi && i < 3 ? '6 4' : undefined} />
             <text x={m.x + 104} y="94" textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor">{m.ten}</text>
             <text x={m.x + 104} y="122" textAnchor="middle" fontSize="13" fill="var(--mo)">{m.phu}</text>
           </g>
@@ -216,8 +216,8 @@ export function KhungHoangAI() {
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Software Crisis 2.0 và hướng dịch chuyển của ngành">
       <svg viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Từ rủi ro Software Crisis 2.0 sang tư duy thẩm định và kiến trúc">
-        <rect x="12" y="8" width="428" height="236" rx="8" fill="var(--giay)" stroke="var(--do)" strokeWidth="2" />
-        <text x="226" y="38" textAnchor="middle" fontSize="17" fontWeight="700" fill="var(--do)">Software Crisis 2.0 (Kỷ nguyên AI)</text>
+        <rect x="12" y="8" width="428" height="236" rx="8" fill="var(--giay)" stroke="var(--mo)" strokeWidth="2" strokeDasharray="6 4" />
+        <text x="226" y="38" textAnchor="middle" fontSize="17" fontWeight="700" fill="currentColor">Software Crisis 2.0 (Kỷ nguyên AI)</text>
         {vanDe.map((s, i) => (
           <g key={s} transform={`translate(28 ${56 + i * 44})`}>
             <rect width="396" height="34" rx="5" fill="var(--nhat)" />
@@ -269,9 +269,9 @@ export function TamNguyenTacDaoDuc() {
           if (!hien) return null
           return (
             <g key={ten} className="tq-hien" transform={`translate(${x} ${y})`}>
-              <rect width="260" height="60" rx="6" fill={chinh ? 'var(--xanh)' : 'var(--giay)'} stroke="var(--xanh)" strokeWidth="2" />
-              <text x="130" y="24" textAnchor="middle" fontSize="15" fontWeight="700" fill={chinh ? 'var(--giay)' : 'currentColor'}>{ten}</text>
-              <text x="130" y="46" textAnchor="middle" fontSize="13" fill={chinh ? 'var(--giay)' : 'var(--mo)'}>{phu}</text>
+              <rect width="260" height="60" rx="6" fill={chinh ? 'var(--nhat)' : 'var(--giay)'} stroke={chinh ? 'var(--xanh)' : 'var(--ke)'} strokeWidth={chinh ? 2.5 : 1.5} />
+              <text x="130" y="24" textAnchor="middle" fontSize="15" fontWeight="700" fill={chinh ? 'var(--xanh)' : 'currentColor'}>{ten}</text>
+              <text x="130" y="46" textAnchor="middle" fontSize="13" fill="var(--mo)">{phu}</text>
             </g>
           )
         })}
