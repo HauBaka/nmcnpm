@@ -1,0 +1,10 @@
+.kt9 .bai-mau ol {font-size:.92em;line-height:1.48}
+.kt9 .bai-mau li {list-style:decimal;margin-bottom:.22em}
+.kt9 .bai-mau:not(:has(> :first-child:not(ol)))::before {content:'Viết vào bài thi';display:block;font-weight:600;color:var(--xanh);font-size:.82em}
+.kt9.bang-ca .so-sanh :is(td,th){padding:.32em .65em;font-size:.93em}
+
+.kt9.mau-26h1-i-3 svg {width:84%!important}
+.kt9.mau-26h1-i-3 .bai-mau {font-size:.88em;margin:0;padding:0}
+.kt9:is(.ho-tro,.he-thong,.giao-dien,.chap-nhan,.tai,.bien,.tdd) p {margin-block:.45em}
+.kt9 .hoi {margin-top:.5em}
+
