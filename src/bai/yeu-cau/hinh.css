@@ -6,10 +6,8 @@
 .yc-the h3 { font-size:19px; margin-bottom:6px; color:var(--xanh) }
 .yc-the p { font-size:.86em; line-height:1.45 }
 .yc-the p+p { margin-top:6px }
-.yc-loi { border-left-color:#c94a3f }
-.yc-loi h3 { color:#c94a3f }
-[data-nen=toi] .yc-loi { border-left-color:#ff8a7a }
-[data-nen=toi] .yc-loi h3 { color:#ff8a7a }
+.yc-loi { border-left:4px dashed var(--mo) }
+.yc-loi h3 { color:var(--mo) }
 .yc-ol { list-style:decimal; padding-left:1.3em; display:grid; gap:6px; font-size:.78em; line-height:1.4 }
 .yc-ol li { padding-left:4px }
 .yc-luoi3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
@@ -18,13 +16,12 @@
 .yc-o strong { display:block; color:var(--xanh); margin-bottom:3px }
 .yc-sua { display:grid; gap:8px; font-size:.8em }
 .yc-hang { display:grid; grid-template-columns:1fr 24px 1.35fr; gap:10px; align-items:center; padding:8px 12px; background:var(--nhat); border-radius:6px }
-.yc-hang .yc-mo-ho { color:#b84238 }
-[data-nen=toi] .yc-hang .yc-mo-ho { color:#ff9688 }
+.yc-hang .yc-mo-ho { color:var(--mo); text-decoration:line-through }
 .yc-hang .yc-mui { text-align:center; color:var(--xanh); font-weight:800 }
 .yc-hang .yc-do { font-weight:600 }
 .yc-chip { display:flex; flex-wrap:wrap; gap:8px }
 .yc-chip span { background:var(--nhat); border:1px solid var(--ke); padding:5px 12px; border-radius:20px; font-size:.78em; font-weight:600 }
-.yc-chip .yc-chinh { background:var(--xanh); color:var(--giay); border-color:var(--xanh) }
+.yc-chip .yc-chinh { border-color:var(--xanh); color:var(--xanh) }
 .yc-bang { font-size:.82em }
 .yc-bang .so-sanh td,.yc-bang .so-sanh th { padding:7px 12px }
 .yc-gon { font-size:.86em; line-height:1.42 }

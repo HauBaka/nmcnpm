@@ -14,9 +14,9 @@ export function MoBaiMoHinh() {
 
     {b >= 2 && <g className="mh-buoc">
       <path d="M88 72 V104 H284 V72 M186 104 V132" fill="none" stroke="currentColor" strokeWidth="2"/>
-      <rect x="44" y="132" width="284" height="58" rx="8" fill="var(--xanh)"/>
-      <text x="186" y="158" textAnchor="middle" fill="var(--giay)" fontWeight="700" fontSize="16">Bản vẽ UML và C4 chung</text>
-      <text x="186" y="178" textAnchor="middle" fill="var(--giay)" fontSize="13">Một ngôn ngữ cho cả 5 thành viên</text>
+      <rect x="44" y="132" width="284" height="58" rx="8" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2"/>
+      <text x="186" y="158" textAnchor="middle" fill="var(--xanh)" fontWeight="700" fontSize="16">Bản vẽ UML và C4 chung</text>
+      <text x="186" y="178" textAnchor="middle" fill="currentColor" fontSize="13">Một ngôn ngữ cho cả 5 thành viên</text>
     </g>}
     {b >= 3 && <g className="mh-buoc">
       <text x="186" y="222" textAnchor="middle" fontWeight="700">Use Case: khách làm gì</text>
@@ -120,24 +120,24 @@ export function DuongRayU014() {
       <line x1="84" y1="38" x2="824" y2="38" stroke="var(--xanh)" strokeWidth="4"/>
       {buocChinh.map((m, i) => (
         <g key={m.so}>
-          <rect x={m.x} y="10" width="132" height="54" rx="8" fill={i === 2 ? 'var(--xanh)' : 'var(--giay)'} stroke="var(--xanh)" strokeWidth="2"/>
-          <text x={m.x + 66} y="30" textAnchor="middle" fontWeight="700" fill={i === 2 ? 'var(--giay)' : 'var(--xanh)'}>Bước {m.so}</text>
-          <text x={m.x + 66} y="52" textAnchor="middle" fill={i === 2 ? 'var(--giay)' : 'currentColor'}>{m.ten}</text>
+          <rect x={m.x} y="10" width="132" height="54" rx="8" fill={i === 2 ? 'var(--nhat)' : 'var(--giay)'} stroke="var(--xanh)" strokeWidth={i === 2 ? 3 : 2}/>
+          <text x={m.x + 66} y="30" textAnchor="middle" fontWeight="700" fill="var(--xanh)">Bước {m.so}</text>
+          <text x={m.x + 66} y="52" textAnchor="middle" fill="currentColor">{m.ten}</text>
         </g>
       ))}
       {b >= 2 && <g className="mh-buoc">
-        <path d="M386 64 V94 H160 V114 M386 94 V114 M386 94 H648 V114" fill="none" stroke="#c94a3f" strokeWidth="2.5" strokeDasharray="6 4"/>
-        <rect x="44" y="114" width="232" height="60" rx="6" fill="var(--nhat)" stroke="#c94a3f" strokeWidth="2"/>
-        <text x="160" y="138" textAnchor="middle" fontWeight="700" fill="#c94a3f">3a. Khung giờ đã có đơn</text>
-        <text x="160" y="160" textAnchor="middle">Từ chối, báo chọn giờ khác</text>
+        <path d="M386 64 V94 H160 V114 M386 94 V114 M386 94 H648 V114" fill="none" stroke="var(--mo)" strokeWidth="2.5" strokeDasharray="6 4"/>
+        <rect x="44" y="114" width="232" height="60" rx="6" fill="var(--nhat)" stroke="var(--mo)" strokeWidth="2" strokeDasharray="6 4"/>
+        <text x="160" y="138" textAnchor="middle" fontWeight="700" fill="currentColor">3a. Khung giờ đã có đơn</text>
+        <text x="160" y="160" textAnchor="middle" fill="var(--mo)">Từ chối, báo chọn giờ khác</text>
 
-        <rect x="296" y="114" width="208" height="60" rx="6" fill="var(--nhat)" stroke="#c94a3f" strokeWidth="2"/>
-        <text x="400" y="138" textAnchor="middle" fontWeight="700" fill="#c94a3f">3b. Đã qua giờ bắt đầu</text>
-        <text x="400" y="160" textAnchor="middle">Từ chối, không tạo đơn</text>
+        <rect x="296" y="114" width="208" height="60" rx="6" fill="var(--nhat)" stroke="var(--mo)" strokeWidth="2" strokeDasharray="6 4"/>
+        <text x="400" y="138" textAnchor="middle" fontWeight="700" fill="currentColor">3b. Đã qua giờ bắt đầu</text>
+        <text x="400" y="160" textAnchor="middle" fill="var(--mo)">Từ chối, không tạo đơn</text>
 
-        <rect x="524" y="114" width="248" height="60" rx="6" fill="var(--nhat)" stroke="#c94a3f" strokeWidth="2"/>
-        <text x="648" y="138" textAnchor="middle" fontWeight="700" fill="#c94a3f">3c. Ngoài giờ mở cửa / sân ngưng</text>
-        <text x="648" y="160" textAnchor="middle">Từ chối, giữ nguyên ví</text>
+        <rect x="524" y="114" width="248" height="60" rx="6" fill="var(--nhat)" stroke="var(--mo)" strokeWidth="2" strokeDasharray="6 4"/>
+        <text x="648" y="138" textAnchor="middle" fontWeight="700" fill="currentColor">3c. Ngoài giờ mở cửa / sân ngưng</text>
+        <text x="648" y="160" textAnchor="middle" fill="var(--mo)">Từ chối, giữ nguyên ví</text>
       </g>}
     </svg>
   </div>
@@ -175,8 +175,8 @@ export function BieuDoTuanTuSCB() {
 
       {b >= 2 && <g className="mh-buoc">
         <rect x="64" y="130" width="788" height="112" fill="none" stroke="var(--xanh)" strokeWidth="2"/>
-        <rect x="64" y="130" width="44" height="20" fill="var(--xanh)"/>
-        <text x="86" y="145" textAnchor="middle" fill="var(--giay)" fontWeight="700">alt</text>
+        <rect x="64" y="130" width="44" height="20" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="1.5"/>
+        <text x="86" y="145" textAnchor="middle" fill="var(--xanh)" fontWeight="700">alt</text>
 
         <text x="120" y="147" fontWeight="700" fill="var(--xanh)">[Số dư đủ và còn hạn]</text>
         <line x1="560" y1="168" x2="800" y2="168" stroke="currentColor" strokeWidth="2" markerEnd="url(#seq-m)"/>
@@ -185,7 +185,7 @@ export function BieuDoTuanTuSCB() {
         <text x="328" y="180" textAnchor="middle">5. Trả kết quả Đã đặt cọc</text>
 
         <line x1="64" y1="198" x2="852" y2="198" stroke="var(--ke)" strokeDasharray="6 4"/>
-        <text x="120" y="214" fontWeight="700" fill="#c94a3f">[Số dư không đủ]</text>
+        <text x="120" y="214" fontWeight="700" fill="var(--mo)">[Số dư không đủ]</text>
         <line x1="560" y1="232" x2="96" y2="232" stroke="currentColor" strokeWidth="2" strokeDasharray="6 4" markerEnd="url(#seq-m)"/>
         <text x="328" y="226" textAnchor="middle">Báo lỗi thiếu tiền, không trừ ví</text>
       </g>}

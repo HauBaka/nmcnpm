@@ -25,8 +25,8 @@ export function MoBaiYeuCau() {
       <text x="328" y="210" textAnchor="middle" fontSize="14">khỏi trùng</text>
     </g>}
     {b >= 3 && <g className="yc-buoc">
-      <rect x="36" y="244" width="324" height="48" rx="6" fill="var(--xanh)"/>
-      <text x="198" y="274" textAnchor="middle" fill="var(--giay)" fontWeight="700">Không viết rõ thì mỗi người làm một kiểu</text>
+      <rect x="36" y="244" width="324" height="48" rx="6" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2"/>
+      <text x="198" y="274" textAnchor="middle" fill="var(--xanh)" fontWeight="700">Không viết rõ thì mỗi người làm một kiểu</text>
     </g>}
   </svg>
 }
@@ -34,11 +34,11 @@ export function MoBaiYeuCau() {
 export function BieuDoChiPhiSuaLoi() {
   const b = useBuoc()
   const cot = [
-    { ten: 'Yêu cầu', muc: '1x', h: 12, mau: 'var(--xanh)', buoc: 1 },
-    { ten: 'Thiết kế', muc: '5x', h: 28, mau: 'var(--xanh)', buoc: 1 },
-    { ten: 'Lập trình', muc: '10x', h: 48, mau: 'var(--xanh)', buoc: 1 },
+    { ten: 'Yêu cầu', muc: '1x', h: 12, mau: 'var(--ke)', buoc: 1 },
+    { ten: 'Thiết kế', muc: '5x', h: 28, mau: 'var(--ke)', buoc: 1 },
+    { ten: 'Lập trình', muc: '10x', h: 48, mau: 'var(--ke)', buoc: 1 },
     { ten: 'Kiểm thử', muc: '25x', h: 80, mau: 'var(--mo)', buoc: 2 },
-    { ten: 'Sau bàn giao', muc: '100x', h: 132, mau: '#d9534f', buoc: 2 },
+    { ten: 'Sau bàn giao', muc: '100x', h: 132, mau: 'var(--xanh)', buoc: 2 },
   ]
   return <div className="so-do" tabIndex={0} role="region" aria-label="Chi phí sửa lỗi yêu cầu tăng mạnh theo giai đoạn">
     <svg width="760" height="200" viewBox="0 0 760 200" fill="currentColor" fontSize="15" role="img" aria-label="Biểu đồ chi phí sửa lỗi yêu cầu">
