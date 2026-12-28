@@ -1,4 +1,4 @@
-import { Buoc, Thi, Nho } from '../../khung'
+import { Buoc, Thi, BaiMau, Nho } from '../../khung'
 
 export const tuDanhGiaSlides = [
   {
@@ -14,33 +14,33 @@ export const tuDanhGiaSlides = [
             <h3>Khung trả lời (3 ý ngắn, rõ)</h3>
             <ol className="ld-buoc-nghi">
               <li>
-                <strong>Cả nhóm:</strong> liệt kê tên từng thành viên và vai trò chính (đừng bỏ sót ai).
+                <strong>Cả nhóm:</strong> ghi đủ tên từng thành viên và vai trò chính.
               </li>
               <li>
-                <strong>Đóng góp của bạn:</strong> nêu 2–3 <Thi>thành phẩm cụ thể</Thi> bạn trực tiếp làm (tài liệu, màn hình, API, kịch bản test...) kèm phần trăm đóng góp thật.
+                <strong>Đóng góp cá nhân:</strong> nêu 2–3 <Thi>thành phẩm cụ thể</Thi> (tài liệu, màn hình, API, kịch bản test...) kèm phần trăm đóng góp thật.
               </li>
               <li>
-                <strong>Sở thích / Seminar:</strong> chọn 1 vai trò hợp thế mạnh kèm lý do; nếu đề hỏi seminar thì nêu tên chủ đề và 3 ý cốt lõi nhóm đã trình bày.
+                <strong>Sở thích / Seminar:</strong> chọn 1 vai trò hợp thế mạnh kèm lý do; nếu hỏi seminar thì nêu tên chủ đề và 3 ý chính.
               </li>
             </ol>
           </div>
           <div className="ld-loi">
-            <strong>Lưu ý quan trọng:</strong> Viết bằng trải nghiệm thật của bạn trong đồ án. Đừng học thuộc ví dụ bên cạnh để chép y nguyên vào bài thi.
+            <strong>Lưu ý:</strong> Viết bằng trải nghiệm thật của bạn, không chép nguyên ví dụ bên cạnh.
           </div>
         </div>
 
         <Buoc n={2}>
           <div className="ld-cot">
             <div className="ld-hop">
-              <h3>Ví dụ gắn SCB &amp; chỗ trống tự điền</h3>
+              <h3>Ví dụ gắn SCB &amp; chỗ tự điền</h3>
               <p>
-                <strong>Phân công SCB (5 người):</strong> Hậu (PO, SM, Kiểm thử), Tuân &amp; Toàn (Backend), Bảo (CSDL), Đăng (Frontend).
+                <strong>Phân công SCB (5 người):</strong> Hậu (PO, SM, Test), Tuân &amp; Toàn (Backend), Bảo (CSDL), Đăng (Frontend).
               </p>
               <p>
-                <strong>Thành phẩm theo vai trò:</strong> PO/SM/Test (Backlog, kịch bản test, Postman); Backend (kiến trúc, API, unit test); CSDL (ERD, ràng buộc SQL, seed); Frontend (wireframe, prototype, giao diện React).
+                <strong>Thành phẩm mẫu:</strong> PO/SM/Test (Backlog, kịch bản test, Postman); Backend (kiến trúc, API, unit test); CSDL (ERD, SQL); Frontend (wireframe, React).
               </p>
               <p className="ld-dien">
-                <strong>Bạn tự điền:</strong> Vai trò của tôi là [________], đóng góp khoảng [__%]. Thành phẩm tôi trực tiếp làm gồm [________]. Tôi thích vai trò [________] vì [________]. Chủ đề seminar của nhóm là [________] với 3 điểm chính: [________].
+                <strong>Tự điền:</strong> Vai trò của tôi là [____], đóng góp [__%]. Thành phẩm chính: [____]. Tôi thích vai trò [____] vì [____].
               </p>
             </div>
           </div>
@@ -61,33 +61,33 @@ export const tuDanhGiaSlides = [
             <h3>Khung trả lời (tình huống → giải pháp → bài học)</h3>
             <ol className="ld-buoc-nghi">
               <li>
-                <strong>Khó khăn lớn nhất:</strong> chọn 1 khó khăn tổ chức (phân tải, lịch thi) và 1 bài toán kỹ thuật cốt lõi của đồ án.
+                <strong>Khó khăn lớn nhất:</strong> chọn 1 khó khăn tổ chức (phân tải, lịch thi) và 1 bài toán kỹ thuật cốt lõi.
               </li>
               <li>
-                <strong>Nếu là trưởng nhóm:</strong> nêu rõ cách <Thi>chia lại việc, dùng kiểm thử tự động và chốt thứ tự cắt giảm phạm vi</Thi> để giữ luồng chính.
+                <strong>Nếu là trưởng nhóm:</strong> nêu cách <Thi>chia lại việc, dùng kiểm thử tự động và chốt thứ tự cắt giảm phạm vi</Thi> để giữ luồng chính.
               </li>
               <li>
-                <strong>Cách làm việc &amp; giao tiếp:</strong> nêu nhịp họp sprint, công cụ quản lý task, quy tắc review code và 1 bài học rút ra.
+                <strong>Giao tiếp nhóm:</strong> nhịp họp sprint, công cụ quản lý task, quy tắc review code và 1 bài học rút ra.
               </li>
             </ol>
           </div>
           <div className="ld-loi">
-            <strong>Tránh kể lỗi suông:</strong> Đừng liệt kê điểm yếu của đồ án để chê nhóm; hãy chuyển sang dạng "bài học rút ra" cho dự án sau.
+            <strong>Tránh kể lỗi suông:</strong> Chuyển điểm yếu của đồ án thành "bài học rút ra" cho dự án sau thay vì chê nhóm.
           </div>
         </div>
 
         <Buoc n={2}>
           <div className="ld-cot">
             <div className="ld-hop">
-              <h3>Ví dụ theo SCB (rủi ro dự kiến) &amp; chỗ tự điền</h3>
+              <h3>Ví dụ theo SCB &amp; chỗ tự điền</h3>
               <p>
-                <strong>Rủi ro dự kiến &amp; kỹ thuật ở SCB:</strong> Frontend dồn 1 người, quản lý + test dồn 1 người, trễ lịch thi; kỹ thuật khó là chống đặt trùng và giữ ví nhất quán.
+                <strong>Rủi ro dự kiến ở SCB:</strong> FE dồn 1 người, quản lý + test dồn 1 người, trễ lịch thi; kỹ thuật khó là chống đặt trùng và giữ ví nhất quán.
               </p>
               <p>
-                <strong>Cách xử lý &amp; giao tiếp:</strong> chia bớt subtask FE, tăng unit test + CI, lên lịch 70% quỹ giờ, cắt tính năng theo thứ tự 5 → 4 để giữ luồng chính. Họp Scrum 5 sprint qua Google Meet, quản lý bằng Jira, GitHub (PR ≥1 review + CI xanh) và Postman.
+                <strong>Cách xử lý:</strong> chia bớt subtask FE, tăng unit test + CI, lập lịch 70% quỹ giờ, cắt tính năng theo thứ tự 5 → 4. Họp Scrum 5 sprint qua Meet, quản lý trên Jira, GitHub (PR ≥1 review + CI xanh).
               </p>
               <p className="ld-dien">
-                <strong>Bạn tự điền:</strong> Khó khăn thật nhóm tôi gặp là [________] (effort từng bạn: [________]). Cách xử lý là [________], và bài học rút ra là [________].
+                <strong>Tự điền:</strong> Khó khăn nhóm tôi gặp là [____] (effort: [____]). Cách xử lý là [____], bài học là [____].
               </p>
             </div>
           </div>
@@ -97,55 +97,70 @@ export const tuDanhGiaSlides = [
   },
   {
     id: 'tdg-ap-dung-va-tieng-anh',
-    ten: 'Tự đánh giá · Dạng 3: Áp dụng kiến thức môn và bài viết tiếng Anh 150 từ',
-    nguon: 'Đề 23h1/III.b, 22h3-b/3 · Phân tích SCB mục 1',
-    thi: ['23h1/III.b', '22h3-b/3'],
-    buoc: 2,
+    ten: 'Tự đánh giá · Dạng 3: Áp dụng kiến thức môn học qua 4 pha đồ án',
+    nguon: 'Đề 23h1/III.b · Phân tích SCB mục 1',
+    thi: ['23h1/III.b'],
+    buoc: 1,
     noiDung: (
-      <div className="ld-luoi">
-        <div className="ld-cot">
-          <div className="ld-hop">
-            <h3>23h1/III.b · Khung 4 pha áp dụng vào đồ án</h3>
-            <p>
-              <strong>1. Phân tích:</strong> xác định bên liên quan, viết FR/NFR đo được, vẽ Use Case và đặc tả luồng chính/ngoại lệ.
-            </p>
-            <p>
-              <strong>2. Thiết kế:</strong> vẽ ERD/Class, chọn kiến trúc phân tầng và phác thảo wireframe.
-            </p>
-            <p>
-              <strong>3. Cài đặt &amp; quản lý:</strong> chạy Scrum theo sprint, tách nhánh Git, bắt buộc <Thi>PR review và CI</Thi>.
-            </p>
-            <p>
-              <strong>4. Kiểm thử:</strong> áp dụng phân vùng, biên, đồng thời, hồi quy và tiêu chí DoD.
-            </p>
-            <p className="ld-dien">
-              <strong>Bài học của bạn:</strong> Trong 4 pha trên, phần giúp nhóm tôi đỡ sửa lại nhiều nhất là [________].
-            </p>
-          </div>
-        </div>
+      <div className="ld-cot">
+        <BaiMau>
+          <ol>
+            <li>
+              <strong>Phân tích</strong>
+              Xác định bên liên quan, viết FR/NFR có ngưỡng đo, vẽ Use Case và đặc tả luồng chính, luồng ngoại lệ.
+            </li>
+            <li>
+              <strong>Thiết kế</strong>
+              Vẽ ERD/Class Diagram, chọn kiến trúc phân tầng và phác thảo wireframe các màn hình chính.
+            </li>
+            <li>
+              <strong>Cài đặt &amp; quản lý</strong>
+              Chạy Scrum theo sprint, tách nhánh Git, bắt buộc <Thi>PR review và CI</Thi> trước khi gộp nhánh.
+            </li>
+            <li>
+              <strong>Kiểm thử</strong>
+              Áp dụng phân vùng tương đương, giá trị biên, đặt đồng thời, hồi quy và tiêu chí DoD.
+            </li>
+          </ol>
+        </BaiMau>
 
-        <Buoc n={2}>
-          <div className="ld-cot">
-            <div className="ld-hop">
-              <h3>22h3-b/3 · Khung tiếng Anh (~150 từ, 3 điều học được)</h3>
-              <p>
-                During our <strong>[project name]</strong> project, I learned three practical lessons from Software Engineering.
-              </p>
-              <p>
-                <strong>First,</strong> writing clear <Thi>functional and measurable non-functional requirements</Thi> early prevents misunderstandings later.
-              </p>
-              <p>
-                <strong>Second,</strong> careful <Thi>architecture and database design</Thi> protects data integrity, especially for concurrent actions such as [your feature, e.g., booking/payment].
-              </p>
-              <p>
-                <strong>Third,</strong> working in <Thi>Scrum sprints with PR reviews, CI, and boundary testing</Thi> keeps code quality stable even under tight deadlines.
-              </p>
-              <p className="ld-ghi-chu" style={{ marginTop: 6 }}>
-                Hãy thay ví dụ trong ngoặc bằng tính năng bạn tự làm để bài viết tự nhiên và đúng 130–160 từ.
-              </p>
-            </div>
-          </div>
-        </Buoc>
+        <p className="ld-dien">
+          <strong>Bài học của bạn:</strong> Trong 4 pha trên, phần giúp nhóm tôi đỡ sửa lại nhiều nhất là [________].
+        </p>
+      </div>
+    ),
+  },
+  {
+    id: 'tdg-tieng-anh-150-tu',
+    ten: 'Tự đánh giá · Dạng 3 (tiếp): Bài viết tiếng Anh 150 từ (3 điều học được)',
+    nguon: 'Đề 22h3-b/3 · Phân tích SCB mục 1',
+    thi: ['22h3-b/3'],
+    buoc: 1,
+    noiDung: (
+      <div className="ld-cot">
+        <p className="ld-ghi-chu">
+          Thay phần trong ngoặc vuông bằng tên dự án và tính năng thật của bạn để bài viết tự nhiên và vừa khoảng 130–160 từ.
+        </p>
+
+        <BaiMau>
+          <p>
+            During our <strong>[project name]</strong> project, I learned three practical lessons from Software Engineering.
+          </p>
+          <ol>
+            <li>
+              <strong>First</strong>
+              Writing clear <Thi>functional and measurable non-functional requirements</Thi> early prevents misunderstandings later.
+            </li>
+            <li>
+              <strong>Second</strong>
+              Careful <Thi>architecture and database design</Thi> protects data integrity, especially for concurrent actions such as [your feature, e.g., booking/payment].
+            </li>
+            <li>
+              <strong>Third</strong>
+              Working in <Thi>Scrum sprints with PR reviews, CI, and boundary testing</Thi> keeps code quality stable even under tight deadlines.
+            </li>
+          </ol>
+        </BaiMau>
       </div>
     ),
   },
@@ -159,15 +174,15 @@ export const tuDanhGiaSlides = [
       <div className="ld-luoi">
         <div className="ld-cot">
           <div className="ld-hop">
-            <h3>III.1 · AI Agent trong đồ án (nói thật + đề xuất)</h3>
+            <h3>III.1 · AI Agent trong đồ án</h3>
             <p>
-              <strong>Khung:</strong> Nêu thẳng đồ án có tích hợp AI Agent vào sản phẩm không; nếu chưa thì phân biệt việc dùng AI hỗ trợ lúc code với AI Agent chạy trong sản phẩm, rồi đề xuất 1 ứng dụng sát nghiệp vụ.
+              Nói thẳng đồ án có tích hợp AI Agent vào sản phẩm không; phân biệt AI hỗ trợ lúc code với AI Agent chạy trong sản phẩm, rồi đề xuất 1 tính năng sát nghiệp vụ.
             </p>
             <p>
-              <strong>Ví dụ SCB:</strong> Chưa tích hợp AI Agent vào sản phẩm (chỉ dùng AI hỗ trợ rà soát unit test). Đề xuất: <Thi>AI Agent gợi ý sân trống gần nhất</Thi> theo thói quen đặt hoặc tự tìm người ghép đội cho đơn đã cọc.
+              <strong>Ví dụ SCB:</strong> Chưa tích hợp (chỉ dùng AI soát unit test). Đề xuất: <Thi>AI Agent gợi ý sân trống gần nhất</Thi> hoặc tự ghép đội cho đơn đã cọc.
             </p>
             <p className="ld-dien">
-              <strong>Bạn tự điền:</strong> Đồ án tôi [đã / chưa] dùng AI Agent. Nếu tích hợp, AI Agent sẽ tự động [________].
+              <strong>Tự điền:</strong> Đồ án tôi [đã / chưa] dùng AI Agent. Nếu tích hợp, AI Agent sẽ [____].
             </p>
           </div>
         </div>
@@ -177,14 +192,14 @@ export const tuDanhGiaSlides = [
             <div className="ld-hop">
               <h3>III.2 &amp; III.3 · Kỹ năng Junior Dev &amp; chỗ AI còn khó</h3>
               <p>
-                <strong>Junior Dev cần dịch chuyển sang:</strong> <Thi>phân tích nghiệp vụ</Thi> (như QĐ1–QĐ7 của SCB), thiết kế xử lý đồng thời và toàn vẹn dữ liệu (<code style={{ fontSize: '0.9em' }}>lock_wallets</code>, <code style={{ fontSize: '0.9em' }}>uq_no_double_booking</code>), đọc review PR và thiết kế test case biên.
+                <strong>Cần dịch chuyển sang:</strong> <Thi>phân tích nghiệp vụ</Thi> (QĐ1–QĐ7), xử lý đồng thời và toàn vẹn dữ liệu (<code style={{ fontSize: '0.9em' }}>lock_wallets</code>, <code style={{ fontSize: '0.9em' }}>uq_no_double_booking</code>), review PR và test case biên.
               </p>
               <p>
-                <strong>Nhiệm vụ tư duy AI hiện gặp khó:</strong> <Thi>chốt phạm vi và cắt tính năng khi trễ hạn</Thi> (như cắt 5 → 4 để giữ luồng chính), xử lý rủi ro con người trong nhóm và chịu trách nhiệm cuối cùng về quyết định nghiệp vụ.
+                <strong>AI hiện gặp khó:</strong> <Thi>chốt phạm vi và cắt tính năng khi trễ hạn</Thi> (cắt 5 → 4 giữ luồng chính), xử lý rủi ro con người và chịu trách nhiệm quyết định nghiệp vụ.
               </p>
             </div>
             <Nho>
-              Khi trả lời câu về AI, luôn gắn với 1 ví dụ cụ thể trong đồ án của bạn để tránh câu trả lời sáo rỗng.
+              Luôn gắn câu trả lời về AI với 1 ví dụ cụ thể trong đồ án của bạn.
             </Nho>
           </div>
         </Buoc>

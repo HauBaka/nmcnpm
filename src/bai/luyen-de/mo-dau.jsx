@@ -25,23 +25,20 @@ export const moDauSlides = [
       <div className="ld-luoi">
         <div className="ld-cot">
           <div className="ld-hop">
-            <h3>Cấu trúc chung của đề thi cuối kỳ</h3>
+            <h3>Cấu trúc đề cuối kỳ (90 phút, không tài liệu)</h3>
             <p>
-              Các đề có ảnh chụp (25h1, 25h1-tn, 24h1) đều ghi thời gian làm bài là <strong>90 phút</strong> và <strong>không được dùng tài liệu</strong>.
+              <strong>Phần I · Lý thuyết (3–4đ):</strong> 2 câu khái niệm, quy trình, kiến trúc hoặc kiểm thử (có bài mẫu ở bài 1–10).
             </p>
             <p>
-              <strong>Phần I · Lý thuyết (3 đến 4 điểm):</strong> 2 câu lớn hỏi khái niệm, so sánh quy trình, kiến trúc hoặc kiểm thử. Các bài 1 đến 10 đã có bài mẫu riêng.
+              <strong>Phần II · Thực hành (5–6đ):</strong> Tình huống mới; vẽ sơ đồ, đặc tả, giao diện hoặc test case.
             </p>
             <p>
-              <strong>Phần II · Thực hành (5 đến 6 điểm):</strong> Cho một tình huống phần mềm mới rồi yêu cầu vẽ sơ đồ, viết đặc tả, thiết kế giao diện hoặc viết test case.
-            </p>
-            <p>
-              <strong>Phần III · Tự đánh giá (1 đến 1,5 điểm):</strong> Hỏi về đồ án nhóm, vai trò từng người, khó khăn và cách xử lý.
+              <strong>Phần III · Tự đánh giá (1–1,5đ):</strong> Vai trò, thành phẩm, khó khăn trong đồ án nhóm.
             </p>
           </div>
           <Buoc n={2}>
             <Nho>
-              Use case, đặc tả, test case và giao diện lặp lại nhiều nhất. Nắm chắc 4 dạng này là giữ được phần lớn điểm thực hành.
+              Use case, đặc tả, test case và giao diện lặp lại nhiều nhất; nắm chắc 4 dạng này giữ được phần lớn điểm.
             </Nho>
           </Buoc>
         </div>

@@ -1,38 +1,38 @@
-import { Buoc, Thi, SoSanh, SoDo } from '../../khung'
+import { Buoc, Thi, BaiMau, SoSanh, SoDo } from '../../khung'
 
 export const de22h3bSlides = [
   {
     id: 'de-22h3b-mo',
-    ten: 'Đề 22h3-b · Hotel Booking System: bài toán sát SCB nhất trong 8 đề',
+    ten: 'Đề 22h3-b · Hotel Booking System: đề tiếng Anh sát nghiệp vụ SCB nhất',
     nguon: 'Đề thi HK3 2021-2022, CLC (22h3-b · 10/08/2022)',
     buoc: 2,
     noiDung: (
       <div className="ld-luoi">
         <div className="ld-cot">
           <div className="ld-de">
-            <span className="ld-nhan">Tình huống & từ khóa</span>
+            <span className="ld-nhan">Tình huống &amp; từ khóa</span>
             <p>
-              Hệ thống đặt phòng gồm 3 phần: <u>Web</u> cho <u>chủ khách sạn</u> quảng cáo phòng, cập nhật tình trạng, xem thống kê sử dụng và doanh thu; <u>Mobile App</u> cho <u>du khách</u> tìm phòng, đặt phòng, thanh toán trực tuyến; <u>Back-end Server</u> cho <u>quản trị viên</u> quản lý hồ sơ hai nhóm trên. Hệ thống dùng <u>dịch vụ bên thứ ba</u> cho <u>bản đồ</u> và <u>thanh toán</u>.
+              Hệ thống gồm 3 phần: <u>Web</u> cho <u>Hotel Owner</u> quảng cáo phòng, cập nhật tình trạng, xem thống kê sử dụng và doanh thu; <u>Mobile App</u> cho <u>Tourist</u> tìm phòng, đặt phòng, thanh toán trực tuyến; <u>Back-end Server</u> cho <u>Administrator</u> quản lý hồ sơ. Hệ thống dùng <u>third-party services</u> cho <u>maps</u> và <u>online payments</u>.
             </p>
           </div>
 
           <div className="ld-scb">
-            <strong>Đối chiếu trực tiếp với SCB:</strong> Khách sạn ↔ <strong>Cơ sở</strong>; Phòng ↔ <strong>Sân con</strong>; Khoảng ngày đặt ↔ <strong>Khung giờ</strong>; 3 vai trò Du khách / Chủ khách sạn / Admin ↔ <strong>Khách hàng / Chủ sân / Admin</strong>; Bản đồ &amp; Thanh toán ↔ <strong>OpenStreetMap &amp; Ví đặt cọc</strong>.
+            <strong>Đối chiếu với SCB:</strong> Hotel ↔ Cơ sở; Room ↔ Sân con; Khoảng ngày ↔ Khung giờ; Tourist / Owner / Admin ↔ Khách hàng / Chủ sân / Admin; Maps &amp; Payment ↔ OpenStreetMap &amp; Ví cọc.
           </div>
         </div>
 
         <Buoc n={2}>
-          <div className="ld-cot ld-bang-gon ld-bang-mo">
+          <div className="ld-cot ld-bang-mo">
             <SoSanh
               cot={['Phần lý thuyết & tự đánh giá', 'Ôn ở bài nào?']}
               hang={[
-                ['1a · Các pha V-Model & lý do đặt tên V-Model', 'Bài 9 · Kiểm thử'],
-                ['1b · Đặc điểm mô hình Evolutionary & dự án phù hợp', 'Bài 2 · Quy trình phần mềm'],
-                ['3 · Viết tiếng Anh (150 từ) về 3 điều học được', 'Xem phần Tự đánh giá cuối bài này'],
+                ['1a · V-Model & lý do đặt tên', 'Bài 9 · Kiểm thử'],
+                ['1b · Evolutionary models & dự án phù hợp', 'Bài 2 · Quy trình phần mềm'],
+                ['3 · Viết tiếng Anh (150 từ) 3 điều học được', 'Phần Tự đánh giá cuối bài này'],
               ]}
             />
             <p className="ld-ghi-chu">
-              Vì cấu trúc nghiệp vụ gần như trùng khớp với SCB, bạn chỉ cần ánh xạ từ vựng sang khách sạn là vẽ được sơ đồ và viết test case rất nhanh.
+              Đề 22h3-b thi bằng tiếng Anh nên toàn bộ sơ đồ và test case mẫu dưới đây viết bằng tiếng Anh kèm 1 dòng tiếng Việt giải thích.
             </p>
           </div>
         </Buoc>
@@ -41,179 +41,224 @@ export const de22h3bSlides = [
   },
   {
     id: 'de-22h3b-use-case',
-    ten: 'Đề 22h3-b · 2a: Sơ đồ Use Case toàn hệ thống với 3 vai trò và 2 dịch vụ ngoài',
+    ten: 'Đề 22h3-b · 2a: Use Case Diagram for Hotel Booking System',
     nguon: 'Đề thi 22h3-b, câu 2a · Bài 5 Mô hình hoá',
     thi: ['22h3-b/2a'],
-    buoc: 3,
+    buoc: 2,
     noiDung: (
-      <>
+      <div className="ld-cot">
         <p className="ld-ghi-chu">
-          Cách nghĩ: đặt 3 tác nhân chính bên trái (<Thi>Du khách, Chủ khách sạn, Quản trị viên</Thi>) và 2 dịch vụ bên thứ ba bên phải (<Thi>Dịch vụ Bản đồ, Cổng Thanh toán</Thi>), mỗi nhóm nối đúng chức năng đề nêu.
+          3 tác nhân chính bên trái (Tourist, Hotel Owner, Admin) và 2 dịch vụ ngoài bên phải (Map, Payment).
         </p>
 
-        <SoDo
-          ten="Sơ đồ Use Case gợi ý cho Hotel Booking System"
-          w={960}
-          h={384}
-          vung={[{ x: 196, y: 8, w: 540, h: 368, ten: 'Hotel Booking System' }]}
-          nut={{
-            dk: { x: 16, y: 12, w: 112, h: 108, loai: 'nguoi', ten: 'Du khách' },
-            ch: { x: 16, y: 140, w: 112, h: 112, loai: 'nguoi', ten: 'Chủ khách sạn' },
-            ad: { x: 16, y: 268, w: 112, h: 112, loai: 'nguoi', ten: 'Quản trị viên' },
-            tim: { x: 228, y: 36, w: 228, h: 52, loai: 'usecase', ten: 'Tìm phòng & xem bản đồ' },
-            dat: { x: 228, y: 108, w: 228, h: 56, loai: 'usecase', ten: 'Đặt phòng & thanh toán', b: 2 },
-            qc: { x: 488, y: 140, w: 228, h: 56, loai: 'usecase', ten: 'Quảng cáo & cập nhật phòng', b: 2 },
-            tk: { x: 488, y: 220, w: 228, h: 56, loai: 'usecase', ten: 'Xem thống kê & doanh thu', b: 2 },
-            hs: { x: 228, y: 296, w: 248, h: 56, loai: 'usecase', ten: 'Quản lý hồ sơ khách & chủ KS', b: 2 },
-            map: { x: 772, y: 32, w: 172, h: 72, loai: 'ngoai', ten: 'Dịch vụ Bản đồ', b: 2 },
-            pay: { x: 772, y: 120, w: 172, h: 72, loai: 'ngoai', ten: 'Cổng Thanh toán', b: 2 },
-          }}
-          noi={[
-            { tu: 'dk', den: 'tim', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
-            { tu: 'dk', den: 'dat', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'ch', den: 'qc', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', qua: [[172, 196], [468, 196], [468, 168]], b: 2 },
-            { tu: 'ch', den: 'tk', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', qua: [[172, 204], [468, 204], [468, 248]], b: 2 },
-            { tu: 'ad', den: 'hs', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'tim', den: 'map', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'dat', den: 'pay', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', qua: [[472, 128], [752, 128], [752, 156]], b: 2 },
-          ]}
-        />
-
-        <Buoc n={3}>
-          <div className="ld-luoi">
-            <div className="ld-loi">
-              <strong>Hay mất điểm:</strong> Nhầm 3 hệ thống con (Web, Mobile, Server) thành 3 actor thay vì vẽ đúng 3 vai trò người dùng và 2 dịch vụ bên thứ ba.
-            </div>
-            <div className="ld-scb">
-              <strong>Đối chiếu SCB:</strong> Giống hệt SCB (Khách hàng, Chủ sân, Admin bên trái; OpenStreetMap, Brevo bên phải). Bản nháp AR 4.1 của SCB từng đặt Brevo bên trái, nhưng vào phòng thi luôn đặt dịch vụ ngoài sang phải.
-            </div>
-          </div>
-        </Buoc>
-      </>
+        <BaiMau>
+          <SoDo
+            ten="Use Case Diagram for Hotel Booking System"
+            w={1040}
+            h={464}
+            vung={[{ x: 184, y: 12, w: 620, h: 440, ten: 'Hotel Booking System' }]}
+            nut={{
+              dk: { x: 16, y: 28, w: 128, h: 112, loai: 'nguoi', ten: 'Tourist' },
+              ch: { x: 16, y: 188, w: 128, h: 116, loai: 'nguoi', ten: 'Hotel Owner' },
+              ad: { x: 16, y: 340, w: 128, h: 112, loai: 'nguoi', ten: 'Administrator' },
+              tim: { x: 244, y: 40, w: 344, h: 64, loai: 'usecase', ten: 'Search rooms & view map' },
+              dat: { x: 244, y: 120, w: 344, h: 64, loai: 'usecase', ten: 'Book rooms & pay online', b: 2 },
+              qc: { x: 244, y: 200, w: 344, h: 64, loai: 'usecase', ten: 'Advertise & update rooms', b: 2 },
+              tk: { x: 244, y: 280, w: 344, h: 64, loai: 'usecase', ten: 'View usage & revenue stats', b: 2 },
+              hs: { x: 244, y: 364, w: 344, h: 64, loai: 'usecase', ten: 'Manage user profiles', b: 2 },
+              map: { x: 840, y: 36, w: 184, h: 72, loai: 'ngoai', ten: 'Map Service', b: 2 },
+              pay: { x: 840, y: 116, w: 184, h: 72, loai: 'ngoai', ten: 'Payment Gateway', b: 2 },
+            }}
+            noi={[
+              { tu: 'dk', den: 'tim', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
+              { tu: 'dk', den: 'dat', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+              { tu: 'ch', den: 'qc', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+              { tu: 'ch', den: 'tk', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+              { tu: 'ad', den: 'hs', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+              { tu: 'tim', den: 'map', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+              { tu: 'dat', den: 'pay', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            ]}
+          />
+        </BaiMau>
+      </div>
+    ),
+  },
+  {
+    id: 'de-22h3b-use-case-luu-y',
+    ten: 'Đề 22h3-b · 2a: Lỗi hay mất điểm khi vẽ Use Case Hotel Booking',
+    nguon: 'Đề thi 22h3-b, câu 2a · Bài 5 Mô hình hoá',
+    thi: ['22h3-b/2a'],
+    buoc: 1,
+    noiDung: (
+      <div className="ld-luoi">
+        <div className="ld-loi">
+          <strong>Hay mất điểm:</strong> Nhầm 3 hệ thống con (Web, Mobile App, Back-end Server) thành 3 actor thay vì vẽ đúng 3 vai trò người dùng và 2 dịch vụ bên thứ ba.
+        </div>
+        <div className="ld-scb">
+          <strong>Đối chiếu SCB:</strong> Giống SCB (Khách hàng, Chủ sân, Admin bên trái; OpenStreetMap, Brevo bên phải). Bản nháp AR 4.1 của SCB từng đặt Brevo bên trái, nhưng vào phòng thi luôn đặt dịch vụ ngoài sang phải.
+        </div>
+      </div>
     ),
   },
   {
     id: 'de-22h3b-class',
-    ten: 'Đề 22h3-b · 2b: Class Diagram đối tượng miền ánh xạ trực tiếp từ SCB',
+    ten: 'Đề 22h3-b · 2b: Domain Class Diagram for Hotel Booking System',
     nguon: 'Đề thi 22h3-b, câu 2b · Bài 5 Mô hình hoá & Bài 7 Hướng đối tượng',
     thi: ['22h3-b/2b'],
-    buoc: 3,
+    buoc: 2,
     noiDung: (
-      <>
+      <div className="ld-cot">
         <p className="ld-ghi-chu">
-          Cách nghĩ: lọc danh từ cốt lõi trong miền nghiệp vụ: <Thi>NguoiDung</Thi> (Du khách / Chủ KS), <Thi>KhachSan</Thi> gồm nhiều <Thi>Phong</Thi>, khách tạo <Thi>DonDatPhong</Thi> và gắn với <Thi>ThanhToan</Thi>.
+          Lọc 5 lớp miền cốt lõi: User (Tourist / Hotel Owner), Hotel gồm nhiều Room (hợp thành), Booking và Payment.
         </p>
 
-        <SoDo
-          ten="Class Diagram gợi ý cho Hotel Booking System"
-          w={960}
-          h={384}
-          nut={{
-            nd: {
-              x: 16, y: 16, w: 224, h: 168, loai: 'lop', ten: 'NguoiDung',
-              thuocTinh: ['- maND: String', '- hoTen: String', '- vaiTro: String'],
-              phuongThuc: ['+ dangNhap()'],
-            },
-            ks: {
-              x: 368, y: 16, w: 224, h: 168, loai: 'lop', ten: 'KhachSan',
-              thuocTinh: ['- maKS: String', '- tenKS: String', '- diaChi: String'],
-              phuongThuc: ['+ xemThongKe()'],
-            },
-            ph: {
-              x: 720, y: 16, w: 224, h: 168, loai: 'lop', ten: 'Phong',
-              thuocTinh: ['- maPhong: String', '- loaiPhong: String', '- giaDem: Decimal'],
-              phuongThuc: ['+ kiemTraTrong()'],
-            },
-            dp: {
-              x: 180, y: 212, w: 256, h: 168, loai: 'lop', ten: 'DonDatPhong', b: 2,
-              thuocTinh: ['- ngayNhan: Date', '- ngayTra: Date', '- tongTien: Decimal'],
-              phuongThuc: ['+ xacNhanDon()'],
-            },
-            tt: {
-              x: 560, y: 212, w: 248, h: 168, loai: 'lop', ten: 'ThanhToan', b: 2,
-              thuocTinh: ['- maGD: String', '- soTien: Decimal', '- trangThai: String'],
-              phuongThuc: ['+ xuLyThanhToan()'],
-            },
-          }}
-          noi={[
-            { tu: 'nd', den: 'ks', kieu: 'lienKet', nhan: 'sở hữu', soTu: '1', soDen: '0..*', tuCanh: 'phai', denCanh: 'trai' },
-            { tu: 'ks', den: 'ph', kieu: 'hopThanh', soTu: '1', soDen: '1..*', tuCanh: 'phai', denCanh: 'trai' },
-            { tu: 'nd', den: 'dp', kieu: 'lienKet', soTu: '1', soDen: '0..*', tuCanh: 'duoi', denCanh: 'trai', b: 2 },
-            { tu: 'ph', den: 'dp', kieu: 'lienKet', soTu: '1', soDen: '0..*', tuCanh: 'duoi', denCanh: 'tren', qua: [[832, 198], [308, 198]], b: 2 },
-            { tu: 'dp', den: 'tt', kieu: 'lienKet', soTu: '1', soDen: '0..1', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-          ]}
-        />
-
-        <Buoc n={3}>
-          <div className="ld-luoi">
-            <div className="ld-loi">
-              <strong>Hay mất điểm:</strong> Quên phân biệt Khách sạn với Phòng (gộp chung một lớp làm không đặt được nhiều phòng), hoặc bỏ quên bội số và quan hệ hợp thành (composition).
-            </div>
-            <div className="ld-scb">
-              <strong>Đối chiếu SCB:</strong> Khớp 1–1 với chuỗi <strong>Cơ sở → Sân con → Đơn đặt sân → Giao dịch ví</strong> trong ERD (DR 2) và C4 mức 4 của SCB.
-            </div>
-          </div>
-        </Buoc>
-      </>
+        <BaiMau>
+          <SoDo
+            ten="Domain Class Diagram for Hotel Booking System"
+            w={1040}
+            h={436}
+            nut={{
+              nd: {
+                x: 16, y: 16, w: 260, h: 168, loai: 'lop', ten: 'User',
+                thuocTinh: ['- userId: String', '- fullName: String', '- role: String'],
+                phuongThuc: ['+ login()'],
+              },
+              ks: {
+                x: 388, y: 16, w: 264, h: 168, loai: 'lop', ten: 'Hotel',
+                thuocTinh: ['- hotelId: String', '- name: String', '- address: String'],
+                phuongThuc: ['+ viewRevenue()'],
+              },
+              ph: {
+                x: 764, y: 16, w: 260, h: 168, loai: 'lop', ten: 'Room',
+                thuocTinh: ['- roomId: String', '- roomType: String', '- nightlyRate: Decimal'],
+                phuongThuc: ['+ isAvailable()'],
+              },
+              dp: {
+                x: 204, y: 260, w: 268, h: 160, loai: 'lop', ten: 'Booking', b: 2,
+                thuocTinh: ['- checkIn: Date', '- checkOut: Date', '- totalAmount: Decimal'],
+                phuongThuc: ['+ confirm()'],
+              },
+              tt: {
+                x: 616, y: 260, w: 268, h: 160, loai: 'lop', ten: 'Payment', b: 2,
+                thuocTinh: ['- paymentId: String', '- amount: Decimal', '- status: String'],
+                phuongThuc: ['+ process()'],
+              },
+            }}
+            noi={[
+              { tu: 'nd', den: 'ks', kieu: 'lienKet', nhan: 'owns', soTu: '1', soDen: '0..*', tuCanh: 'phai', denCanh: 'trai' },
+              { tu: 'ks', den: 'ph', kieu: 'hopThanh', soTu: '1', soDen: '1..*', tuCanh: 'phai', denCanh: 'trai' },
+              { tu: 'nd', den: 'dp', kieu: 'lienKet', soTu: '1', soDen: '0..*', tuCanh: 'duoi', denCanh: 'trai', b: 2 },
+              { tu: 'ph', den: 'dp', kieu: 'lienKet', soTu: '1', soDen: '0..*', tuCanh: 'duoi', denCanh: 'tren', qua: [[894, 224], [360, 224]], b: 2 },
+              { tu: 'dp', den: 'tt', kieu: 'lienKet', soTu: '1', soDen: '0..1', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            ]}
+          />
+        </BaiMau>
+      </div>
+    ),
+  },
+  {
+    id: 'de-22h3b-class-luu-y',
+    ten: 'Đề 22h3-b · 2b: Lỗi hay gặp ở Class Diagram Hotel Booking',
+    nguon: 'Đề thi 22h3-b, câu 2b · Bài 5 Mô hình hoá & Bài 7 Hướng đối tượng',
+    thi: ['22h3-b/2b'],
+    buoc: 1,
+    noiDung: (
+      <div className="ld-luoi">
+        <div className="ld-loi">
+          <strong>Hay mất điểm:</strong> Gộp chung Hotel và Room thành một lớp (không đặt được nhiều phòng trong một khách sạn), hoặc quên bội số và quan hệ hợp thành (composition).
+        </div>
+        <div className="ld-scb">
+          <strong>Đối chiếu SCB:</strong> Khớp 1–1 với chuỗi Cơ sở → Sân con → Đơn đặt sân → Giao dịch ví trong ERD (DR 2) và C4 mức 4 của SCB.
+        </div>
+      </div>
     ),
   },
   {
     id: 'de-22h3b-test-case',
-    ten: 'Đề 22h3-b · 2c: Năm test case trọng tâm cho "Book hotel rooms"',
+    ten: 'Đề 22h3-b · 2c: Test Cases for "Book hotel rooms" (TC01–TC03)',
+    nguon: 'Đề thi 22h3-b, câu 2c · Bài 9 Kiểm thử',
+    thi: ['22h3-b/2c'],
+    buoc: 1,
+    noiDung: (
+      <div className="ld-cot ld-bang-tc">
+        <p className="ld-ghi-chu">
+          Phủ 5 rủi ro đặt phòng: đặt hợp lệ, trùng lịch, biên ngày nhận–trả, lỗi thanh toán và đặt đồng thời.
+        </p>
+
+        <BaiMau>
+          <SoSanh
+            cot={['ID', 'Objective & Input', 'Steps', 'Expected Result']}
+            hang={[
+              [
+                'TC01',
+                'Valid booking. Room 201 free 10–12 Aug ($50/night); valid card.',
+                <div className="ld-dong-buoc" key="s1">
+                  <p>1. Search 10–12 Aug, pick Room 201.</p>
+                  <p>2. Click Book and pay $100.</p>
+                </div>,
+                <span key="e1">Booking <Thi>Confirmed</Thi>, Room 201 locked, receipt sent.</span>,
+              ],
+              [
+                'TC02',
+                'Overlapping dates. Room 201 booked 10–12 Aug; user picks 11–13 Aug.',
+                <div className="ld-dong-buoc" key="s2">
+                  <p>1. Search 11–13 Aug.</p>
+                  <p>2. Try to book Room 201.</p>
+                </div>,
+                <span key="e2">Blocked: <Thi>"Room unavailable for selected dates"</Thi>.</span>,
+              ],
+              [
+                'TC03',
+                'Zero-night boundary. Check-in = check-out = 12 Aug.',
+                <div className="ld-dong-buoc" key="s3">
+                  <p>1. Pick check-in = check-out.</p>
+                  <p>2. Click Search / Book.</p>
+                </div>,
+                'Error: "Check-out must be after check-in".',
+              ],
+            ]}
+          />
+        </BaiMau>
+      </div>
+    ),
+  },
+  {
+    id: 'de-22h3b-test-case-tiep',
+    ten: 'Đề 22h3-b · 2c: Test Cases for "Book hotel rooms" (TC04–TC05)',
     nguon: 'Đề thi 22h3-b, câu 2c · Bài 9 Kiểm thử',
     thi: ['22h3-b/2c'],
     buoc: 2,
     noiDung: (
-      <div className="ld-cot ld-bang-gon ld-bang-tc">
-        <p className="ld-ghi-chu">
-          Cách nghĩ: phủ 5 rủi ro cốt lõi của đặt phòng (giống hệt đặt sân SCB): đặt hợp lệ, đặt trùng ngày, biên ngày nhận–trả, thanh toán thất bại và hai người cùng đặt 1 phòng.
-        </p>
-
-        <SoSanh
-          cot={['Mã', 'Mục tiêu & đầu vào', 'Các bước thực hiện', 'Kết quả mong đợi']}
-          hang={[
-            [
-              'TC01',
-              'Đặt phòng hợp lệ. Phòng 201 trống 10/08–12/08 (2 đêm × 500.000đ); thẻ hợp lệ.',
-              '1. Tìm phòng 10/08–12/08, chọn phòng 201. 2. Nhấn Đặt phòng và thanh toán 1.000.000đ.',
-              <span key="e1">Tạo đơn trạng thái <Thi>Đã xác nhận</Thi>, khóa phòng 201 hai đêm đó, gửi xác nhận.</span>,
-            ],
-            [
-              'TC02',
-              'Trùng lịch đã đặt. Phòng 201 đã có đơn 10/08–12/08; khách chọn 11/08–13/08.',
-              '1. Tìm phòng ngày 11/08–13/08. 2. Thử chọn phòng 201 để đặt.',
-              <span key="e2">Không cho đặt phòng 201, báo <Thi>"Phòng không trống trong khoảng ngày này"</Thi>.</span>,
-            ],
-            [
-              'TC03',
-              'Biên ngày không hợp lệ. Ngày nhận 12/08, ngày trả 12/08 (0 đêm) hoặc ngày nhận quá khứ.',
-              '1. Chọn ngày nhận = ngày trả. 2. Nhấn Tìm / Đặt phòng.',
-              'Chặn tiếp tục, báo "Ngày trả phải sau ngày nhận ít nhất 1 đêm".',
-            ],
-            {
-              b: 2,
-              o: [
+      <div className="ld-cot ld-bang-tc">
+        <BaiMau>
+          <SoSanh
+            cot={['ID', 'Objective & Input', 'Steps', 'Expected Result']}
+            hang={[
+              [
                 'TC04',
-                'Thanh toán thất bại. Phòng 201 trống; cổng thanh toán từ chối giao dịch.',
-                '1. Chọn phòng 201, nhấn Đặt. 2. Giả lập cổng thanh toán trả lỗi.',
-                'Đơn ở trạng thái Thất bại/Hủy, phòng 201 được nhả về trạng thái trống.',
+                'Payment failure. Room 201 free; Payment Gateway declines card.',
+                <div className="ld-dong-buoc" key="s4">
+                  <p>1. Select Room 201 and click Book.</p>
+                  <p>2. Simulate gateway decline.</p>
+                </div>,
+                'Booking marked Failed/Cancelled; Room 201 is released back to available.',
               ],
-            },
-            {
-              b: 2,
-              o: [
+              [
                 'TC05',
-                'Đặt đồng thời (Concurrency). Hai du khách cùng đặt phòng 201 ngày 10/08–12/08.',
-                '1. Cả hai mở phòng 201 cùng lúc. 2. Gửi yêu cầu đặt đồng thời.',
-                <span key="e5"><Thi>Đúng 1 người đặt thành công</Thi>; người còn lại nhận báo phòng vừa được đặt.</span>,
+                'Concurrent booking. Two tourists book Room 201 for 10–12 Aug simultaneously.',
+                <div className="ld-dong-buoc" key="s5">
+                  <p>1. Both open Room 201 at the same time.</p>
+                  <p>2. Submit booking concurrently.</p>
+                </div>,
+                <span key="e5"><Thi>Exactly one booking succeeds</Thi>; the other sees "Room just booked".</span>,
               ],
-            },
-          ]}
-        />
+            ]}
+          />
+        </BaiMau>
 
         <Buoc n={2}>
           <div className="ld-scb">
-            <strong>Đối chiếu SCB:</strong> Khớp trực tiếp với 3 nhóm kịch bản trọng tâm của SCB (TR 2.2, TS 3): <strong>DAT</strong> (đặt hợp lệ &amp; biên), <strong>TRUNG</strong> (chống đặt trùng đồng thời) và <strong>COC</strong> (lỗi thanh toán không giữ chỗ).
+            <strong>Đối chiếu SCB:</strong> Khớp trực tiếp với 3 nhóm kịch bản của SCB (TR 2.2, TS 3): DAT (đặt hợp lệ &amp; biên), TRUNG (chống đặt trùng đồng thời) và COC (lỗi thanh toán không giữ chỗ).
           </div>
         </Buoc>
       </div>
