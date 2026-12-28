@@ -1,11 +1,10 @@
 import { Buoc, DienThoai, useBuoc } from '../../khung'
 import './hinh.css'
 
-/* Slide 1: Minh họa tình huống mở bài SCB — khách bị bất ngờ vì giá nhảy từ 100K lên 130.000đ */
 export function MoBaiSCB() {
   const buoc = useBuoc()
   return (
-    <div className="gd-scb" aria-label="Tình huống đặt sân SCB: giá hiện khác nhau giữa hai bước">
+    <div className="gd-scb" aria-label="SCB giải thích hệ số giá ở bước xác nhận">
       <div className="gd-scb-card">
         <div className="gd-scb-head">
           <span>1. Màn hình chọn khung giờ</span>
@@ -16,14 +15,15 @@ export function MoBaiSCB() {
           <div className="gd-scb-slot gd-scb-slot-on"><strong>18:00</strong><span className="gd-scb-sub">Đã chọn</span></div>
           <div className="gd-scb-slot gd-scb-slot-on"><strong>19:00</strong><span className="gd-scb-sub">Đã chọn</span></div>
         </div>
-        <div className="gd-scb-sub">Khách thấy mỗi ô ghi 100K nên nhẩm trong đầu là 200.000đ.</div>
+        <div className="gd-scb-row"><span>18:00 – 20:00</span><strong>260.000 đ</strong></div>
+        <span className="gd-scb-btn">Tiếp tục →</span>
       </div>
 
       {buoc >= 2 && (
         <div className="gd-scb-card" style={{ marginTop: 10 }}>
           <div className="gd-scb-head">
             <span>2. Sang màn hình xác nhận</span>
-            <span className="gd-scb-chip gd-scb-chip-loi">Tăng 60.000đ</span>
+            <span className="gd-scb-chip">Cao điểm ×1,3</span>
           </div>
           <div className="gd-scb-row"><span>18:00 – 19:00 (Cao điểm ×1,30)</span><strong>130.000 đ</strong></div>
           <div className="gd-scb-row"><span>19:00 – 20:00 (Cao điểm ×1,30)</span><strong>130.000 đ</strong></div>
@@ -52,12 +52,12 @@ export function CapThanThienNhatQuan() {
               <div className="loi"><span>Health check</span><span className="gd-scb-chip gd-scb-chip-loi">Tiếng Anh</span></div>
             </div>
             <div className="gd-scb-card" style={{ marginTop: 8 }}>
-              <div className="gd-scb-row"><span>Khách An · Ví</span><strong>386.000 đ</strong></div>
-              <span className="gd-scb-btn">Submit 100.000 đ</span>
+              <div className="gd-scb-row"><span>Khách B · Ví</span><strong>200.000 đ</strong></div>
+              <span className="gd-scb-btn">Cấp 100.000 đ cho B</span>
             </div>
           </div>
         </DienThoai>
-        <p className="gd-giai-thich">Trộn chữ tiếng Anh kỹ thuật ("Health check", "Submit") giữa giao diện tiếng Việt.</p>
+        <p className="gd-giai-thich">“Health check” buộc người quản trị phải dịch tên mục.</p>
       </div>
 
       <Buoc n={2}>
@@ -72,15 +72,15 @@ export function CapThanThienNhatQuan() {
               <div className="gd-scb-menu">
                 <div className="on"><span>Cấp tiền vào ví</span><span>→</span></div>
                 <div><span>Danh mục ngày lễ</span><span>→</span></div>
-                <div><span>Tình trạng hệ thống</span><span className="gd-scb-chip">Tiếng Việt</span></div>
+                <div><span>Kiểm tra tình trạng hệ thống</span><span>→</span></div>
               </div>
               <div className="gd-scb-card" style={{ marginTop: 8 }}>
-                <div className="gd-scb-row"><span>Khách An · Ví</span><strong>386.000 đ</strong></div>
-                <span className="gd-scb-btn">Cấp 100.000 đ cho An</span>
+                <div className="gd-scb-row"><span>Khách B · Ví</span><strong>200.000 đ</strong></div>
+                <span className="gd-scb-btn">Cấp 100.000 đ cho B</span>
               </div>
             </div>
           </DienThoai>
-          <p className="gd-giai-thich">Đồng bộ tiếng Việt gần gũi với công việc của quản trị viên; nút hành động nêu rõ kết quả.</p>
+          <p className="gd-giai-thich">Tên mới nói rõ việc cần làm. Nút cấp tiền vẫn giữ nguyên.</p>
         </div>
       </Buoc>
     </div>
@@ -100,16 +100,16 @@ export function CapItBatNgo() {
             </div>
             <div className="gd-scb-slots">
               <div className="gd-scb-slot"><strong>17:00</strong><span className="gd-scb-sub">100K</span></div>
-              <div className="gd-scb-slot gd-scb-slot-on"><strong>18:00</strong><span className="gd-scb-sub">100K</span></div>
-              <div className="gd-scb-slot gd-scb-slot-on"><strong>19:00</strong><span className="gd-scb-sub">100K</span></div>
+              <div className="gd-scb-slot gd-scb-slot-on"><strong>18:00</strong><span className="gd-scb-sub">Đã chọn</span></div>
+              <div className="gd-scb-slot gd-scb-slot-on"><strong>19:00</strong><span className="gd-scb-sub">Đã chọn</span></div>
             </div>
             <div className="gd-scb-card">
-              <div className="gd-scb-row"><span>Tạm tính khi bấm Tiếp tục</span><strong style={{ color: '#b83b32' }}>260.000 đ?</strong></div>
-              <div className="gd-scb-sub">Ô giờ chỉ ghi 100K nhưng tổng lại nhân hệ số 1,30 ở trang sau.</div>
+              <div className="gd-scb-row"><span>18:00 – 20:00</span><strong>260.000 đ</strong></div>
+              <span className="gd-scb-btn">Tiếp tục →</span>
             </div>
           </div>
         </DienThoai>
-        <p className="gd-giai-thich">Giá hiển thị ở ô giờ không khớp tổng tiền, làm khách hụt hẫng khi sang bước xác nhận.</p>
+        <p className="gd-giai-thich">Khách chưa biết vì sao tổng tiền cao hơn 60.000đ.</p>
       </div>
 
       <Buoc n={2}>
@@ -128,11 +128,11 @@ export function CapItBatNgo() {
               </div>
               <div className="gd-scb-card">
                 <div className="gd-scb-row"><span>18:00 – 20:00 (2 khung giờ)</span><strong>260.000 đ</strong></div>
-                <div className="gd-scb-sub">Giá trên ô đã nhân sẵn hệ số cao điểm, khớp 100% trang sau.</div>
+                <span className="gd-scb-btn">Tiếp tục →</span>
               </div>
             </div>
           </DienThoai>
-          <p className="gd-giai-thich">Khách tính nhẩm được ngay 130K × 2 = 260.000đ, không bị bất ngờ ở bước cuối.</p>
+          <p className="gd-giai-thich">Mỗi giờ ghi 130K nên khách tự kiểm tra được tổng tiền.</p>
         </div>
       </Buoc>
     </div>
@@ -159,7 +159,7 @@ export function CapKhoiPhucPhongLoi() {
             <div className="gd-scb-sub" style={{ marginTop: 8 }}>Hệ thống cho phép thêm hai quy tắc Cuối tuần giống hệt nhau mà không nhắc.</div>
           </div>
         </DienThoai>
-        <p className="gd-giai-thich">Thiếu kiểm tra trùng lặp khi nhập liệu; chủ sân dễ lưu nhầm cấu hình sai.</p>
+        <p className="gd-giai-thich">Để phòng lỗi, hãy cảnh báo khi chủ sân nhập trùng quy tắc.</p>
       </div>
 
       <Buoc n={2}>
@@ -184,7 +184,7 @@ export function CapKhoiPhucPhongLoi() {
               </div>
             </div>
           </DienThoai>
-          <p className="gd-giai-thich">Báo trước số tiền hoàn theo mốc 0/12/24 giờ và luôn đặt nút Giữ đơn để quay lại.</p>
+          <p className="gd-giai-thich">Nút Giữ đơn giúp khách dừng lại trước khi hủy.</p>
         </div>
       </Buoc>
     </div>
@@ -196,7 +196,7 @@ export function CapHuongDanDaDang() {
   return (
     <div className="gd-cap">
       <div className="gd-cot-dt">
-        <span className="gd-nhan gd-nhan-do">Thiếu dẫn đường</span>
+        <span className="gd-nhan gd-nhan-do">Ví dụ giả định thiếu hướng dẫn</span>
         <DienThoai>
           <div className="gd-scb">
             <div className="gd-scb-head"><span>Đặt sân</span></div>
@@ -235,7 +235,7 @@ export function CapHuongDanDaDang() {
               <span className="gd-scb-btn">Xác nhận đặt sân &amp; cọc</span>
             </div>
           </DienThoai>
-          <p className="gd-giai-thich">Có thanh bước, tách rõ tổng–cọc–số dư còn lại, và chú thích đầy đủ trạng thái khung giờ.</p>
+          <p className="gd-giai-thich">Khách biết mình đang ở đâu và sẽ còn bao nhiêu tiền.</p>
         </div>
       </Buoc>
     </div>
@@ -274,40 +274,29 @@ export function FormTimSanWeb() {
 export function BieuDienSoVaTuongTu() {
   const buoc = useBuoc()
   return (
-    <svg className="gd-hinh-svg" viewBox="0 0 920 220" role="img" aria-label="So sánh biểu diễn số và biểu diễn tương tự">
-      <g>
-        <rect x="8" y="12" width="276" height="196" rx="14" fill="var(--card)" stroke="var(--edge)" strokeWidth="1.6" />
-        <text x="28" y="46" fontSize="18" fontWeight="700" fill="currentColor">Biểu diễn số (Digital)</text>
-        <rect x="28" y="68" width="236" height="58" rx="8" fill="var(--field)" stroke="var(--net)" />
-        <text x="146" y="106" textAnchor="middle" fontSize="28" fontWeight="700" fill="var(--xanh)">62.400 đ</text>
-        <text x="28" y="156" fontSize="15" fill="var(--ink-2)">Gọn, tốn ít diện tích.</text>
-        <text x="28" y="180" fontSize="15" fill="var(--ink-2)">Đọc đúng giá trị tuyệt đối.</text>
+    <svg className="gd-hinh-svg" viewBox="0 0 1080 232" role="img" aria-label="So sánh số tiền hoàn với tỷ lệ hoàn cọc theo thời gian">
+      <rect x="4" y="4" width="384" height="224" rx="12" fill="var(--card)" stroke="var(--edge)" />
+      <g textAnchor="middle" fill="currentColor" fontSize="20">
+        <text x="196" y="40" fontWeight="600">Biểu diễn số (Digital)</text>
+        <text x="196" y="112" fontSize="40" fill="var(--xanh)">62.400đ</text>
+        <text x="196" y="144" fill="var(--ink-2)">80% của 78.000đ</text>
+        <text x="196" y="180">Con số chiếm ít chỗ và cho biết</text>
+        <text x="196" y="208">chính xác số tiền được hoàn.</text>
       </g>
-
       {buoc >= 2 && (
-        <g className="nut">
-          <rect x="312" y="12" width="600" height="196" rx="14" fill="var(--card)" stroke="var(--xanh)" strokeWidth="1.8" />
-          <text x="336" y="46" fontSize="18" fontWeight="700" fill="var(--xanh)">Biểu diễn tương tự (Analog): nhìn một giây là thấy mức độ</text>
-
-          {/* Đồng hồ kim */}
-          <circle cx="400" cy="124" r="44" fill="var(--field)" stroke="var(--net)" strokeWidth="2" />
-          <line x1="400" y1="124" x2="426" y2="96" stroke="var(--xanh)" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="400" cy="124" r="4" fill="var(--xanh)" />
-          <text x="400" y="190" textAnchor="middle" fontSize="14" fill="var(--ink-2)">Đồng hồ kim</text>
-
-          {/* Thanh ngang tỉ lệ */}
-          <rect x="488" y="108" width="160" height="22" rx="6" fill="var(--field)" stroke="var(--net)" />
-          <rect x="488" y="108" width="120" height="22" rx="6" fill="var(--xanh)" />
-          <text x="568" y="96" textAnchor="middle" fontSize="14" fill="currentColor">Sức chứa: 75%</text>
-          <text x="568" y="190" textAnchor="middle" fontSize="14" fill="var(--ink-2)">Thanh mức độ</text>
-
-          {/* Thanh mốc hoàn cọc SCB */}
-          <rect x="684" y="108" width="204" height="16" rx="8" fill="var(--field)" stroke="var(--net)" />
-          <rect x="780" y="108" width="108" height="16" rx="8" fill="var(--xanh)" />
-          <text x="688" y="146" fontSize="13" fill="var(--ink-2)">0g (0%)</text>
-          <text x="760" y="146" fontSize="13" fill="var(--ink-2)">12g (50%)</text>
-          <text x="836" y="146" fontSize="13" fontWeight="700" fill="var(--xanh)">24g+ (80%)</text>
-          <text x="786" y="190" textAnchor="middle" fontSize="14" fill="var(--ink-2)">Mốc hoàn cọc SCB</text>
+        <g fill="currentColor" fontSize="20">
+          <rect x="408" y="4" width="668" height="224" rx="12" fill="var(--card)" stroke="var(--xanh)" />
+          <text x="436" y="40" fontWeight="600">Biểu diễn tương tự (Analog) theo thời gian trước giờ chơi</text>
+          {[['Dưới 12 giờ', 0], ['Từ 12 đến dưới 24 giờ', 50], ['Từ 24 giờ trở lên', 80]].map(([moc, tiLe], i) => (
+            <g key={moc} transform={`translate(436 ${60 + i * 32})`}>
+              <text y="16">{moc}</text>
+              <rect x="248" width="280" height="16" rx="4" fill="var(--field)" stroke="var(--net)" />
+              <rect x="248" width={2.8 * tiLe} height="16" rx="4" fill="var(--xanh)" />
+              <text x="544" y="16">{tiLe}%</text>
+            </g>
+          ))}
+          <text x="436" y="180">Độ dài các thanh giúp ta nhìn nhanh mức hoàn cọc,</text>
+          <text x="436" y="208">so sánh các mức và nhận ra giá trị bất thường.</text>
         </g>
       )}
     </svg>
@@ -356,15 +345,14 @@ export function VietLaiThongBaoLoi() {
           <div className="gd-dialog-gia">
             <strong>Số dư ví chưa đủ để đặt cọc</strong>
             <p style={{ fontSize: 16, color: 'var(--ink-2)' }}>
-              Đơn này cần cọc 78.000 đ, ví của bạn hiện có 50.000 đ (thiếu 28.000 đ). Bạn có thể nạp thêm vào ví hoặc đổi sang đặt 1 khung giờ.
+              Bạn cần cọc 78.000đ. Ví còn 50.000đ, thiếu 28.000đ. Bạn có thể chọn lại khung giờ hoặc liên hệ quản trị viên để được cấp thêm tiền.
             </p>
             <div className="gd-nut-hang">
-              <span className="gd-nut-gia gd-nut-gia-chinh">Nạp thêm vào ví</span>
-              <span className="gd-nut-gia">Chọn lại khung giờ</span>
+              <span className="gd-nut-gia gd-nut-gia-chinh">Chọn lại khung giờ</span>
             </div>
           </div>
           <p style={{ fontSize: 17, color: 'var(--ink-2)' }}>
-            Lịch sự, đúng ngữ cảnh, nêu rõ số tiền thiếu và đặt sẵn hai nút giải quyết ngay tại chỗ.
+            Khách biết mình thiếu bao nhiêu và có thể chọn lại giờ ngay.
           </p>
         </div>
       </Buoc>
@@ -381,7 +369,7 @@ export function WireframeTungBuoc() {
         <div className="gd-wf-bar">
           <span>← Quay lại</span>
           <span>Xác nhận đặt cọc</span>
-          <span>Bước 1/2</span>
+          <span>Bước 1/3</span>
         </div>
 
         <div className="gd-wf-box">
@@ -437,7 +425,7 @@ export function WireframeDanhSo() {
     <div className="gd-wf-khung" aria-label="Wireframe đã đánh số thành phần từ 1 đến 5">
       <div className="gd-wf-bar">
         <span className="gd-wf-dong"><i className="gd-so-tron">1</i>← Quay lại</span>
-        <span>Xác nhận cọc</span>
+        <span>1/3 · Xác nhận</span>
       </div>
       <div className="gd-wf-box">
         <div className="gd-wf-dong"><i className="gd-so-tron">2</i><strong>Sân 1 · 18:00–20:00</strong></div>
@@ -482,5 +470,102 @@ export function PhacThaoNgheNhac() {
         <span>Thư viện</span>
       </div>
     </div>
+  )
+}
+
+function SoDo({ ten, ma, cao, children }) {
+  return (
+    <svg className="gd-hinh-svg" viewBox={`0 0 1080 ${cao}`} role="img" aria-label={ten}
+      style={{ '--gd-dau': `url(#gd-${ma})` }}>
+      <defs>
+        <marker id={`gd-${ma}`} markerWidth="12" markerHeight="12" refX="10" refY="6"
+          orient="auto" markerUnits="userSpaceOnUse">
+          <path d="M0 0 L12 6 L0 12 Z" fill="var(--xanh)" />
+        </marker>
+      </defs>
+      {children}
+    </svg>
+  )
+}
+
+function Hop({ x, y, w, ten, phu }) {
+  return (
+    <g transform={`translate(${x} ${y})`} textAnchor="middle" fill="currentColor">
+      <rect width={w} height="76" rx="12" fill="var(--card)" stroke="var(--edge)" strokeWidth="2" />
+      <text x={w / 2} y={phu ? 32 : 44} fontSize="21" fontWeight="600">{ten}</text>
+      {phu && <text x={w / 2} y="60" fontSize="18" fill="var(--ink-2)">{phu}</text>}
+    </g>
+  )
+}
+
+function MuiTen({ d, x, y, children }) {
+  return (
+    <g fill="var(--xanh)">
+      <path d={d} fill="none" stroke="var(--xanh)" strokeWidth="2.4" markerEnd="var(--gd-dau)" />
+      {children && <text x={x} y={y} textAnchor="middle" fontSize="18">{children}</text>}
+    </g>
+  )
+}
+
+export function SoDoMVC() {
+  const buoc = useBuoc()
+  return (
+    <SoDo ma="mvc" ten="Các thao tác đặt sân trong mô hình MVC" cao={252}>
+      <Hop x={4} y={16} w={180} ten="Người dùng" phu="Bấm chọn giờ" />
+      <MuiTen d="M184 56 H316" x={248} y={40}>Thao tác</MuiTen>
+      <Hop x={320} y={16} w={248} ten="Controller" phu="Xử lý thao tác" />
+      {buoc >= 2 && <>
+        <MuiTen d="M568 56 H792" x={680} y={40}>Yêu cầu hiển thị</MuiTen>
+        <Hop x={796} y={16} w={280} ten="View" phu="Lưới giờ hoặc danh sách" />
+        <Hop x={532} y={172} w={296} ten="Model" phu="Lịch sân và đơn đặt" />
+        <MuiTen d="M444 92 V196 Q444 212 460 212 H528" x={336} y={156}>Cập nhật dữ liệu</MuiTen>
+      </>}
+      {buoc >= 3 && <MuiTen d="M936 92 V196 Q936 212 920 212 H832" x={816} y={140}>Truy vấn trạng thái</MuiTen>}
+    </SoDo>
+  )
+}
+
+export function VongLapUI() {
+  const buoc = useBuoc()
+  return (
+    <SoDo ma="lap" ten="Người dùng thử bản mẫu và nhóm điều chỉnh đến khi đạt yêu cầu" cao={220}>
+      <Hop x={4} y={56} w={216} ten="1. Phân tích" phu="Nhu cầu người dùng" />
+      <MuiTen d="M220 96 H284" />
+      <Hop x={288} y={56} w={244} ten="2. Dựng bản mẫu" phu="Bản giấy rồi bản động" />
+      {buoc >= 2 && <>
+        <MuiTen d="M532 96 H596" />
+        <Hop x={600} y={56} w={228} ten="3. Đánh giá" phu="Người dùng thử" />
+      </>}
+      {buoc >= 3 && <>
+        <MuiTen d="M712 56 V44 Q712 36 704 36 H420 Q408 36 408 48 V52" x={560} y={24}>Sửa bản mẫu</MuiTen>
+        <MuiTen d="M712 132 V168 Q712 180 700 180 H124 Q112 180 112 168 V136" x={412} y={208}>Phân tích lại nhu cầu</MuiTen>
+        <MuiTen d="M828 96 H912" x={868} y={80}>Đạt</MuiTen>
+        <Hop x={916} y={56} w={160} ten="Cài đặt UI" />
+      </>}
+    </SoDo>
+  )
+}
+
+export function CayTacVu() {
+  const buoc = useBuoc()
+  const buocDat = [
+    ['Tìm cơ sở', 'Lọc theo quận, môn'],
+    ['Chọn giờ', 'Xem giờ trống và giá'],
+    ['Xem tiền cọc', 'Đối chiếu số dư ví'],
+    ['Xác nhận', 'Khóa lịch sân'],
+  ]
+  return (
+    <SoDo ma="hta" ten="Bốn tác vụ khi đặt sân cầu lông" cao={212}>
+      <Hop x={388} y={4} w={304} ten="Đặt sân cầu lông (SCB)" />
+      {buoc >= 2 && <>
+        <path d="M540 80 V104 M144 104 H936" fill="none" stroke="var(--xanh)" strokeWidth="2.4" />
+        {buocDat.map(([ten, phu], i) => (
+          <g key={ten} transform={`translate(${i * 272} 0)`}>
+            <MuiTen d={['M144 104 Q132 104 132 116 V128', 'M132 104 V128', 'M132 104 V128', 'M120 104 Q132 104 132 116 V128'][i]} />
+            <Hop x={4} y={132} w={256} ten={`${i + 1}. ${ten}`} phu={phu} />
+          </g>
+        ))}
+      </>}
+    </SoDo>
   )
 }

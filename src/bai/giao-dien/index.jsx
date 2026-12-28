@@ -1,6 +1,6 @@
-import { Buoc, Nho, ViDu, Thi, SoSanh, SoDo, HoiNhanh, BaiMau } from '../../khung'
+import { Buoc, Nho, ViDu, Thi, SoSanh, HoiNhanh, BaiMau } from '../../khung'
 import {
-  MoBaiSCB,
+  MoBaiSCB, SoDoMVC, VongLapUI, CayTacVu,
   CapThanThienNhatQuan,
   CapItBatNgo,
   CapKhoiPhucPhongLoi,
@@ -28,13 +28,13 @@ export default {
   slides: [
     {
       id: 'mo-bai',
-      ten: 'Chức năng chạy đúng, nhưng giá nhảy bất ngờ là khách thoát ngay',
-      nguon: 'Bài 8, trang 1–8',
+      ten: 'Vì sao hai giờ sân giá 100K lại hết 260.000đ?',
+      nguon: 'Bài 8, trang 1–8 · Ảnh SCB d09, d10',
       buoc: 3,
       noiDung: (
         <div className="gd-mo-bai">
           <div>
-            <p>Tuân viết API tính tiền cọc SCB rất chuẩn. Nhưng lúc chọn giờ, ô 18:00 ghi 100K, sang trang sau lại nhảy lên 130.000đ vì giờ cao điểm. Khách tưởng tính nhầm nên thoát web.</p>
+            <p>Các ô trống trên SCB ghi 100K. Khách chọn hai giờ, thanh tổng đã báo 260.000đ. Đến trang xác nhận, khách mới biết mỗi giờ cao điểm tính bằng 1,3 lần giá thường.</p>
             <Buoc n={2}>
               <p>Giao diện người dùng (User Interface, UI) là phần khách trực tiếp nhìn và thao tác. Người dùng thường đánh giá cả phần mềm qua giao diện hơn là chức năng phía sau.</p>
             </Buoc>
@@ -104,7 +104,7 @@ export default {
             <Buoc n={2}>
               <div className="gd-the">
                 <strong><Thi>Có thể khôi phục</Thi></strong>
-                <p>Recoverability: có nút hoàn tác, xác nhận trước thao tác nguy hiểm hoặc quay lại bước trước.</p>
+                <p>Khôi phục (Recoverability) giúp người dùng trở về trạng thái trước khi mắc lỗi, chẳng hạn bằng nút Hoàn tác.</p>
               </div>
               <div className="gd-the">
                 <strong><Thi>Hướng dẫn người dùng</Thi></strong>
@@ -121,48 +121,48 @@ export default {
     },
     {
       id: 'nguyen-tac-than-thien',
-      ten: 'Thân thiện và nhất quán: đừng trộn tiếng Anh kỹ thuật vào màn hình tiếng Việt',
+      ten: 'Tên mục nên dùng từ quen thuộc và nhất quán',
       nguon: 'Bài 8, trang 11 · Ảnh SCB d15',
       buoc: 2,
       noiDung: (
         <>
-          <p>Trang quản trị SCB đặt mục “Health check” xen giữa các mục tiếng Việt như Cấp tiền vào ví và Danh mục ngày lễ. Thuật ngữ kỹ thuật này khó hiểu với người vận hành và làm mất tính nhất quán.</p>
+          <p>Trang quản trị SCB có mục “Health check” bên cạnh “Cấp tiền vào ví” và “Danh mục ngày lễ”. Người quản trị muốn biết hệ thống có đang hoạt động bình thường không. Họ sẽ tìm ở đâu?</p>
           <CapThanThienNhatQuan />
         </>
       ),
     },
     {
       id: 'nguyen-tac-it-bat-ngo',
-      ten: 'Ít bất ngờ: giá thấy lúc chọn phải khớp giá lúc tính tiền',
+      ten: 'Khách cần thấy giá cao điểm ngay khi chọn giờ',
       nguon: 'Bài 8, trang 11 · Ảnh SCB d09, d10',
       buoc: 2,
       noiDung: (
         <>
-          <p>Trong bản SCB thật, lưới chọn giờ ghi 100K ở các ô 17:00 đến 20:00, nhưng sang màn hình xác nhận mỗi khung lại tính 130.000đ do hệ số giờ cao điểm. Phản hồi giá muộn làm người dùng thấy bị bất ngờ.</p>
+          <p>Các ô trống ghi 100K nên khách nhẩm hai giờ hết 200.000đ. Thanh tổng đã báo 260.000đ trước khi khách bấm Tiếp tục. Phải sang trang xác nhận, khách mới thấy hệ số cao điểm 1,3.</p>
           <CapItBatNgo />
         </>
       ),
     },
     {
       id: 'nguyen-tac-khoi-phuc',
-      ten: 'Phòng lỗi và khôi phục: chặn nhập trùng, cho phép quay đầu trước khi hủy',
+      ten: 'Hỏi lại giúp phòng lỗi, hoàn tác giúp khôi phục',
       nguon: 'Bài 8, trang 11 · Ảnh SCB d11, d13',
       buoc: 2,
       noiDung: (
         <>
-          <p>Màn hình bảng giá SCB cho thêm hai quy tắc Cuối tuần giống hệt nhau mà không nhắc. Ngược lại, hộp thoại hủy sân làm rất tốt: hiện mốc 0/12/24 giờ, tiền hoàn 62.400đ và nút Giữ đơn để quay lại.</p>
+          <p>SCB hỏi lại trước khi hủy để khách kịp giữ đơn. Đó là phòng lỗi. Khôi phục giúp người dùng trở về trạng thái bình thường sau khi mắc lỗi. Chẳng hạn, nhóm có thể thêm nút Hoàn tác để chủ sân lấy lại quy tắc giá vừa xóa nhầm.</p>
           <CapKhoiPhucPhongLoi />
         </>
       ),
     },
     {
       id: 'nguyen-tac-huong-dan',
-      ten: 'Hướng dẫn và đa dạng người dùng: luôn cho biết đang ở bước nào',
+      ten: 'Thanh tiến trình cho khách biết còn mấy bước để đặt sân',
       nguon: 'Bài 8, trang 11 · Ảnh SCB d09, d10',
       buoc: 2,
       noiDung: (
         <>
-          <p>Màn hình xác nhận SCB đặt thanh ba bước (Xác nhận, Đặt cọc, Xong), tách rõ tổng tiền, cọc 30% và số dư ví còn lại. Lưới chọn giờ cũng có hàng chú thích màu để người mới nhìn là hiểu ngay.</p>
+          <p>Khách đang ở bước 1/3 là Xác nhận, tiếp theo là Đặt cọc và Xong. Người mới có thể tra chú thích màu trên lưới giờ. Người đã quen chỉ cần nhìn số tiền cọc và số dư trước khi bấm.</p>
           <CapHuongDanDaDang />
         </>
       ),
@@ -174,11 +174,11 @@ export default {
       buoc: 1,
       noiDung: (
         <>
-          <p>Một khách hàng đặt sân trên SCB chọn hai ô 18:00 và 19:00 đều ghi giá 100K. Khi bấm Tiếp tục, hệ thống báo tổng tiền 260.000đ mà trước đó không có dòng báo giờ cao điểm.</p>
+          <p>Trên SCB, các ô trống ghi 100K. Ngay khi khách chọn hai giờ, thanh tổng báo 260.000đ. Mãi đến trang xác nhận, khách mới thấy hệ số giờ cao điểm là 1,3.</p>
           <HoiNhanh
             hoi="Tình huống trên vi phạm rõ nhất nguyên tắc nào?"
             luaChon={['Đa dạng người dùng', 'Ít bất ngờ và nhất quán', 'Có thể khôi phục']}
-            dapAn="Ít bất ngờ (Minimal surprise) và nhất quán (Consistency). Giá hiển thị ở bước chọn không khớp bước xác nhận khiến người dùng không dự đoán được số tiền phải trả."
+            dapAn="Ít bất ngờ (Minimal surprise) và nhất quán (Consistency). Khách dựa vào giá trên lưới để nhẩm tiền. Nếu mỗi ô cao điểm ghi 130K thì hai giờ vừa đúng 260.000đ."
           />
           <ViDu ten="Mẹo làm bài thi">
             Khi giải thích thiết kế, bạn luôn gắn tên nguyên tắc với một chi tiết cụ thể trên màn hình, đừng chỉ chép tên nguyên tắc chung chung.
@@ -233,23 +233,7 @@ export default {
         <>
           <p>Cùng một dữ liệu lịch sân, hệ thống có thể hiện trực tiếp dạng chữ hoặc đổi sang lưới giờ đồ họa. Mô hình MVC (Model–View–Controller) tách dữ liệu khỏi giao diện để hỗ trợ nhiều góc nhìn.</p>
           <div className="gd-sodo-gon">
-            <SoDo
-              w={920}
-              h={228}
-              ten="Sơ đồ mô hình MVC trong thiết kế giao diện"
-              nut={{
-                user: { x: 8, y: 12, w: 160, h: 76, ten: 'Người dùng', phu: 'Bấm chọn giờ' },
-                ctrl: { x: 248, y: 8, w: 236, h: 84, ten: 'Controller', phu: 'Nhận thao tác, xử lý', loai: 'nhan' },
-                view: { x: 644, y: 8, w: 268, h: 84, ten: 'View', phu: 'Hiển thị lưới giờ / danh sách', b: 2 },
-                model: { x: 420, y: 136, w: 280, h: 80, ten: 'Model', phu: 'Dữ liệu lịch sân và đơn đặt', b: 2 },
-              }}
-              noi={[
-                { tu: 'user', den: 'ctrl', nhan: 'Thao tác', chay: true },
-                { tu: 'ctrl', den: 'view', nhan: 'Báo đổi hiển thị', b: 2 },
-                { tu: 'ctrl', den: 'model', nhan: 'Cập nhật dữ liệu', b: 2, chay: true },
-                { tu: 'view', den: 'model', nhan: 'Truy vấn trạng thái', b: 3 },
-              ]}
-            />
+            <SoDoMVC />
           </div>
           <Buoc n={3}>
             <Nho>Khi khách cọc xong, Model đổi trạng thái khung giờ thành Đã cọc; cả View lưới giờ của khách lẫn View lịch ngày của chủ sân đều tự cập nhật.</Nho>
@@ -259,15 +243,15 @@ export default {
     },
     {
       id: 'tinh-dong-so-tuong-tu',
-      ten: 'Chọn biểu diễn số hay tương tự tùy người dùng cần độ chính xác hay cái nhìn nhanh',
+      ten: 'Khi nào cần đọc con số, khi nào cần nhìn mức độ?',
       nguon: 'Bài 8, trang 20–24',
       buoc: 2,
       noiDung: (
         <>
-          <p>Thông tin trên màn hình có hai loại: thông tin tĩnh (khởi tạo đầu phiên và giữ nguyên, như địa chỉ cơ sở) và thông tin động (đổi trong phiên và phải báo cho người dùng, như số dư ví hay đồng hồ giữ chỗ 10 phút).</p>
+          <p>Địa chỉ sân giữ nguyên trong phiên nên là thông tin tĩnh. Đồng hồ giữ chỗ đếm ngược từ 10 phút là thông tin động. Khi sắp hết giờ, khách cần xác nhận đặt cọc.</p>
           <BieuDienSoVaTuongTu />
           <Buoc n={2}>
-            <Nho>Chọn cách biểu diễn dựa vào năm câu hỏi: cần số chính xác hay tương quan? đổi nhanh cỡ nào? có cần báo ngay? người dùng có thao tác lên nó không? là số hay chữ?</Nho>
+            <Nho>Dữ liệu là chữ hay số? Người dùng cần giá trị chính xác hay cần so sánh? Dữ liệu đổi nhanh đến đâu, có cần báo ngay không? Khi thấy thay đổi, họ phải làm gì? Họ có cần thao tác trực tiếp trên hình không?</Nho>
           </Buoc>
         </>
       ),
@@ -296,7 +280,7 @@ export default {
       buoc: 2,
       noiDung: (
         <>
-          <p>Một thông báo lỗi cục cằn hoặc khó hiểu đủ khiến người dùng từ bỏ phần mềm. Khi viết thông điệp, cần xét năm nhân tố: ngữ cảnh đang làm, kinh nghiệm dùng app, kỹ năng chuyên môn, phong cách tích cực và văn hóa người dùng.</p>
+          <p>Thông báo khó hiểu dễ khiến khách bỏ cuộc. Hãy nêu đúng ngữ cảnh và dùng từ phù hợp với kỹ năng của khách. Tùy kinh nghiệm, họ có thể chọn bản ngắn hoặc hướng dẫn chi tiết. Phong cách viết cần phù hợp với văn hóa người đọc. Hãy dùng câu chủ động, tránh trách móc hoặc pha trò.</p>
           <VietLaiThongBaoLoi />
         </>
       ),
@@ -324,31 +308,12 @@ export default {
       buoc: 3,
       noiDung: (
         <>
-          <p>Quy trình thiết kế UI lặp qua ba hoạt động chính cùng người dùng: phân tích người dùng, xây dựng prototype và đánh giá giao diện.</p>
+          <p>Nhóm tìm hiểu công việc của người dùng, dựng bản mẫu (prototype) rồi mời họ thử. Bản giấy dễ sửa. Khi đã rõ các bước, nhóm làm bản mẫu cho phép bấm chuyển màn hình.</p>
           <div className="gd-sodo-gon">
-            <SoDo
-              w={960}
-              h={216}
-              ten="Quy trình thiết kế giao diện người dùng"
-              nut={{
-                pt: { x: 8, y: 8, w: 196, h: 76, ten: '1. Phân tích', phu: 'Hiểu người dùng' },
-                giay: { x: 264, y: 8, w: 204, h: 76, ten: '2a. Prototype giấy', phu: 'Phác thảo nhanh' },
-                dg1: { x: 528, y: 8, w: 184, h: 76, ten: '3a. Đánh giá', phu: 'Thử cùng người dùng', loai: 'nhan', b: 2 },
-                dong: { x: 264, y: 132, w: 204, h: 76, ten: '2b. Prototype động', phu: 'Bấm chuyển màn hình', b: 2 },
-                dg2: { x: 528, y: 132, w: 184, h: 76, ten: '3b. Đánh giá lại', phu: 'Soát tính sử dụng', loai: 'nhan', b: 3 },
-                cuoi: { x: 788, y: 132, w: 164, h: 76, ten: 'Cài đặt UI', phu: 'Bản chính thức', b: 3 },
-              }}
-              noi={[
-                { tu: 'pt', den: 'giay', chay: true },
-                { tu: 'giay', den: 'dg1', b: 2 },
-                { tu: 'dg1', den: 'dong', nhan: 'Tinh chỉnh', b: 2 },
-                { tu: 'dong', den: 'dg2', b: 3 },
-                { tu: 'dg2', den: 'cuoi', nhan: 'Đạt', chay: true, b: 3 },
-              ]}
-            />
+            <VongLapUI />
           </div>
           <Buoc n={3}>
-            <Nho>Thử sớm trên giấy tốn ít công sửa. Chốt xong luồng thao tác rồi mới làm prototype động và viết mã giao diện cuối.</Nho>
+            <Nho>Nếu người dùng còn gặp khó khăn, nhóm sửa bản mẫu hoặc phân tích lại nhu cầu rồi thử tiếp.</Nho>
           </Buoc>
         </>
       ),
@@ -365,42 +330,25 @@ export default {
             Jane là sinh viên cần tìm ảnh chi tiết kiến trúc Ấn Độ nhưng thư viện trường không có. Cô hỏi thủ thư để gợi ý từ khóa, chọn các thư viện ở New Delhi và London, tìm tài liệu rồi đặt bản sao gửi về.
           </ViDu>
           <Buoc n={2}>
-            <Nho>Từ kịch bản trên rút ra ba yêu cầu UI: có gợi ý từ khóa tìm kiếm, cho phép chọn bộ sưu tập thư viện để tìm, và có nút đặt gửi bản sao. Áp sang SCB, kịch bản khách rủ bạn đá bóng tối thứ Tư sẽ chỉ rõ cần lọc sân trống theo khung giờ và nút chia sẻ lịch.</Nho>
+            <Nho>Thư viện cần gợi ý từ khóa, cho Jane chọn bộ sưu tập, thực hiện tìm kiếm và yêu cầu bản sao tài liệu tìm được. Tương tự, khách rủ bạn đá bóng tối thứ Tư cần lọc sân trống theo giờ và chia sẻ lịch.</Nho>
           </Buoc>
         </>
       ),
     },
     {
       id: 'ky-thuat-phan-tich',
-      ten: 'Phân tích tác vụ, phỏng vấn và ethnography tìm ra thói quen thật',
+      ten: 'Quan sát tại chỗ giúp phát hiện thói quen khó kể lại',
       nguon: 'Bài 8, trang 38–43',
       buoc: 3,
       noiDung: (
         <>
-          <p>Ba kỹ thuật phân tích người dùng: phân tích tác vụ theo cây phân cấp (HTA) để chia bước; phỏng vấn bằng câu hỏi mở hoặc theo nhóm; và ethnography, tức quan sát trực tiếp tại nơi làm việc không kịch bản sẵn.</p>
+          <p>Nhóm có thể chia tác vụ thành các bước theo cây phân cấp (HTA), phỏng vấn nhóm hoặc đặt câu hỏi mở. Với ethnography, người phân tích đến nơi làm việc, quan sát và hỏi người dùng về việc họ đang làm mà không theo kịch bản cố định.</p>
           <div className="gd-sodo-gon">
-            <SoDo
-              w={980}
-              h={192}
-              ten="Phân tích tác vụ theo cây phân cấp (HTA) cho việc đặt sân SCB"
-              nut={{
-                goc: { x: 340, y: 8, w: 300, h: 56, ten: 'Đặt sân cầu lông (SCB)', loai: 'nhan' },
-                b1: { x: 8, y: 100, w: 224, h: 84, ten: '1. Tìm cơ sở', phu: 'Lọc quận, môn', b: 2 },
-                b2: { x: 256, y: 100, w: 224, h: 84, ten: '2. Chọn giờ', phu: 'Xem ô trống, giá', b: 2 },
-                b3: { x: 504, y: 100, w: 224, h: 84, ten: '3. Xem tiền cọc', phu: 'Tổng & số dư ví', b: 2 },
-                b4: { x: 752, y: 100, w: 220, h: 84, ten: '4. Xác nhận', phu: 'Khóa lịch sân', b: 2 },
-              }}
-              noi={[
-                { tu: 'goc', den: 'b1', b: 2 },
-                { tu: 'goc', den: 'b2', b: 2 },
-                { tu: 'goc', den: 'b3', b: 2 },
-                { tu: 'goc', den: 'b4', b: 2 },
-              ]}
-            />
+            <CayTacVu />
           </div>
           <Buoc n={3}>
             <ViDu ten="Bài học ethnography ở trạm không lưu">
-              Quan sát nhân viên không lưu xếp băng giấy trên giá gỗ, nhóm thấy họ hay liếc bàn bên cạnh: bên kia chật giấy nghĩa là sắp có nhiều máy bay tới vùng mình. Nhờ đó, UI bỏ thanh cuộn (tránh khuất máy bay) và báo sớm lưu lượng vùng giáp ranh.
+              Quan sát cho thấy vai trò của đồng nghiệp và ảnh hưởng của cách tổ chức công việc. Nhân viên nhìn giá băng giấy của bàn bên để đoán lượng máy bay sắp vào vùng mình phụ trách. Vì vậy, nhóm bỏ thanh cuộn để tránh khuất máy bay và báo sớm lưu lượng vùng giáp ranh.
             </ViDu>
           </Buoc>
         </>
@@ -435,12 +383,12 @@ export default {
     },
     {
       id: 'danh-gia-usability',
-      ten: 'Đánh giá giao diện dựa trên năm thuộc tính tính sử dụng',
+      ten: 'Đánh giá giao diện bắt đầu từ việc người dùng cần làm được',
       nguon: 'Bài 8, trang 48–51',
       buoc: 3,
       noiDung: (
         <>
-          <p>Đánh giá đầy đủ rất tốn kém nên ít dự án làm trọn vẹn. Nhóm thường kiểm tra theo năm thuộc tính tính sử dụng (usability attributes) bằng các cách đơn giản.</p>
+          <p>Nhóm nên đối chiếu giao diện với đặc tả tính sử dụng (usability), tức tiêu chí đã đặt ra. Chẳng hạn, người mới phải tự tìm, đặt và cọc sân trong 5 phút. Thực tế, ít dự án viết đặc tả này và việc đánh giá đầy đủ rất tốn kém.</p>
           <div className="gd-bang-gon">
             <SoSanh
               cot={['Thuộc tính tính sử dụng', 'Câu hỏi kiểm tra']}
@@ -477,13 +425,13 @@ export default {
     },
     {
       id: 'quy-trinh-wireframe',
-      ten: 'Vào phòng thi: từ luồng chính Use Case dựng khung wireframe',
+      ten: 'Luồng chính của use case cho biết cần vẽ gì trên màn hình',
       nguon: 'Bổ sung · Tổng hợp đề thi',
       thi: [deSwap, deNhanTien, deNganHang, deKhieuNai],
       buoc: 3,
       noiDung: (
         <>
-          <p>Thiết kế giao diện ra ở 5 trên 8 đề thi. Khi đề yêu cầu thiết kế giao diện cho một chức năng (như swap token, tạo yêu cầu nhận tiền hay gửi khiếu nại), bạn đi theo quy trình năm bước: <Thi>đọc luồng chính use case → vẽ khung wireframe → đánh số thành phần → lập bảng đặc tả → lý giải theo nguyên tắc UI</Thi>.</p>
+          <p>Wireframe là bản phác bố cục màn hình, cho biết thông tin nằm ở đâu và người dùng có thể bấm hoặc nhập gì. Dạng bài này có trong 5/8 đề. Bạn hãy <Thi>đọc luồng chính của use case → vẽ wireframe → đánh số thành phần → lập bảng đặc tả → lý giải theo nguyên tắc UI</Thi>.</p>
           <WireframeTungBuoc />
         </>
       ),
@@ -504,9 +452,9 @@ export default {
               hang={[
                 ['1. Quay lại', 'Nút', 'Về bước chọn giờ.', 'Quay lại màn trước, giữ giờ đã chọn.'],
                 ['2. Thông tin sân', 'Nhãn', 'Rà lại tên sân, ngày, giờ.', 'Hiện dữ liệu từ bước trước, chỉ đọc.'],
-                { b: 2, o: ['3. Chi tiết tiền', 'Văn bản', 'Báo tổng tiền và cọc 30%.', 'Tự tính từ giá giờ × hệ số.'] },
-                { b: 2, o: ['4. Số dư ví', 'Trạng thái', 'Báo ví có đủ tiền cọc không.', 'Thiếu tiền thì báo và hiện nút Nạp ví.'] },
-                { b: 2, o: ['5. Xác nhận & cọc', 'Nút chính', 'Chốt đơn và trừ 78.000đ.', 'Kiểm tra lịch, trừ ví, sang bước Xong.'] },
+                { b: 2, o: ['3. Chi tiết tiền', 'Văn bản', 'Tiền cọc bằng 30% tổng tiền.', 'Nhân giá từng giờ với hệ số cao nhất áp dụng cho giờ đó, cộng các khoản lại rồi cộng tiền dịch vụ.'] },
+                { b: 2, o: ['4. Số dư ví', 'Trạng thái', 'Ví có đủ tiền cọc không?', 'Báo số tiền thiếu, gợi ý đổi giờ hoặc liên hệ quản trị viên để được cấp tiền.'] },
+                { b: 2, o: ['5. Xác nhận & cọc', 'Nút chính', 'Đặt sân và cọc 78.000đ.', 'Kiểm tra lịch, trừ cọc từ ví rồi báo kết quả.'] },
               ]}
             />
           </div>
@@ -515,20 +463,21 @@ export default {
     },
     {
       id: 'ly-giai-thiet-ke',
-      ten: 'Làm sao viết phần lý giải tính hợp lý trong bài thi thiết kế giao diện?',
+      ten: 'Vì sao bố cục màn hình xác nhận đặt sân hợp lý?',
       nguon: 'Bài 8, trang 11, 28 · Tổng hợp đề thi',
       thi: [deNganHang, deSwap, deNhanTien, deKhieuNai],
       buoc: 2,
       noiDung: (
         <BaiMau>
           <ol>
-            <li><strong>Thân thiện và rõ ràng</strong>Màn hình dùng ngôn ngữ tiếng Việt quen thuộc, tách riêng thông tin sân (2) và số tiền (3) để người dùng rà soát trong vài giây mà không phải nhớ số từ trang trước.</li>
-            <li><strong>Ít bất ngờ</strong>Tổng tiền, mức cọc 30% và số dư ví còn lại (4) hiện rõ ngay trên nút xác nhận (5). Người dùng biết chính xác số tiền bị trừ trước khi bấm.</li>
+            <li><strong>Thân thiện</strong>Màn hình dùng tiếng Việt và tách thông tin sân (2) khỏi chi tiết tiền (3) để khách dễ đối chiếu.</li>
+            <li><strong>Ít bất ngờ</strong>Khách thấy tổng tiền, mức cọc 30% và số dư còn lại (4) trước khi bấm xác nhận (5).</li>
             <Buoc n={2}>
-              <li><strong>Có thể khôi phục</strong>Nút Quay lại (1) ở góc trên trái cho phép đổi khung giờ nếu chọn nhầm; trường hợp ví không đủ tiền, hệ thống báo số tiền thiếu và dẫn sang nạp ví thay vì báo lỗi cụt.</li>
-              <li><strong>Hướng dẫn và nhất quán</strong>Thanh bước ở đầu trang giúp người dùng biết mình đang ở bước 1 trên 2; nút hành động chính (5) đặt dưới cùng, dễ bấm một tay trên điện thoại.</li>
+              <li><strong>Khôi phục sau lỗi</strong>Nếu chọn nhầm, khách bấm Quay lại (1) để sửa giờ. Nếu ví thiếu tiền, màn hình báo số tiền thiếu và gợi ý đổi giờ hoặc nhờ quản trị viên cấp thêm tiền.</li>
+              <li><strong>Hướng dẫn và nhất quán</strong>Thanh tiến trình cho biết khách đang ở bước 1/3 là Xác nhận, tiếp theo là Đặt cọc và Xong. Nút chính (5) luôn nằm cuối màn hình.</li>
             </Buoc>
           </ol>
+          <a className="gd-luyen-de" href="#/luyen-de">Lời giải từng đề ở bài Luyện đề</a>
         </BaiMau>
       ),
     },
@@ -547,7 +496,7 @@ export default {
               <li><strong>Thân thiện và giảm trí nhớ</strong>Khối <Thi>Nghe gần đây (3)</Thi> đưa các danh sách hay mở lên đầu để người dùng chạm một lần là nghe tiếp, không cần nhớ tên bài hát.</li>
               <Buoc n={2}>
                 <li><strong>Nhất quán và đa dạng</strong>Thanh điều hướng (5) chỉ giữ ba mục cốt lõi ở vùng ngón cái; người dùng có thể bấm trực tiếp vào danh sách (3) hoặc gõ từ khóa vào ô tìm kiếm (2).</li>
-                <li><strong>Ít bất ngờ và khôi phục</strong>Thanh đang phát (4) luôn hiển thị tên bài và nút tạm dừng ở mọi màn hình con, giúp kiểm soát nhạc tức thì mà không bị gián đoạn thao tác.</li>
+                <li><strong>Ít bất ngờ và khôi phục</strong>Thanh đang phát (4) luôn hiện tên bài. Nếu lỡ tạm dừng, người dùng bấm Phát để nghe tiếp từ đúng chỗ vừa dừng.</li>
               </Buoc>
             </ol>
           </BaiMau>

@@ -215,7 +215,7 @@
   justify-items: center;
 }
 .gd-cot-dt .dien-thoai {
-  width: min(370px, 100%);
+  width: 100%;
   min-height: 0;
   padding: 10px 12px 12px;
 }
@@ -251,7 +251,7 @@
   font-size: 16px;
   color: var(--ink-2);
   text-align: center;
-  max-width: 390px;
+  max-width: 100%;
   line-height: 1.38;
 }
 
@@ -410,7 +410,7 @@
 /* Biểu diễn số vs tương tự */
 .gd-hinh-svg {
   width: 100%;
-  max-width: 960px;
+  max-width: 1120px;
   margin: 0 auto;
   display: block;
 }
@@ -454,9 +454,15 @@
 .gd-bang-gon .so-sanh th {
   padding: 7px 12px;
 }
-.gd-sodo-gon .so-do > svg {
-  max-height: 230px;
+.gd-cot-dt .gd-scb,
+.gd-cot-dt .gd-scb *,
+.gd-cot-dt .trinh-duyet {
+  font-size: 17px;
 }
+.gd-cot-dt .gd-scb { line-height: 1.22 }
+.gd-luyen-de { color: var(--xanh); font-size: 18px }
+.noi-dung:has(.gd-hinh-svg) { gap: 12px; font-size: 20px }
+.noi-dung:has(.gd-hinh-svg) .nho { font-size: 20px }
 
 /* Mức gọn khi có nhiều nội dung trên màn 1366x768 */
 @media (min-width: 1001px) {
