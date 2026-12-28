@@ -320,7 +320,7 @@ export default {
                 <li><Thi>Tắt micro, mời người vi phạm ra</Thi>, khóa phòng (tổ chức).</li>
                 <li><Thi>Ghi hình cuộc họp</Thi> và tải tệp lưu trữ (tổ chức).</li>
                 <li><Thi>Vào phòng bằng mã</Thi>, bật/tắt mic, camera, giơ tay (tham gia).</li>
-                <li><Thi>Chia sẻ màn hình, nhắn tin</Thi> và gửi tệp trong phòng (tham gia).</li>
+                <li><Thi>Nhắn tin chung, nhắn riêng</Thi> và gửi tệp trong phòng (tham gia).</li>
               </ol>
             </div>
             <Buoc n={2}>
