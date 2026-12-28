@@ -1,0 +1,17 @@
+.ag-viec,.ag-poker {display:flex;gap:2em;align-items:center;margin:1.2em 0}
+.ag-viec>div {flex:1;position:relative;border-block:2px solid var(--xanh);padding:.85em .25em}
+:is(.giu-cho,.khach,.xp,.story,.refactor,.test-first,.cap,.ben-vung,.scrum,.daily,.review,.phan-tan,.bao-tri,.ibm,.nhieu-nhom) .ag-viec>div+div::before {content:'→';position:absolute;left:-1.55em;top:calc(50% - .8em);color:var(--xanh)}
+.ag-viec strong {display:block;color:var(--xanh);margin-bottom:.4em}
+.ag-viec>div>div {font-size:.94em}
+.ag-poker>div {text-align:center}
+.ag-poker>div>div {border:2px solid var(--xanh);border-radius:.3em;font-size:2em;width:2.2em;line-height:2.8em;margin-bottom:.2em}
+.ag-poker p {flex:1}
+.ag10 .bai-mau ol {padding-left:1.5em;font-size:.92em;line-height:1.46}
+.ag10 .bai-mau li {list-style:decimal;margin-bottom:.3em}
+.ag10 .bai-mau:not(:has(> :first-child:not(ol)))::before {content:'Viết vào bài thi';display:block;font-weight:600;color:var(--xanh);font-size:.82em}
+.ag10.mau-nguyen-ly .bai-mau li {margin-bottom:.15em}
+.ag10.daily .ag-viec {margin-block:.65em}
+.ag10 .hoi {margin-top:.6em}
+.ag10 p {margin-block:.5em}
+.ag10 .so-sanh :is(td,th){padding:.46em .6em}
+
