@@ -1,0 +1,31 @@
+.ql-mo { display:flex; align-items:center; gap:32px }
+.ql-mo>div { display:grid; gap:14px; flex:1; font-size:.92em }
+.ql-mo svg { flex:none; max-width:100% }
+.ql-hai { display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; align-items:start; font-size:.86em }
+.ql-ba { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 18px }
+.ql-ds { list-style:decimal; padding-left:1.3em; display:grid; gap:5px; font-size:.77em; line-height:1.38 }
+.ql-ds li { padding-left:2px }
+.ql-hien { animation:hien .35s ease-out both }
+.ql-thanh { animation:ql-mo-dai .75s ease-out both }
+@keyframes ql-mo-dai { from { clip-path:inset(0 100% 0 0) } to { clip-path:inset(0) } }
+.ql-the { background:var(--nhat); padding:12px 16px; border-left:4px solid var(--xanh); font-size:.84em; line-height:1.4 }
+.ql-the strong { display:block; color:var(--xanh); margin-bottom:3px }
+.ql-bang { font-size:.78em }
+.ql-bang .so-sanh td,.ql-bang .so-sanh th { padding:7px 10px; line-height:1.34 }
+.ql-bang .so-sanh td:first-child { width:auto }
+.ql-hoi .hoi { padding:12px 16px; font-size:.86em }
+.ql-hoi .lua-chon { margin:6px 0 }
+.ql-hoi .lua-chon button { min-height:36px; padding:6px 10px; font-size:16px }
+.ql-hoi .hoi [aria-live] { font-size:17px }
+.ql-luoi-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px }
+@media(max-width:960px) {
+  .ql-mo { flex-direction:column }
+  .ql-hai,.ql-ba,.ql-luoi-2 { grid-template-columns:1fr }
+}
+
+.so-do svg.ql-minh-hoa { --rong-lon:1200px }
+.ql-cpm { font-size:.8em; line-height:1.45 }
+.ql-bang .so-do.ql-hinh svg { width:100%; height:auto; max-height:176px }
+.ql-ke-hoach .bai-mau { line-height:1.35 }
+.ql-ke-hoach .so-sanh td { padding-block:6px }
+.ql-hai .vi-du p { font-size:.9em; margin-bottom:8px }
