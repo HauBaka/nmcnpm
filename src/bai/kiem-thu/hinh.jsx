@@ -91,7 +91,7 @@ export function ThanhTra() {
       <text x="232" y="72" fontSize="17" fill={mo}>Không cần chạy chương trình</text>
       <rect x="28" y="96" width="408" height="84" rx="10" fill={nen} stroke={vien} strokeWidth="1.5"/>
       <text x="232" y="130" fontSize="18" fontFamily="monospace">if (soDu &gt; tienCoc) choCoc()</text>
-      <text x="232" y="162" fontSize="16" fill={loi} fontWeight="600">Đọc mã thấy ngay lỗi thiếu dấu = dù đăng nhập đang hỏng</text>
+      <text x="232" y="162" fontSize="16" fill={loi} fontWeight="600">Đọc mã thấy ngay lỗi thiếu dấu =</text>
       <text x="232" y="220" fontSize="17" fill={mo}>Rà yêu cầu, UML, kiến trúc, lược đồ dữ liệu, mã nguồn</text>
     </g>
 
@@ -114,152 +114,152 @@ export function ThanhTra() {
 
 export function TrangThaiTram() {
   const b = useBuoc()
-  return <Ve ten="Sơ đồ trạng thái trạm thời tiết WeatherStation" w={1000} h={308} cao={216}>
+  return <Ve ten="Sơ đồ trạng thái trạm thời tiết WeatherStation" w={1000} h={240} cao={216}>
     <defs>
       <marker id="kt-tt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0 1L10 5L0 9Z" fill={xanh}/>
       </marker>
     </defs>
 
-    <g transform="translate(28 112)">
-      <rect width="192" height="72" rx="14" fill="var(--nen-nut)" stroke={xanh} strokeWidth="3"/>
-      <text x="96" y="34" fontWeight="600">Đang chạy</text>
-      <text x="96" y="58" fontSize="15" fill={mo}>Running</text>
+    <g transform="translate(28 96)">
+      <rect width="192" height="64" rx="12" fill="var(--nen-nut)" stroke={xanh} strokeWidth="3"/>
+      <text x="96" y="28" fontWeight="600">Đang chạy</text>
+      <text x="96" y="52" fontSize="16" fill={mo}>Running</text>
     </g>
 
     {b >= 2 && <>
-      <path d="M104 112V48Q104 36 116 36H340" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
-      <rect x="148" y="16" width="112" height="28" rx="6" fill={nen}/>
-      <text x="204" y="36" fontSize="16" fill={xanh}>clock</text>
-      <g transform="translate(348 12)">
-        <rect width="208" height="68" rx="14" fill={the} stroke={xanh} strokeWidth="2"/>
-        <text x="104" y="32" fontWeight="600">Thu thập</text>
-        <text x="104" y="56" fontSize="15" fill={mo}>Collecting</text>
+      <path d="M104 96V34Q104 22 116 22H340" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
+      <rect x="156" y="6" width="96" height="26" rx="6" fill={nen}/>
+      <text x="204" y="25" fontSize="16" fill={xanh}>clock</text>
+      <g transform="translate(348 8)">
+        <rect width="208" height="56" rx="12" fill={the} stroke={xanh} strokeWidth="2"/>
+        <text x="104" y="26" fontWeight="600">Thu thập</text>
+        <text x="104" y="48" fontSize="16" fill={mo}>Collecting</text>
       </g>
-      <path d="M348 64H160Q148 64 148 76V104" fill="none" stroke={xanh} strokeWidth="2.5" strokeDasharray="5 4" markerEnd="url(#kt-tt)"/>
-      <rect x="172" y="68" width="152" height="28" rx="6" fill={nen}/>
-      <text x="248" y="88" fontSize="15" fill={mo}>collection done</text>
+      <path d="M348 52H160Q148 52 148 64V88" fill="none" stroke={xanh} strokeWidth="2.5" strokeDasharray="5 4" markerEnd="url(#kt-tt)"/>
+      <rect x="172" y="56" width="152" height="24" rx="6" fill={nen}/>
+      <text x="248" y="74" fontSize="16" fill={mo}>collection done</text>
     </>}
 
     {b >= 3 && <>
-      <path d="M220 148H380" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
-      <rect x="232" y="116" width="144" height="26" rx="6" fill={nen}/>
-      <text x="304" y="135" fontSize="16" fontWeight="600" fill={xanh}>reportWeather()</text>
-      <g transform="translate(388 112)">
-        <rect width="208" height="72" rx="14" fill={the} stroke={xanh} strokeWidth="2.5"/>
-        <text x="104" y="34" fontWeight="600">Tổng hợp</text>
-        <text x="104" y="58" fontSize="15" fill={mo}>Summarizing</text>
+      <path d="M220 128H380" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
+      <rect x="228" y="96" width="152" height="26" rx="6" fill={nen}/>
+      <text x="304" y="115" fontSize="16" fontWeight="600" fill={xanh}>reportWeather()</text>
+      <g transform="translate(388 96)">
+        <rect width="208" height="64" rx="12" fill={the} stroke={xanh} strokeWidth="2.5"/>
+        <text x="104" y="28" fontWeight="600">Tổng hợp</text>
+        <text x="104" y="52" fontSize="16" fill={mo}>Summarizing</text>
       </g>
     </>}
 
     {b >= 4 && <>
-      <path d="M596 148H756" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
-      <rect x="608" y="114" width="144" height="28" rx="6" fill={nen}/>
-      <text x="680" y="134" fontSize="15" fill={mo}>summary done</text>
-      <g transform="translate(764 112)">
-        <rect width="208" height="72" rx="14" fill={the} stroke={xanh} strokeWidth="2.5"/>
-        <text x="104" y="34" fontWeight="600">Truyền tin</text>
-        <text x="104" y="58" fontSize="15" fill={mo}>Transmitting</text>
+      <path d="M596 128H756" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
+      <rect x="608" y="96" width="144" height="26" rx="6" fill={nen}/>
+      <text x="680" y="115" fontSize="16" fill={mo}>summary done</text>
+      <g transform="translate(764 96)">
+        <rect width="208" height="64" rx="12" fill={the} stroke={xanh} strokeWidth="2.5"/>
+        <text x="104" y="28" fontWeight="600">Truyền tin</text>
+        <text x="104" y="52" fontSize="16" fill={mo}>Transmitting</text>
       </g>
-      <path d="M868 184V256Q868 268 856 268H136Q124 268 124 256V192" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
-      <rect x="404" y="252" width="192" height="30" rx="6" fill={nen}/>
-      <text x="500" y="274" fontSize="16" fill={xanh}>transmission done</text>
+      <path d="M868 160V200Q868 212 856 212H136Q124 212 124 200V168" fill="none" stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-tt)"/>
+      <rect x="404" y="198" width="192" height="28" rx="6" fill={nen}/>
+      <text x="500" y="218" fontSize="16" fill={xanh}>transmission done</text>
     </>}
   </Ve>
 }
 
 export function PhanVungDiem() {
   const b = useBuoc()
-  return <Ve ten="Phân vùng tương đương cho bài tập generate_grading" w={1000} h={288} cao={228}>
-    <text x="128" y="48" fontWeight="600" textAnchor="start">Điểm thi (0–75)</text>
-    <rect x="336" y="20" width="116" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
-    <text x="394" y="49" fontSize="17" fill={loi}>&lt; 0 → FM</text>
-    <rect x="464" y="20" width="320" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
-    <text x="624" y="49" fontSize="17" fontWeight="600">Hợp lệ: 0 đến 75</text>
-    <rect x="796" y="20" width="144" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
-    <text x="868" y="49" fontSize="17" fill={loi}>&gt; 75 → FM</text>
+  return <Ve ten="Phân vùng tương đương cho bài tập generate_grading" w={920} h={232} cao={232}>
+    <text x="20" y="40" fontWeight="600" textAnchor="start">Điểm thi (0–75)</text>
+    <rect x="216" y="12" width="124" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
+    <text x="278" y="41" fontSize="17" fill={loi}>&lt; 0 → FM</text>
+    <rect x="352" y="12" width="360" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
+    <text x="532" y="41" fontSize="17" fontWeight="600">Hợp lệ: 0 đến 75</text>
+    <rect x="724" y="12" width="164" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
+    <text x="806" y="41" fontSize="17" fill={loi}>&gt; 75 → FM</text>
 
     {b >= 2 && <>
-      <text x="128" y="120" fontWeight="600" textAnchor="start">Bài tập (0–25)</text>
-      <rect x="336" y="92" width="116" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
-      <text x="394" y="121" fontSize="17" fill={loi}>&lt; 0 → FM</text>
-      <rect x="464" y="92" width="320" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
-      <text x="624" y="121" fontSize="17" fontWeight="600">Hợp lệ: 0 đến 25</text>
-      <rect x="796" y="92" width="144" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
-      <text x="868" y="121" fontSize="17" fill={loi}>&gt; 25 → FM</text>
+      <text x="20" y="100" fontWeight="600" textAnchor="start">Bài tập (0–25)</text>
+      <rect x="216" y="72" width="124" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
+      <text x="278" y="101" fontSize="17" fill={loi}>&lt; 0 → FM</text>
+      <rect x="352" y="72" width="360" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
+      <text x="532" y="101" fontSize="17" fontWeight="600">Hợp lệ: 0 đến 25</text>
+      <rect x="724" y="72" width="164" height="44" rx="8" fill={the} stroke={loi} strokeWidth="2" strokeDasharray="5 4"/>
+      <text x="806" y="101" fontSize="17" fill={loi}>&gt; 25 → FM</text>
     </>}
 
     {b >= 3 && <>
-      <path d="M624 140V176" stroke={xanh} strokeWidth="2.5"/>
-      <path d="M617 170L624 182L631 170Z" fill={xanh}/>
-      <text x="128" y="220" fontWeight="600" textAnchor="start">Tổng hợp lệ</text>
+      <path d="M532 118V144" stroke={xanh} strokeWidth="2.5"/>
+      <path d="M525 138L532 150L539 138Z" fill={xanh}/>
+      <text x="20" y="184" fontWeight="600" textAnchor="start">Tổng hợp lệ</text>
       {[
-        { x: 336, w: 148, nhan: 'D · 0–29', mau: vien },
-        { x: 488, w: 148, nhan: 'C · 30–49', mau: vien },
-        { x: 640, w: 148, nhan: 'B · 50–69', mau: vien },
-        { x: 792, w: 148, nhan: 'A · 70–100', mau: xanh },
+        { x: 216, w: 164, nhan: 'D · 0–29', mau: vien },
+        { x: 384, w: 164, nhan: 'C · 30–49', mau: vien },
+        { x: 552, w: 164, nhan: 'B · 50–69', mau: vien },
+        { x: 720, w: 168, nhan: 'A · 70–100', mau: xanh },
       ].map((o) => (
         <g key={o.nhan}>
-          <rect x={o.x} y="188" width={o.w} height="52" rx="8" fill={o.mau === xanh ? 'var(--nen-nut)' : the} stroke={o.mau} strokeWidth="2.5"/>
-          <text x={o.x + o.w / 2} y="221" fontSize="18" fontWeight="600">{o.nhan}</text>
+          <rect x={o.x} y="152" width={o.w} height="48" rx="8" fill={o.mau === xanh ? 'var(--nen-nut)' : the} stroke={o.mau} strokeWidth="2.5"/>
+          <text x={o.x + o.w / 2} y="182" fontSize="18" fontWeight="600">{o.nhan}</text>
         </g>
       ))}
-      <text x="486" y="268" fontSize="15" fill={mo}>29 | 30</text>
-      <text x="638" y="268" fontSize="15" fill={mo}>49 | 50</text>
-      <text x="790" y="268" fontSize="15" fill={mo}>69 | 70</text>
+      <text x="382" y="222" fontSize="16" fill={mo}>29 | 30</text>
+      <text x="550" y="222" fontSize="16" fill={mo}>49 | 50</text>
+      <text x="718" y="222" fontSize="16" fill={mo}>69 | 70</text>
     </>}
   </Ve>
 }
 
 export function HaiDongThoiGian() {
   const b = useBuoc()
-  return <Ve ten="Hai lượt cọc cùng đọc số dư cũ trên hai dòng thời gian" w={1000} h={320} cao={248}>
-    <text x="20" y="54" fontWeight="600" textAnchor="start" fill={xanh}>Lượt cọc 1</text>
-    <path d="M152 48H952" stroke={xanh} strokeWidth="3"/>
-    <path d="M944 41L956 48L944 55Z" fill={xanh}/>
+  return <Ve ten="Hai lượt cọc cùng đọc số dư cũ trên hai dòng thời gian" w={1000} h={268} cao={252}>
+    <text x="20" y="42" fontWeight="600" textAnchor="start" fill={xanh}>Lượt cọc 1</text>
+    <path d="M152 36H952" stroke={xanh} strokeWidth="3"/>
+    <path d="M944 29L956 36L944 43Z" fill={xanh}/>
 
-    <text x="20" y="138" fontWeight="600" textAnchor="start" fill={loi}>Lượt cọc 2</text>
-    <path d="M152 132H952" stroke={loi} strokeWidth="3"/>
-    <path d="M944 125L956 132L944 139Z" fill={loi}/>
+    <text x="20" y="110" fontWeight="600" textAnchor="start" fill={loi}>Lượt cọc 2</text>
+    <path d="M152 104H952" stroke={loi} strokeWidth="3"/>
+    <path d="M944 97L956 104L944 111Z" fill={loi}/>
 
-    <g transform="translate(200 20)">
-      <rect width="208" height="56" rx="10" fill={the} stroke={xanh} strokeWidth="2"/>
-      <text x="104" y="34" fontSize="17">Đọc ví: 500.000đ</text>
+    <g transform="translate(200 12)">
+      <rect width="208" height="48" rx="10" fill={the} stroke={xanh} strokeWidth="2"/>
+      <text x="104" y="30" fontSize="17">Đọc ví: 500.000đ</text>
     </g>
 
-    {b >= 2 && <g transform="translate(268 104)">
-      <rect width="208" height="56" rx="10" fill={the} stroke={loi} strokeWidth="2"/>
-      <text x="104" y="34" fontSize="17">Cũng đọc: 500.000đ</text>
+    {b >= 2 && <g transform="translate(268 80)">
+      <rect width="208" height="48" rx="10" fill={the} stroke={loi} strokeWidth="2"/>
+      <text x="104" y="30" fontSize="17">Cũng đọc: 500.000đ</text>
     </g>}
 
     {b >= 3 && <>
-      <g transform="translate(524 20)">
-        <rect width="212" height="56" rx="10" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2"/>
-        <text x="106" y="34" fontSize="17">Ghi lại: 461.000đ</text>
+      <g transform="translate(524 12)">
+        <rect width="212" height="48" rx="10" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2"/>
+        <text x="106" y="30" fontSize="17">Ghi lại: 461.000đ</text>
       </g>
-      <g transform="translate(656 104)">
-        <rect width="240" height="56" rx="10" fill={the} stroke={loi} strokeWidth="2.5" strokeDasharray="6 4"/>
-        <text x="120" y="34" fontSize="17" fill={loi} fontWeight="600">Ghi đè: 461.000đ (lỗi!)</text>
+      <g transform="translate(656 80)">
+        <rect width="244" height="48" rx="10" fill={the} stroke={loi} strokeWidth="2.5" strokeDasharray="6 4"/>
+        <text x="122" y="30" fontSize="17" fill={loi} fontWeight="600">Ghi đè: 461.000đ (lỗi!)</text>
       </g>
     </>}
 
-    <g transform="translate(24 196)">
-      <rect width="296" height="108" rx="12" fill={the} stroke={vien} strokeWidth="2"/>
-      <text x="148" y="34" fontSize="18" fontWeight="600" fill={xanh}>Dùng sai giao diện</text>
-      <text x="148" y="66" fontSize="16" fill={mo}>Đơn đảo thứ tự mã ví</text>
-      <text x="148" y="90" fontSize="16" fill={mo}>và số tiền cần trừ.</text>
+    <g transform="translate(24 152)">
+      <rect width="296" height="104" rx="12" fill={the} stroke={vien} strokeWidth="2"/>
+      <text x="148" y="32" fontSize="18" fontWeight="600" fill={xanh}>Dùng sai giao diện</text>
+      <text x="148" y="64" fontSize="16" fill={mo}>Đơn đảo thứ tự mã ví</text>
+      <text x="148" y="88" fontSize="16" fill={mo}>và số tiền cần trừ.</text>
     </g>
-    <g transform="translate(352 196)">
-      <rect width="296" height="108" rx="12" fill={the} stroke={vien} strokeWidth="2"/>
-      <text x="148" y="34" fontSize="18" fontWeight="600" fill={xanh}>Hiểu sai giao diện</text>
-      <text x="148" y="66" fontSize="16" fill={mo}>Đơn tưởng gửi yêu cầu là</text>
-      <text x="148" y="90" fontSize="16" fill={mo}>ví đã trừ tiền xong.</text>
+    <g transform="translate(352 152)">
+      <rect width="296" height="104" rx="12" fill={the} stroke={vien} strokeWidth="2"/>
+      <text x="148" y="32" fontSize="18" fontWeight="600" fill={xanh}>Hiểu sai giao diện</text>
+      <text x="148" y="64" fontSize="16" fill={mo}>Đơn tưởng gửi yêu cầu là</text>
+      <text x="148" y="88" fontSize="16" fill={mo}>ví đã trừ tiền xong.</text>
     </g>
-    <g transform="translate(680 196)">
-      <rect width="296" height="108" rx="12" fill={the} stroke={loi} strokeWidth="2"/>
-      <text x="148" y="34" fontSize="18" fontWeight="600" fill={loi}>Sai thời điểm (ở trên)</text>
-      <text x="148" y="66" fontSize="16" fill={mo}>Hai lượt chạy song song</text>
-      <text x="148" y="90" fontSize="16" fill={mo}>cùng đọc số dư cũ.</text>
+    <g transform="translate(680 152)">
+      <rect width="296" height="104" rx="12" fill={the} stroke={loi} strokeWidth="2"/>
+      <text x="148" y="32" fontSize="18" fontWeight="600" fill={loi}>Sai thời điểm (ở trên)</text>
+      <text x="148" y="64" fontSize="16" fill={mo}>Hai lượt chạy song song</text>
+      <text x="148" y="88" fontSize="16" fill={mo}>cùng đọc số dư cũ.</text>
     </g>
   </Ve>
 }
@@ -354,26 +354,28 @@ export function QuyTrinhChapNhan() {
 
 export function ChuV({ gon = false }) {
   const b = useBuoc()
-  const h = gon ? 276 : 368
-  const dy = gon ? 48 : 64
-  const y0 = gon ? 32 : 44
-  const yBot = gon ? 240 : 324
+  const h = gon ? 248 : 320
+  const dy = gon ? 44 : 56
+  const y0 = gon ? 24 : 32
+  const yBot = gon ? 216 : 284
+  const boxH = gon ? 36 : 40
+  const halfH = boxH / 2
 
   const trai = [
-    { ten: 'Đặc tả yêu cầu', x: 112, y: y0 },
-    { ten: 'Đặc tả hệ thống', x: 168, y: y0 + dy },
-    { ten: 'Thiết kế hệ thống', x: 224, y: y0 + dy * 2 },
-    { ten: 'Thiết kế chi tiết', x: 280, y: y0 + dy * 3 },
+    { ten: 'Đặc tả yêu cầu', x: 108, y: y0 },
+    { ten: 'Đặc tả hệ thống', x: 164, y: y0 + dy },
+    { ten: 'Thiết kế hệ thống', x: 220, y: y0 + dy * 2 },
+    { ten: 'Thiết kế chi tiết', x: 276, y: y0 + dy * 3 },
   ]
   const phai = [
-    { ten: 'Kiểm thử chấp nhận', kh: 'KH kiểm thử chấp nhận', x: 764, y: y0, buoc: 4 },
-    { ten: 'Tích hợp hệ thống', kh: 'KH tích hợp hệ thống', x: 708, y: y0 + dy, buoc: 3 },
-    { ten: 'Tích hợp hệ thống con', kh: 'KH tích hợp hệ con', x: 652, y: y0 + dy * 2, buoc: 2 },
+    { ten: 'Kiểm thử chấp nhận', kh: 'KH kiểm thử chấp nhận', x: 752, y: y0, buoc: 4 },
+    { ten: 'Tích hợp hệ thống', kh: 'KH tích hợp hệ thống', x: 696, y: y0 + dy, buoc: 3 },
+    { ten: 'Tích hợp hệ thống con', kh: 'KH tích hợp hệ con', x: 640, y: y0 + dy * 2, buoc: 2 },
   ]
   const showRight = (buoc) => gon || b >= buoc
   const showService = gon || b >= 5
 
-  return <Ve ten="Sơ đồ V-Model: từ đặc tả xuống viết mã và thử đơn vị, đi lên các mức kiểm thử tới vận hành" w={1000} h={h} rong={gon ? '84%' : '96%'} cao={gon ? 240 : 320}>
+  return <Ve ten="Sơ đồ V-Model: từ đặc tả xuống viết mã và thử đơn vị, đi lên các mức kiểm thử tới vận hành" w={1000} h={h} rong="98%" cao={gon ? 244 : 320}>
     <defs>
       <marker id="kt-vm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M0 1L10 5L0 9Z" fill={xanh}/>
@@ -382,7 +384,7 @@ export function ChuV({ gon = false }) {
 
     {/* Nhánh trái đi xuống đáy */}
     <path
-      d={`M${trai[0].x} ${trai[0].y + 20} L400 ${yBot}`}
+      d={`M${trai[0].x} ${trai[0].y + halfH} L392 ${yBot}`}
       fill="none"
       stroke={xanh}
       strokeWidth="3.5"
@@ -390,7 +392,7 @@ export function ChuV({ gon = false }) {
     {/* Nhánh phải từ đáy đi lên Chấp nhận */}
     {showRight(2) && (
       <path
-        d={`M480 ${yBot} L${phai[0].x} ${phai[0].y + 20}`}
+        d={`M472 ${yBot} L${phai[0].x} ${phai[0].y + halfH}`}
         fill="none"
         stroke={xanh}
         strokeWidth="3.5"
@@ -401,46 +403,46 @@ export function ChuV({ gon = false }) {
     {phai.map((p, i) => showRight(p.buoc) && (
       <g key={p.ten}>
         <path
-          d={`M${trai[i].x + 104} ${p.y}H${p.x - 112}`}
+          d={`M${trai[i].x + 100} ${p.y}H${p.x - 108}`}
           stroke={xanh}
           strokeWidth="2"
           strokeDasharray="6 5"
           markerEnd="url(#kt-vm)"
         />
-        <rect x="344" y={p.y - 13} width="192" height="24" rx="4" fill={nen}/>
-        <text x="440" y={p.y + 4} fontSize={gon ? 13 : 14} fill={mo}>{p.kh}</text>
+        <rect x="336" y={p.y - 12} width="192" height="24" rx="4" fill={nen}/>
+        <text x="432" y={p.y + 5} fontSize="14" fill={mo}>{p.kh}</text>
       </g>
     ))}
 
     {/* Các hộp nhánh trái */}
     {trai.map((t) => (
       <g key={t.ten} transform={`translate(${t.x} ${t.y})`}>
-        <rect x="-100" y="-20" width="200" height="40" rx="8" fill={the} stroke={xanh} strokeWidth="2"/>
-        <text y="6" fontSize={gon ? 15 : 16}>{t.ten}</text>
+        <rect x="-98" y={-halfH} width="196" height={boxH} rx="8" fill={the} stroke={xanh} strokeWidth="2"/>
+        <text y="6" fontSize="16">{t.ten}</text>
       </g>
     ))}
 
     {/* Đáy chữ V */}
-    <g transform={`translate(440 ${yBot})`}>
-      <rect x="-148" y="-22" width="296" height="44" rx="10" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
-      <text y="6" fontSize={gon ? 15 : 16} fontWeight="600">Viết mã và kiểm thử đơn vị</text>
+    <g transform={`translate(432 ${yBot})`}>
+      <rect x="-148" y="-20" width="296" height="40" rx="10" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
+      <text y="6" fontSize="16" fontWeight="600">Viết mã và kiểm thử đơn vị</text>
     </g>
 
     {/* Các hộp nhánh phải */}
     {phai.map((p) => showRight(p.buoc) && (
       <g key={p.ten} transform={`translate(${p.x} ${p.y})`}>
-        <rect x="-106" y="-20" width="212" height="40" rx="8" fill={the} stroke={xanh} strokeWidth="2"/>
-        <text y="6" fontSize={gon ? 15 : 16}>{p.ten}</text>
+        <rect x="-104" y={-halfH} width="208" height={boxH} rx="8" fill={the} stroke={xanh} strokeWidth="2"/>
+        <text y="6" fontSize="16">{p.ten}</text>
       </g>
     ))}
 
     {/* Đỉnh phải: Vận hành (Service) */}
     {showService && <>
-      <path d={`M${phai[0].x + 106} ${phai[0].y}H892`} stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-vm)"/>
-      <g transform={`translate(944 ${phai[0].y})`}>
-        <rect x="-48" y="-22" width="96" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
-        <text y="-1" fontSize={gon ? 14 : 15} fontWeight="600">Vận hành</text>
-        <text y="16" fontSize={gon ? 12 : 13} fill={mo}>Service</text>
+      <path d={`M${phai[0].x + 104} ${phai[0].y}H880`} stroke={xanh} strokeWidth="2.5" markerEnd="url(#kt-vm)"/>
+      <g transform={`translate(938 ${phai[0].y})`}>
+        <rect x="-54" y="-22" width="108" height="44" rx="8" fill="var(--nen-nut)" stroke={xanh} strokeWidth="2.5"/>
+        <text y="-2" fontSize="15" fontWeight="600">Vận hành</text>
+        <text y="16" fontSize="14" fill={mo}>Service</text>
       </g>
     </>}
   </Ve>

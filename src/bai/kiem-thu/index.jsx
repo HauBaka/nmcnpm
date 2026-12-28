@@ -69,8 +69,8 @@ export default {
       [pha, muc]),
 
     day('giai-doan', 'Ai kiểm thử và họ muốn biết điều gì?', '15–18, 41–42, 52–53, 60',
-      'Cùng ca đặt cọc, Tuân muốn tìm lỗi khi ghép ví với đơn. Nhóm kiểm tra bản sắp giao cần biết bản ấy đã đủ tin cậy chưa. Chủ sân lại quan tâm liệu có dùng được SCB trong ca trực đông khách.',
-      [[<Thi>Trong phát triển</Thi>, 'Nhóm phát triển tìm lỗi từ hàm đến toàn hệ thống.'], [<Thi>Bản phát hành</Thi>, 'Nhóm độc lập đối chiếu bản sắp giao với đặc tả.'], [<Thi>Người dùng</Thi>, 'Khách thử và góp ý trong công việc thực tế.']],
+      'Cùng ca đặt cọc, sản phẩm đi lần lượt từ trước → sau qua ba giai đoạn kiểm thử: Tuân tìm lỗi khi ghép ví với đơn, nhóm độc lập kiểm tra bản sắp giao, rồi chủ sân thử trong ca trực đông khách.',
+      [[<Thi>1. Trong phát triển (trước)</Thi>, 'Nhóm phát triển tìm lỗi từ hàm đến toàn hệ thống.'], [<Thi>2. Bản phát hành</Thi>, 'Nhóm độc lập đối chiếu bản sắp giao với đặc tả.'], [<Thi>3. Người dùng (sau)</Thi>, 'Khách thử và góp ý trong công việc thực tế.']],
       [pha, muc]),
 
     day('don-vi', 'Muốn biết hàm tính cọc sai ở đâu, hãy thử riêng nó', '19–25',
