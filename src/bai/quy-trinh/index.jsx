@@ -5,19 +5,29 @@ const viec = '25h1-tn/I.1a', kho = '25h1-tn/I.1b'
 const keHoach = '23h2/I.1a', thac = '23h2/I.1b', honKem = '24h1/I.1a'
 const scrum = '23h1/I.2b', tienHoa = '22h3-b/1b'
 
-function mau(id, y, ma, nguon, children) {
-  return {
-    id, ten:'Viết vào bài thi thế này', tomTat:y, thi:[ma], nguon, buoc:2,
-    noiDung:<><p>{y}</p><Buoc n={2}><BaiMau>{children}</BaiMau></Buoc></>,
-  }
+function mau(id, ten, ma, nguon, children) {
+  return { id, ten, thi:[ma], nguon, buoc:2, noiDung:<BaiMau>{children}</BaiMau> }
+}
+
+// Tô đúng hoạt động đang học. Các đoạn nối biểu thị vị trí trong bài, không ép thứ tự thực hiện.
+function BonViec({ muc }) {
+  const ten = ['Đặc tả', 'Phát triển', 'Thẩm định', 'Cải tiến']
+  return <ol className="qt-bon-viec" aria-label="Bốn hoạt động của quy trình">
+    {ten.map((t,i)=><li key={t} aria-current={muc===i+1?'step':undefined}>
+      <span>{i+1}</span>{t}
+    </li>)}
+  </ol>
 }
 
 function DayViec({ ten, viec }) {
-  const nut = Object.fromEntries(viec.map((ten,i)=>[
-    i, { x:8+196*i,y:8,w:164,h:112,ten,loai:i===viec.length-1?'nhan':'thuong' },
+  const rong = viec.length===3 ? 372 : viec.length===4 ? 280 : 196
+  const cao = viec.some(v=>v.phu) ? 144 : 112
+  const nut = Object.fromEntries(viec.map((v,i)=>[
+    i, { x:8+rong*i,y:8,w:rong-40,h:cao,loai:i===viec.length-1?'nhan':'thuong',
+      ...(typeof v==='string'?{ten:v}:v) },
   ]))
   const noi = viec.slice(1).map((_,i)=>({tu:i,den:i+1}))
-  return <SoDo ten={ten} w={196*viec.length-16} h={128} nut={nut} noi={noi}/>
+  return <SoDo ten={ten} w={rong*viec.length-24} h={cao+16} nut={nut} noi={noi}/>
 }
 
 export default {
@@ -56,134 +66,182 @@ export default {
       id:'mo-ta', ten:'Quy trình nói rõ ai làm gì, khi nào thì xong',
       nguon:'Bài 2, trang 4–5 · Quy trình phần mềm, trang 2–3', buoc:2,
       noiDung:<>
-        <p>Hậu hỏi chủ sân, Tuân viết hàm giữ chỗ. Quy trình phần mềm (software process) là tập hợp có tổ chức các hoạt động để phát triển phần mềm.</p>
+        <p>Hậu hỏi chủ sân muốn giữ chỗ bao lâu. Tuân dựa vào câu trả lời để viết hàm giữ chỗ. Cách nhóm tổ chức các hoạt động để xây dựng phần mềm gọi là quy trình phần mềm (software process).</p>
         <SoDo w={960} h={112} ten="Điều kiện trước, trách nhiệm và kết quả" nut={{
           dau:{x:4,y:12,w:248,h:88,ten:'Điều kiện trước',phu:'Đã chốt luật giữ chỗ'},
           lam:{x:352,y:12,w:256,h:88,ten:'Tuân viết hàm',loai:'nhan',phu:'Giữ chỗ tối đa 10 phút'},
           cuoi:{x:708,y:12,w:248,h:88,ten:'Sản phẩm',phu:'Hàm đã qua kiểm thử',b:2},
         }} noi={[{tu:'dau',den:'lam'},{tu:'lam',den:'cuoi',chay:true,b:2}]}/>
-        <Buoc n={2}><Nho>Mô hình quy trình (process model) lược bớt chi tiết. Sơ đồ hoạt động này chỉ giữ thứ tự, vai trò, sản phẩm và điều kiện trước, sau.</Nho></Buoc>
+        <Buoc n={2}><Nho>Mô hình quy trình (process model) mô tả công việc từ một góc nhìn. Sơ đồ này cho biết Tuân cần gì để bắt đầu và kết quả nào chứng tỏ Tuân đã làm xong.</Nho></Buoc>
       </>,
     },
-    mau('bon-hoat-dong','Mọi quy trình đều có bốn việc nào?',viec,'Bài 2, trang 4, 20–21',<>
-      <p><Thi>Đặc tả</Thi> xác định chức năng và ràng buộc. <Thi>Phát triển</Thi> gồm thiết kế và cài đặt thành chương trình chạy được.</p>
-      <p><Thi>Thẩm định</Thi> kiểm tra phần mềm có đáp ứng nhu cầu khách hàng. <Thi>Cải tiến</Thi> điều chỉnh phần mềm khi yêu cầu đổi.</p>
-    </>),
-    mau('phan-biet-ke-hoach','Quy trình hoạch định sẵn và linh hoạt khác nhau ở đâu?',keHoach,'Bài 2, trang 6–7',<>
-      <p>Với quy trình hoạch định sẵn (plan-driven), nhóm <Thi>lên kế hoạch trước cho mọi hoạt động</Thi> rồi đo tiến độ theo đó.</p>
-      <p>Với quy trình linh hoạt (agile), nhóm <Thi>lập kế hoạch dần</Thi> nên dễ điều chỉnh khi khách đổi yêu cầu. Thực tế thường kết hợp cả hai.</p>
-    </>),
+    mau('bon-hoat-dong','Mọi quy trình phát triển phần mềm đều có những hoạt động nào?',viec,'Bài 2, trang 4, 20–21',
+      <ol>
+        <li><strong><Thi>Đặc tả</Thi></strong>Nhóm xác định phần mềm phải làm gì và tuân theo những ràng buộc nào. Ví dụ, SCB chỉ giữ chỗ tối đa 10 phút.</li>
+        <li><strong><Thi>Phát triển</Thi></strong>Nhóm thiết kế cấu trúc hệ thống rồi viết mã để biến đặc tả thành chương trình chạy được.</li>
+        <Buoc n={2}>
+          <li><strong><Thi>Thẩm định</Thi></strong>Nhóm kiểm tra xem sản phẩm có đáp ứng nhu cầu thật của người dùng hay không. Ví dụ, khách có đặt được sân mà không bị trùng lịch không?</li>
+          <li><strong><Thi>Cải tiến</Thi></strong>Khi nhu cầu thay đổi, nhóm sửa phần mềm đang dùng, chẳng hạn bổ sung cách tính giá ngày lễ.</li>
+        </Buoc>
+      </ol>),
+    mau('phan-biet-ke-hoach','Quy trình hoạch định sẵn và linh hoạt khác nhau ở đâu?',keHoach,'Bài 2, trang 6–7',
+      <ol>
+        <li><strong>Hoạch định sẵn</strong>Trong quy trình hoạch định sẵn (plan-driven), nhóm <Thi>lập kế hoạch trước cho mọi hoạt động</Thi>. Người quản lý so kết quả thực tế với các mốc đã định để đánh giá tiến độ.</li>
+        <Buoc n={2}>
+          <li><strong>Linh hoạt</strong>Trong quy trình linh hoạt (agile), nhóm <Thi>lập và điều chỉnh kế hoạch qua từng vòng</Thi>. Phản hồi của khách hàng giúp nhóm chọn việc ưu tiên cho vòng sau.</li>
+          <li><strong>Trong thực tế</strong>Nhóm có thể kết hợp cả hai cách. Chẳng hạn, nhóm chốt ngày bàn giao SCB từ đầu nhưng chọn tính năng cần làm sau mỗi lần chủ sân dùng thử.</li>
+        </Buoc>
+      </ol>),
     {
       id:'thac-nuoc', ten:'Phát hiện sai càng muộn, càng phải quay lại nhiều bậc',
       nguon:'Bài 2, trang 8–11, 34', thi:[thac], buoc:2, noiDung:<ThacNuoc/>,
     },
-    mau('chon-thac-nuoc','Thác nước có những pha nào, ưu nhược điểm gì, hợp dự án nào?',thac,'Bài 2, trang 8–11',<>
-      <p>Thác nước (Waterfall) đi tuần tự từ xác định yêu cầu sang thiết kế, lập trình và kiểm thử đơn vị, tích hợp và kiểm thử hệ thống, cuối cùng là vận hành và bảo trì.</p>
-      <p><Thi>Mốc rõ, dễ theo dõi</Thi> và phối hợp giữa nhiều nơi. Đổi muộn tốn công làm lại. Thác nước hợp khi <Thi>yêu cầu rõ, ổn định</Thi>, ít hợp phần mềm thương mại hay đổi.</p>
-    </>),
+    mau('chon-thac-nuoc','Thác nước có những pha nào, ưu nhược điểm gì và khi nào nên dùng?',thac,'Bài 2, trang 8–11',
+      <div className="qt-thac">
+        <div>
+          <h3>Năm pha của thác nước (Waterfall)</h3>
+          <ol>
+            <li><strong>Xác định yêu cầu.</strong>Nhóm chốt chức năng và các ràng buộc với khách hàng.</li>
+            <li><strong>Thiết kế.</strong>Nhóm xác định kiến trúc hệ thống và cách các thành phần phối hợp.</li>
+            <li><strong>Lập trình và kiểm thử đơn vị.</strong>Lập trình viên viết mã rồi thử riêng từng đơn vị.</li>
+            <li><strong>Tích hợp và kiểm thử hệ thống.</strong>Nhóm ghép các phần và kiểm tra toàn hệ thống theo đặc tả.</li>
+            <li><strong>Vận hành và bảo trì.</strong>Nhóm triển khai, sửa lỗi và cập nhật phần mềm.</li>
+          </ol>
+        </div>
+        <Buoc n={2}><div className="qt-danh-gia">
+          <section><h3>Ưu điểm</h3>Nhóm <Thi>hoàn tất từng pha theo thứ tự</Thi> nên dễ theo dõi tiến độ và phối hợp từ xa.</section>
+          <section><h3>Nhược điểm</h3>Nếu yêu cầu đổi muộn, nhóm phải sửa lại nhiều pha, tốn thời gian và chi phí.</section>
+          <section><h3>Khi nào dùng?</h3>Khi <Thi>yêu cầu đã rõ và ít thay đổi</Thi> trong suốt dự án.</section>
+        </div></Buoc>
+      </div>),
     {
       id:'hinh-thuc', ten:'Từ đặc tả toán học có thể tạo ra chương trình',
       nguon:'Bài 2, trang 12 · Quy trình phần mềm, trang 4', buoc:2,
       noiDung:<>
-        <p>Metro 14 và tàu tự động ở sân bay CDG tại Paris cần độ an toàn, tin cậy cao.</p>
-        <Buoc n={2}><ViDu ten="Phát triển hình thức (formal development)">
-          Biến thể thác nước này dùng phép biến đổi toán học để giữ mã nhất quán với đặc tả. Z, VDM và B-Method hỗ trợ đặc tả hình thức, kể cả khi cần bảo mật cao.</ViDu></Buoc>
+        <p>Giả sử cửa tàu còn mở. Làm sao chắc rằng chương trình sẽ không cho tàu chạy? Tuyến metro 14 và tàu tự động ở sân bay CDG tại Paris là hai ví dụ về hệ thống cần độ an toàn cao.</p>
+        <DayViec ten="Minh hoạ cách chuyển một quy tắc an toàn thành mã" viec={[
+          {ten:'Quy tắc an toàn',phu:'Tàu chỉ được chạy khi mọi cửa đã đóng.'},
+          {ten:'Đặc tả bằng toán',phu:'Cho phép chạy ⇒ mọi cửa đã đóng',b:2},
+          {ten:'Chương trình',phu:'Từng phép biến đổi phải bảo toàn quy tắc.',b:2},
+        ]}/>
+        <Buoc n={2}><Nho>Đó là phát triển hình thức (formal development), một biến thể thác nước cho hệ thống cần độ tin cậy hoặc bảo mật cao. Nhóm có thể đặc tả bằng Z, VDM hoặc B-Method.</Nho></Buoc>
       </>,
     },
     {
       id:'tung-ban', ten:'Mỗi bản dùng thử giúp nhóm biết nên sửa gì tiếp',
       nguon:'Bài 2, trang 7, 13–16, 21', thi:[tienHoa], buoc:3,
       noiDung:<>
-        <p>Chủ sân muốn xem giờ trống trước giá. Đăng sửa ở bản sau.</p>
-        <SoDo w={984} h={160} ten="Các phiên bản SCB" nut={{
-          a:{x:8,y:36,w:212,h:88,ten:'Bản đầu',phu:'Tìm sân'},
-          b:{x:384,y:36,w:212,h:88,ten:'Bản giữa',phu:'Xem giờ trống',b:2},
-          c:{x:760,y:36,w:212,h:88,ten:'Bản hoàn chỉnh',phu:'Đặt và cọc',b:3,loai:'nhan'},
+        <p>Chủ sân phải mở từng sân mới thấy giờ trống. Sau khi nghe góp ý, Đăng đưa lịch lên trang tìm kiếm.</p>
+        <SoDo w={984} h={112} ten="Các phiên bản SCB" nut={{
+          a:{x:8,y:12,w:212,h:88,ten:'Bản đầu',phu:'Tìm sân'},
+          b:{x:384,y:12,w:212,h:88,ten:'Bản giữa',phu:'Xem giờ trống',b:2},
+          c:{x:760,y:12,w:212,h:88,ten:'Bản hoàn chỉnh',phu:'Đặt và cọc',b:3,loai:'nhan'},
         }} noi={[{tu:'a',den:'b',nhan:'Góp ý',chay:true},{tu:'b',den:'c',nhan:'Thử lại',chay:true}]}/>
-        <Buoc n={2}><p>Phát triển dần dần (incremental development) <Thi>đan xen đặc tả, phát triển và thẩm định</Thi>. Kế hoạch có thể định trước hoặc linh hoạt.</p></Buoc>
-        <Buoc n={3}><Nho>Giao sớm, ít tốn công sửa nhưng khó theo dõi tiến độ, dễ rối cấu trúc.</Nho></Buoc>
+        <Buoc n={2}><p>Phát triển dần dần (incremental development) <Thi>đan xen đặc tả, phát triển và thẩm định</Thi>. Nhóm có thể lập kế hoạch trước hoặc điều chỉnh qua từng vòng.</p></Buoc>
+        <Buoc n={3}><Nho>Khách góp ý sớm nên nhóm đỡ tốn công sửa. Nếu liên tục thêm tính năng, nhóm khó theo dõi tiến độ và mã dễ rối.</Nho></Buoc>
       </>,
     },
-    mau('tien-hoa','Khi nào nên dùng mô hình tiến hoá (Evolutionary models)?',tienHoa,'Bài 2, trang 13–16',<>
-      <p>Từ yêu cầu sơ bộ, nhóm làm bản đầu, <Thi>lấy phản hồi rồi cải tiến qua từng phiên bản</Thi>. Đặc tả, phát triển và thẩm định đan xen.</p>
-      <p>Mô hình này hợp dự án có <Thi>yêu cầu chưa rõ hoặc hay đổi</Thi>, cần dùng thử sớm như web đặt sân.</p>
-    </>),
-    mau('uu-khuyet','So sánh ưu, nhược điểm của hai cách phát triển.',honKem,'Bài 2, trang 6–7, 10–11, 14–16',<>
-      <p>Cách truyền thống như thác nước có mốc rõ, dễ quản lý và phối hợp. Hạn chế là <Thi>phản hồi muộn, tốn công khi đổi</Thi>.</p>
-      <p>Cách linh hoạt giúp <Thi>giao sớm, nhận góp ý nhanh</Thi>, giảm chi phí sửa đổi. Tiến độ chung khó theo dõi hơn. Thêm tính năng liên tục dễ làm rối cấu trúc.</p>
-    </>),
-    mau('waterfall-scrum','Liệt kê khác biệt giữa Waterfall và Scrum.',scrum,'Bổ sung',
-      <SoSanh cot={['So theo','Waterfall','Scrum']} hang={[
-        ['Kế hoạch','Lập trước cho toàn dự án.','Chọn việc ưu tiên cho từng Sprint.'],
-        ['Cách làm',<Thi>Các pha nối tiếp.</Thi>,<Thi>Lặp theo Sprint ngắn.</Thi>],
-        ['Sản phẩm','Thường giao cuối quy trình.','Mỗi Sprint tạo phần tăng thêm dùng được.'],
-        ['Phản hồi','Đổi muộn dễ phải làm lại.','Xem kết quả với khách, điều chỉnh việc sắp làm.'],
-      ]}/>),
+    mau('tien-hoa','Mô hình tiến hoá có đặc điểm gì và phù hợp với dự án nào?',tienHoa,'Bài 2, trang 13–16',
+      <ol>
+        <li><strong>Cách phát triển</strong>Trong mô hình tiến hoá (evolutionary model), nhóm dựa vào yêu cầu sơ bộ để làm bản đầu tiên cho khách hàng dùng thử.</li>
+        <li><strong>Cách cải tiến</strong>Nhóm <Thi>lấy phản hồi rồi sửa và bổ sung từng phiên bản</Thi> cho đến khi sản phẩm đáp ứng nhu cầu. Đặc tả, phát triển và thẩm định đan xen trong quá trình này.</li>
+        <Buoc n={2}>
+          <li><strong>Dự án phù hợp</strong>Mô hình hợp với dự án có <Thi>yêu cầu chưa rõ hoặc thường thay đổi</Thi>, nhất là khi người dùng phải thử mới biết mình cần gì. Ví dụ, chủ sân xem thử lịch rồi đề nghị hiển thị giờ trống trước giá thuê.</li>
+        </Buoc>
+      </ol>),
+    mau('uu-khuyet','Cách phát triển truyền thống và linh hoạt có ưu, nhược điểm gì?',honKem,'Bài 2, trang 6–7, 10–11, 14–16',
+      <ol>
+        <li><strong>Truyền thống</strong><b>Ưu điểm.</b> Nhóm lập kế hoạch từ đầu. Các mốc bàn giao rõ ràng giúp người quản lý <Thi>dễ theo dõi tiến độ</Thi> và phối hợp nhiều nhóm.</li>
+        <li><strong>Truyền thống</strong><b>Nhược điểm.</b> Khách hàng thường thấy sản phẩm chạy được khá muộn. Khi yêu cầu đổi, nhóm phải sửa cả thiết kế, mã và ca kiểm thử.</li>
+        <Buoc n={2}>
+          <li><strong>Linh hoạt</strong><b>Ưu điểm.</b> Nhóm <Thi>giao từng phần, nhận phản hồi sớm</Thi> và điều chỉnh ưu tiên nên ít tốn công làm lại.</li>
+          <li><strong>Linh hoạt</strong><b>Nhược điểm.</b> Khi phạm vi thay đổi, nhóm khó dự báo tiến độ toàn dự án. Nếu chỉ thêm chức năng mà ít chỉnh lại thiết kế, cấu trúc phần mềm dễ rối.</li>
+        </Buoc>
+      </ol>),
+    mau('waterfall-scrum','Waterfall và Scrum khác nhau ở những điểm nào?',scrum,'Bổ sung',
+      <ol>
+        <li><strong>Kế hoạch</strong>Waterfall lập kế hoạch cho toàn dự án từ đầu. Với Scrum, nhóm chọn việc ưu tiên cho mỗi <Thi>Sprint</Thi>, tức một vòng làm việc ngắn có thời hạn cố định.</li>
+        <li><strong>Cách làm</strong>Waterfall <Thi>hoàn thành lần lượt từng pha</Thi>. Trong một Sprint, nhóm Scrum có thể phân tích, thiết kế, viết mã và kiểm thử cùng một tính năng.</li>
+        <Buoc n={2}>
+          <li><strong>Sản phẩm</strong>Waterfall thường bàn giao hệ thống sau pha kiểm thử. Với Scrum, mỗi Sprint tạo ra <Thi>phần sản phẩm tăng thêm dùng được</Thi>.</li>
+          <li><strong>Phản hồi</strong>Với Waterfall, đổi yêu cầu muộn có thể buộc nhóm làm lại nhiều pha. Với Scrum, nhóm cùng các bên liên quan xem kết quả mỗi Sprint để điều chỉnh việc tiếp theo.</li>
+        </Buoc>
+      </ol>),
     {
       id:'tai-su-dung', ten:'Tìm phần có sẵn trước khi tự xây',
       nguon:'Bài 2, trang 7, 17–19', buoc:3,
       noiDung:<>
-        <p>SCB dùng dịch vụ web Brevo để gửi email. Nhóm cũng có thể dùng gói đối tượng trong .NET, J2EE hoặc cấu hình phần mềm đóng gói.</p>
+        <p>SCB gọi dịch vụ web Brevo để gửi email xác nhận. Với phần việc khác, nhóm có thể dùng gói đối tượng có sẵn trong .NET, J2EE hoặc cấu hình một phần mềm đóng gói.</p>
         <Buoc n={2}><DayViec ten="Phát triển hướng tái sử dụng" viec={['Đặc tả yêu cầu','Tìm và phân tích thành phần','Điều chỉnh yêu cầu','Thiết kế lại cho phù hợp','Viết mã và tích hợp','Thẩm định hệ thống']}/></Buoc>
-        <Buoc n={3}><Nho>Phát triển hướng tái sử dụng (reuse-oriented) có thể hoạch định sẵn hoặc linh hoạt. Hệ thống lớn thường phối hợp nhiều mô hình.</Nho></Buoc>
+        <Buoc n={3}><Nho>Khi phát triển hướng tái sử dụng (reuse-oriented), nhóm phải xem phần có sẵn làm được gì rồi mới chốt thiết kế. Cách này dùng được trong cả quy trình hoạch định sẵn lẫn linh hoạt.</Nho></Buoc>
       </>,
     },
     {
       id:'cots', ten:'Phí mua thấp chưa chắc tổng chi phí đã thấp',
       nguon:'Bài 2, trang 18–19 · Quy trình phần mềm, trang 5–6', buoc:3,
       noiDung:<>
-        <p>Gói quản lý sân có sẵn (Commercial Off-The-Shelf, COTS) có cho Hậu đổi luật hoàn cọc không?</p>
+        <p>COTS (Commercial Off-The-Shelf) là phần mềm bán sẵn cho nhiều khách hàng. Trước khi mua gói quản lý sân, Hậu cần biết có thể cấu hình đúng luật hoàn cọc không.</p>
         <SoSanh cot={['Cân nhắc','Thuận lợi của COTS','Điều phải kiểm tra']} hang={[
-          ['Chi phí','Nhiều bên cùng trả phí phát triển.','Tính cả bản quyền, cấu hình, bảo trì trong tổng chi phí sở hữu (TCO).'],
-          {b:2,o:['Triển khai','Cài nhanh, nhiều người đã dùng.','Có thể phải đổi nghiệp vụ. API thiếu tài liệu khó tích hợp.']},
-          {b:3,o:['Lâu dài','Có hỗ trợ, tài liệu và nâng cấp.','Nhà cung cấp giới hạn tuỳ chỉnh. Sửa sâu (MOTS) dễ mất tương thích.']},
+          ['Chi phí','Nhiều khách hàng cùng chia sẻ chi phí phát triển.','Tổng chi phí sở hữu (TCO) còn gồm phí bản quyền, cấu hình và bảo trì.'],
+          {b:2,o:['Triển khai','Nhóm có thể cài ngay một sản phẩm đã qua nhiều lượt sử dụng.','Nhóm có thể phải đổi cách làm việc và khó tích hợp nếu API thiếu tài liệu.']},
+          {b:3,o:['Lâu dài','Nhà cung cấp hỗ trợ, viết tài liệu và phát hành bản nâng cấp.','Nhóm lệ thuộc nhà cung cấp. Bản sửa riêng (MOTS) có thể không tương thích khi nâng cấp.']},
         ]}/>
       </>,
     },
     {
-      id:'dac-ta', ten:'Viết yêu cầu sao cho chủ sân kiểm tra được',
+      id:'dac-ta', ten:'“Tìm sân nhanh” là bao nhiêu giây?',
       nguon:'Bài 2, trang 22–23', buoc:4,
       noiDung:<>
-        <p>“Tìm sân nhanh” là bao lâu? Kỹ thuật yêu cầu (requirements engineering) giúp chốt dịch vụ và ràng buộc khi phát triển, vận hành.</p>
-        <SoSanh cot={['Việc','Ví dụ ở SCB','Đầu ra']} hang={[
-          ['Xét khả thi','Nhóm có làm kịp không?','Báo cáo khả thi'],
-          {b:2,o:['Thu thập, phân tích','Khách tìm sân ra sao?','Mô hình hệ thống']},
-          {b:3,o:['Đặc tả','Hiện sân trong 3 giây ở 95% lượt tải.','Yêu cầu người dùng và hệ thống']},
-          {b:4,o:['Thẩm định','Chủ sân có đồng ý tiêu chí này?','Tài liệu yêu cầu đã rà soát']},
+        <BonViec muc={1}/>
+        <p>Hậu và chủ sân cần thống nhất thế nào là nhanh. Kỹ thuật yêu cầu (requirements engineering) giúp nhóm xác định dịch vụ cần có và các ràng buộc khi xây dựng, vận hành hệ thống.</p>
+        <DayViec ten="Từ khảo sát đến tài liệu yêu cầu" viec={[
+          {ten:'Xét tính khả thi', phu:'Nhóm viết báo cáo xem có đủ nguồn lực không.'},
+          {ten:'Thu thập và phân tích', phu:'Hậu hỏi khách rồi vẽ mô hình tìm sân.', b:2},
+          {ten:'Đặc tả yêu cầu', phu:'Nhóm ghi yêu cầu của khách và của hệ thống.', b:3},
+          {ten:'Thẩm định yêu cầu', phu:'Chủ sân và nhóm cùng rà lại tài liệu.', b:4},
         ]}/>
+        <Buoc n={3}><Nho>SCB phải hiện kết quả tìm sân trong 3 giây ở ít nhất 95% lượt tải. Giờ nhóm có thể đo được.</Nho></Buoc>
       </>,
     },
     {
-      id:'thiet-ke', ten:'Thiết kế chia việc trước khi viết thành mã',
-      nguon:'Bài 2, trang 24–26', buoc:2,
+      id:'thiet-ke', ten:'Từ quy tắc đặt cọc, nhóm viết thành chương trình thế nào?',
+      nguon:'Bài 2, trang 24–26', buoc:3,
       noiDung:<>
-        <p>Từ yêu cầu, nền tảng và dữ liệu, nhóm thiết kế cấu trúc (design) rồi cài đặt (implementation). Hai việc có thể đan xen.</p>
-        <SoSanh cot={['Thiết kế','Kết quả ở SCB']} hang={[
-          ['Kiến trúc','Sơ đồ kết nối web, API và cơ sở dữ liệu.'],
-          ['Giao diện','Đăng và Tuân chốt dữ liệu web gửi cho API giữ chỗ.'],
-          {b:2,o:['Thành phần','Toàn viết quy tắc cọc 30% tổng tiền.']},
-          {b:2,o:['Cơ sở dữ liệu','Bảo định nghĩa cách lưu đơn và khung giờ.']},
-        ]}/>
+        <BonViec muc={2}/>
+        <p>Khách cần cọc 30% tiền sân. Dựa vào yêu cầu, nền tảng và dữ liệu, nhóm thiết kế (design) cách các phần phối hợp để thu đúng số tiền.</p>
+        <SoDo w={1120} h={152} ten="Thiết kế kiến trúc, giao diện, thành phần và dữ liệu" nut={{
+          web:{x:8,y:8,w:280,h:136,ten:'Web đặt sân',phu:'Đăng hiển thị số tiền khách phải cọc.'},
+          api:{x:420,y:8,w:280,h:136,ten:'API đặt sân',loai:'nhan',phu:'Tuân và Toàn tính tiền cọc, kiểm tra số dư ví.',b:2},
+          db:{x:832,y:8,w:280,h:136,ten:'Cơ sở dữ liệu',phu:'Bảo thiết kế cách lưu đơn và giao dịch.',b:3},
+        }} noi={[{tu:'web',den:'api',nhan:'Gửi đơn',chay:true},{tu:'api',den:'db',nhan:'Ghi cọc',chay:true}]}/>
+        <Buoc n={2}><p>Đăng và Tuân chốt giao diện giữa web và API, tức cách hai bên trao đổi dữ liệu. Khi cài đặt (implementation), nhóm viết mã và có thể phải sửa lại thiết kế.</p></Buoc>
       </>,
     },
     {
       id:'tham-dinh', ten:'Tính đúng tiền cọc rồi, khách có đặt được sân không?',
       nguon:'Bài 2, trang 27–29', buoc:3,
       noiDung:<>
-        <p>Kiểm định (verification) so với đặc tả. Thẩm định (validation) so với nhu cầu thật. V&amp;V gồm rà soát, duyệt và kiểm thử.</p>
-        <SoSanh cot={['Pha kiểm thử','Thử gì?','Hậu kiểm tra thế nào?']} hang={[
-          ['Thành phần','Từng hàm, đối tượng hoặc nhóm độc lập.','Đơn 260.000đ phải cọc 78.000đ.'],
-          {b:2,o:['Hệ thống','Chạy ca kiểm thử theo đặc tả.','Cọc xong, khung giờ bị khoá.']},
-          {b:3,o:['Chấp nhận','Khách dùng dữ liệu thật.','Mời chủ sân đối chiếu lịch đặt.']},
-        ]}/>
+        <BonViec muc={3}/>
+        <div className="qt-doi-chieu">
+          <section><h3>Kiểm định (verification)</h3>
+            <p><strong>Làm sản phẩm đúng cách.</strong> Hậu đối chiếu với đặc tả. Đơn 260.000đ có trừ đúng 78.000đ tiền cọc không?</p></section>
+          <Buoc n={2}><section><h3>Thẩm định (validation)</h3>
+            <p><strong>Làm đúng sản phẩm.</strong> Hậu xem khách có đạt mục đích thật không. Cọc xong, khách có chắc sân đã dành cho mình không?</p></section></Buoc>
+        </div>
+        <Buoc n={3}><DayViec ten="Ba pha kiểm thử" viec={[
+          {ten:'Kiểm thử thành phần', phu:'Hậu thử riêng từng hàm, đối tượng hoặc nhóm đối tượng.'},
+          {ten:'Kiểm thử hệ thống', phu:'Chạy ca thử đặt sân từ đầu tới cuối theo đặc tả.'},
+          {ten:'Kiểm thử chấp nhận', phu:'Chủ sân đối chiếu lịch đặt bằng dữ liệu của mình.'},
+        ]}/></Buoc>
       </>,
     },
     {
       id:'chu-v', ten:'Lên kế hoạch thử từ khi viết yêu cầu',
       nguon:'Bài 2, trang 30', buoc:3,
       noiDung:<>
-        <p>Ngay lúc đặc tả, Hậu đã nghĩ đến ca thử hai khách cùng đặt sân. Nét đứt nối tài liệu với phép thử dự kiến. Qua nghiệm thu mới đưa vào sử dụng.</p>
-        <SoDo w={1000} h={352} ten="Kiểm thử trong quy trình hoạch định sẵn" nut={{
+        <BonViec muc={3}/>
+        <p>V&amp;V gồm rà soát tài liệu và kiểm thử. Ngay khi viết yêu cầu, Hậu đã lên kế hoạch thử hai khách cùng đặt sân. Nét đứt nối tài liệu với phép thử tương ứng. Sau nghiệm thu, nhóm đưa SCB vào sử dụng.</p>
+        <div className="qt-chu-v"><SoDo w={1000} h={352} ten="Kiểm thử trong quy trình hoạch định sẵn" nut={{
           yc:{x:8,y:4,w:236,h:56,ten:'Đặc tả yêu cầu'},
           ht:{x:76,y:84,w:236,h:56,ten:'Đặc tả hệ thống'},
           tk:{x:144,y:164,w:236,h:56,ten:'Thiết kế hệ thống'},
@@ -200,7 +258,7 @@ export default {
           {tu:'con',den:'toan',tuCanh:'tren',denCanh:'duoi'},
           {tu:'toan',den:'cn',tuCanh:'tren',denCanh:'duoi'},
           {tu:'yc',den:'cn',net:true},{tu:'ht',den:'toan',net:true},{tu:'tk',den:'con',net:true},
-        ]}/>
+        ]}/></div>
 
       </>,
     },
@@ -208,21 +266,31 @@ export default {
       id:'cai-tien', ten:'Sau khi giao web, nhóm vẫn tiếp tục phát triển',
       nguon:'Bài 2, trang 31–32 · Quy trình phần mềm, trang 7', buoc:2,
       noiDung:<>
-        <p>Chủ sân muốn thêm giá ngày lễ. Nhóm chốt yêu cầu, xem lại cách tính giá, đề xuất rồi sửa hệ thống. Đó là cải tiến (evolution).</p>
-        <Buoc n={2}><ViDu ten="Khi nào hết phát triển, bắt đầu cải tiến?">
-          Khó tách khi nhóm giao sớm, sửa liên tục. Dùng lại COTS thường rẻ và ít rủi ro hơn viết mới.
-        </ViDu></Buoc>
+        <BonViec muc={4}/>
+        <p>SCB đã chạy, chủ sân muốn tính giá riêng cho ngày lễ. Nhóm sửa phần mềm đang dùng để đáp ứng yêu cầu mới. Đó là cải tiến (evolution).</p>
+        <DayViec ten="Cập nhật cách tính giá ngày lễ" viec={[
+          {ten:'Chốt yêu cầu',phu:'Ngày lễ trùng cuối tuần thì tính giá nào?'},
+          {ten:'Xem hệ thống cũ',phu:'Tuân tìm nơi áp dụng hệ số giá.'},
+          {ten:'Đề xuất thay đổi',phu:'Nhóm chọn hệ số cao nhất, không cộng dồn.',b:2},
+          {ten:'Cập nhật hệ thống',phu:'Toàn sửa cách tính giá và thử lại tiền cọc.',b:2},
+        ]}/>
+        <Buoc n={2}><Nho>Nhóm giao sớm rồi sửa liên tục nên khó tách phát triển khỏi cải tiến. Tận dụng phần mềm có sẵn thường rẻ và ít rủi ro hơn viết lại.</Nho></Buoc>
       </>,
     },
-    mau('vuot-kho','Mỗi hoạt động chính có khó khăn gì? Nêu cách giảm bớt.',kho,'Bài 2, trang 22–35',<>
-      <p>Để tránh hiểu sai yêu cầu khi đặc tả, nhóm <Thi>cho khách thử bản mẫu</Thi>. Khi phát triển, cần thống nhất giao diện để các phần ghép được với nhau.</p>
-      <p>Khi thẩm định, <Thi>thử với dữ liệu khách hàng</Thi> để tránh sót tình huống thật. Khi cải tiến, đánh giá hệ thống cũ và chia nhỏ thay đổi để hạn chế sửa lan sang phần khác.</p>
-    </>),
+    mau('vuot-kho','Mỗi hoạt động gặp khó khăn gì và nhóm có thể khắc phục ra sao?',kho,'Bài 2, trang 22–35',
+      <ol>
+        <li><strong>Đặc tả</strong>Khách hàng có thể chưa diễn đạt rõ điều họ cần. Nhóm <Thi>cho khách thử bản mẫu</Thi> rồi cùng chốt tiêu chí có thể kiểm tra được.</li>
+        <li><strong>Phát triển</strong>Hai nhóm có thể hiểu khác nhau về dữ liệu trao đổi, khiến các phần không ghép được. Họ cần <Thi>thống nhất giao diện</Thi> và thử tích hợp sớm.</li>
+        <Buoc n={2}>
+          <li><strong>Thẩm định</strong>Dữ liệu tự tạo dễ bỏ sót tình huống thực tế. Nhóm nên thử từng phần, thử toàn hệ thống rồi mời khách <Thi>nghiệm thu với dữ liệu của họ</Thi>.</li>
+          <li><strong>Cải tiến</strong>Sửa cách tính tiền sân có thể làm sai số tiền hoàn cọc. Nhóm cần <Thi>đánh giá ảnh hưởng</Thi>, chia nhỏ thay đổi và kiểm tra lại các chức năng liên quan.</li>
+        </Buoc>
+      </ol>),
     {
       id:'thay-doi', ten:'Đổi yêu cầu tốn cả công làm mới lẫn công làm lại',
       nguon:'Bài 2, trang 33–35', buoc:2,
       noiDung:<>
-        <p>Chủ sân đổi giá. Toàn phải viết quy tắc mới và sửa cả phần hoàn cọc. Đổi công nghệ hay nền tảng cũng phát sinh chi phí.</p>
+        <p>Chủ sân muốn tính thêm phụ phí ngày lễ. Toàn phải viết quy tắc mới và kiểm tra lại cách hoàn cọc. Nhóm cũng có thể phải làm lại một phần ứng dụng khi đổi công nghệ hoặc nền tảng.</p>
         <SoSanh cot={['Chiến lược','Cách giảm công làm lại']} hang={[
           ['Tránh thay đổi (change avoidance)','Cho chủ sân thử bản mẫu để phát hiện hiểu lầm trước khi viết mã.'],
           {b:2,o:['Chấp nhận thay đổi (change tolerance)','Giao từng phần để dễ đưa yêu cầu mới vào đợt sau.']},
@@ -233,19 +301,23 @@ export default {
       id:'nguyen-ban', ten:'Bản mẫu giúp thử một điều còn chưa chắc',
       nguon:'Bài 2, trang 36–40', buoc:3,
       noiDung:<>
-        <p>Đăng làm bản mẫu (prototype) thử nút huỷ. Khách góp ý sớm giúp rõ yêu cầu, đỡ tốn công sửa thiết kế.</p>
-        <Buoc n={2}><DayViec ten="Làm bản mẫu" viec={['Lập kế hoạch thử','Phác chức năng','Dựng bản chạy được','Báo cáo đánh giá']}/>
-        <p>Thử giao diện cho dễ dùng. Chạy cùng dữ liệu để đối chiếu (back-to-back).</p></Buoc>
-        <Buoc n={3}><Nho>Bỏ bản thử khó bảo trì, thiếu tài liệu, xử lý lỗi hoặc chưa đạt chuẩn hiệu năng.</Nho></Buoc>
+        <p>Đăng chưa biết khách có hiểu nút huỷ sẽ làm mất một phần tiền cọc không. Đăng dựng riêng màn hình ấy để khách thử. Bản thử này gọi là nguyên bản hay bản mẫu (prototype).</p>
+        <Buoc n={2}><DayViec ten="Quy trình làm bản mẫu" viec={[
+          {ten:'Đặt mục tiêu',phu:'Khách có biết mình được hoàn bao nhiêu không?'},
+          {ten:'Chọn phần cần thử',phu:'Đăng chỉ làm màn hình xác nhận huỷ.'},
+          {ten:'Dựng bản mẫu',phu:'So kết quả của hai bản cùng đầu vào (back-to-back).'},
+          {ten:'Đánh giá',phu:'Đăng ghi lại chỗ gây nhầm để sửa giao diện.'},
+        ]}/></Buoc>
+        <Buoc n={3}><Nho>Nhóm dùng phản hồi để sửa thiết kế rồi bỏ bản mẫu. Mã viết vội thường khó bảo trì, thiếu tài liệu, chưa xử lý hết lỗi và khó đạt yêu cầu hiệu năng.</Nho></Buoc>
       </>,
     },
     {
       id:'chuyen-giao', ten:'Giao từng phần để khách dùng thật',
       nguon:'Bài 2, trang 41–44', buoc:3,
       noiDung:<>
-        <p>Phát triển dần cho phép chủ sân góp ý từng bản. Chuyển giao dần (incremental delivery) đưa từng phần vào dùng thật.</p>
+        <p>Khi phát triển dần, chủ sân có thể chỉ xem bản thử rồi góp ý. Với chuyển giao dần (incremental delivery), nhóm đưa từng phần vào dùng thật, chẳng hạn mở chức năng tìm sân trước.</p>
         <Buoc n={2}><DayViec ten="Lặp từ lúc phát triển từng phần đến khi giao đủ" viec={['Chia yêu cầu theo ưu tiên','Thiết kế kiến trúc','Làm và thử từng phần','Tích hợp','Thử toàn hệ thống','Triển khai']}/></Buoc>
-        <Buoc n={3}><Nho>Chốt phần đang làm, dành góp ý cho đợt sau. Phần quan trọng giao sớm, được thử nhiều lần nên ít rủi ro.</Nho></Buoc>
+        <Buoc n={3}><Nho>Nhóm giữ nguyên yêu cầu của đợt đang làm và dùng phản hồi để chuẩn bị đợt sau. Phần quan trọng nhất được giao sớm và thử nhiều lần nên ít rủi ro.</Nho></Buoc>
       </>,
     },
     {
@@ -256,25 +328,27 @@ export default {
       id:'rui-ro', ten:'Bỏ sót rủi ro lớn, mô hình xoắn ốc vẫn có thể thất bại',
       nguon:'Bài 2, trang 46–48', buoc:2,
       noiDung:<>
-        <p>Tuân đã thử hai người cùng đặt. Nhưng nếu khách cọc đúng lúc hết 10 phút giữ chỗ thì sao?</p>
-        <Buoc n={2}><SoSanh cot={['Cân nhắc','Khi dùng xoắn ốc']} hang={[
-          ['Điểm mạnh','Dự án lớn có thể dùng bản mẫu ở bất kỳ vòng nào để giảm rủi ro sớm.'],
-          ['Giới hạn','Cần chuyên gia đánh giá rủi ro. Khó thuyết phục khách rằng nhóm kiểm soát được dự án.'],
-        ]}/></Buoc>
+        <p>Tuân đã thử cho hai người cùng đặt một sân. Nhưng nếu khách nộp cọc đúng lúc hết 10 phút giữ chỗ thì sao?</p>
+        <DayViec ten="Hai việc có thể xảy ra cùng lúc" viec={[
+          {ten:'Đơn đang chờ cọc',phu:'SCB tạm khoá khung giờ cho một khách.'},
+          {ten:'Hết 10 phút',phu:'Lệnh nhả sân và lệnh trừ tiền cùng đến.',b:2},
+          {ten:'Rủi ro cần kiểm tra',phu:'Ví đã trừ tiền mà sân lại mở cho người khác.',b:2},
+        ]}/>
+        <Buoc n={2}><Nho>Ở dự án lớn, nhóm có thể thử bản mẫu ở bất cứ vòng nào. Nhóm vẫn cần chuyên gia tìm đúng rủi ro và thuyết phục khách rằng mình kiểm soát được dự án.</Nho></Buoc>
       </>,
     },
     {
       id:'rup', ten:'RUP có bốn pha, mỗi pha vẫn có thể lặp',
       nguon:'Bài 2, trang 49–53', buoc:2,
       noiDung:<>
-        <p>RUP (Rational Unified Process) bắt nguồn từ UML và Unified Software Development Process, kết hợp ba mô hình tổng quát.</p>
-        <SoSanh cot={['Góc nhìn động','Mục tiêu theo thời gian']} hang={[
-          ['Khởi động (Inception)','Lập luận chứng kinh doanh. Làm SCB có đáng không?'],
-          ['Phát triển (Elaboration)','Làm rõ vấn đề và dựng kiến trúc.'],
-          {b:2,o:['Xây dựng (Construction)','Thiết kế, viết mã và kiểm thử.']},
-          {b:2,o:['Chuyển tiếp (Transition)','Triển khai cho người dùng.']},
+        <p>SCB có đáng làm không, bao giờ giao được? Khi nhìn dự án theo thời gian, ta thấy bốn pha. RUP (Rational Unified Process) gọi đây là góc nhìn động (dynamic perspective).</p>
+        <DayViec ten="Bốn pha theo thời gian của RUP" viec={[
+          {ten:'Khởi động (Inception)',phu:'Nhóm xem lợi ích có đáng với chi phí không.'},
+          {ten:'Phát triển (Elaboration)',phu:'Nhóm làm rõ vấn đề và dựng kiến trúc.'},
+          {ten:'Xây dựng (Construction)',phu:'Nhóm thiết kế, viết mã và kiểm thử.',b:2},
+          {ten:'Chuyển tiếp (Transition)',phu:'Nhóm triển khai cho người dùng.',b:2},
         ]}/>
-        <Buoc n={2}><Nho>Có thể lặp trong từng pha hoặc qua nhiều pha.</Nho></Buoc>
+        <Buoc n={2}><Nho>Nhóm có thể lặp trong một pha hoặc qua nhiều pha. RUP bắt nguồn từ UML và Unified Software Development Process, kết hợp thác nước, phát triển dần và tái sử dụng.</Nho></Buoc>
       </>,
     },
     {
@@ -285,47 +359,57 @@ export default {
       id:'thuc-hanh', ten:'Sáu thực hành RUP giúp nhóm kiểm soát từng vòng',
       nguon:'Bài 2, trang 50, 57–58', buoc:3,
       noiDung:<>
-        <p>RUP có ba góc nhìn. Động cho biết khi nào làm, tĩnh cho biết làm gì, thực hành (practice) chỉ cách làm.</p>
-        <SoSanh cot={['Ở SCB','Hai thực hành đi cùng nhau']} hang={[
-          ['Hậu chọn việc','Lặp và giao phần ưu tiên trước. Ghi yêu cầu, theo dõi thay đổi.'],
-          {b:2,o:['Bảo và Tuân thiết kế','Thiết kế thành phần dùng lại được. Vẽ UML mô tả cấu trúc và hành vi.']},
-          {b:3,o:['Nhóm duyệt bản giao','Kiểm tra chuẩn chất lượng. Quản lý thay đổi bằng công cụ cấu hình.']},
-        ]}/>
+        <p>Nhóm SCB có thể áp dụng sáu gợi ý của RUP. Đây là góc nhìn thực hành (practice perspective).</p>
+        <ol className="qt-thuc-hanh">
+          <li>Mỗi vòng, nhóm giao phần khách cần nhất trước.</li>
+          <li>Hậu ghi yêu cầu và theo dõi thay đổi.</li>
+          <Buoc n={2}>
+            <li>Tuân thiết kế các thành phần dùng lại được.</li>
+            <li>Bảo vẽ UML mô tả cấu trúc và hành vi.</li>
+          </Buoc>
+          <Buoc n={3}>
+            <li>Nhóm kiểm tra sản phẩm theo chuẩn chất lượng.</li>
+            <li>Công cụ quản lý cấu hình giúp kiểm soát thay đổi.</li>
+          </Buoc>
+        </ol>
       </>,
     },
     {
-      id:'ho-tro', ten:'Tạo bản thử nhanh hơn vẫn cần người duyệt logic',
+      id:'ho-tro', ten:'AI dựng bản thử nhanh, ai kiểm tra số tiền hoàn cọc?',
       nguon:'Quy trình phần mềm, trang 8–9', buoc:2,
       noiDung:<>
-        <p>AI giúp Đăng dựng nhanh nút hoàn cọc. Đăng vẫn phải kiểm tra số tiền trả khách.</p>
-        <SoSanh cot={['Công việc','Khi có AI hỗ trợ']} hang={[
-          ['Viết mã','Viết lời nhắc cho trợ lý hoặc giao việc cho tác nhân.'],
-          ['Làm bản mẫu','Tạo đặc tả và sinh mã. Bản mẫu có thể mất vài giờ thay vì vài ngày.'],
-          {b:2,o:['Kiểm soát chất lượng','Viết kiểm thử trước. Soát mã sai, bảo mật và bản quyền.']},
-          {b:2,o:['Giảm nợ kỹ thuật','Tái cấu trúc và cập nhật tài liệu thường xuyên.']},
+        <p>Khách huỷ trước đúng 24 giờ thì được hoàn 80% tiền cọc. Đăng phải kiểm tra xem mã do AI tạo có xử lý đúng mốc này không.</p>
+        <SoSanh cot={['Công việc','Khi nhóm tự làm','Khi có AI hỗ trợ']} hang={[
+          ['Viết mã','Lập trình viên tự tạo tệp và viết mã.','Họ mô tả việc cho trợ lý hoặc tác nhân rồi duyệt mã.'],
+          ['Làm bản mẫu','Nhóm có thể cần vài ngày để dựng bản thử.','AI có thể tạo đặc tả và sinh bản thử từ đó trong vài giờ.'],
+          {b:2,o:['Chất lượng','Khi sát hạn, nhóm dễ thiếu thời gian kiểm tra.','Nhóm viết kiểm thử trước và soát lỗi logic, bảo mật, bản quyền.']},
+          {b:2,o:['Nợ kỹ thuật','Để lâu, mã viết vội càng khó sửa.','AI giúp nhóm chỉnh cấu trúc mã và bổ sung tài liệu.']},
         ]}/>
       </>,
     },
     {
-      id:'chon-mo-hinh', ten:'Chọn quy trình bằng cách chỉ ra điều dễ sai nhất',
-      nguon:'Bài 2, trang 59–61', buoc:2,
+      id:'chon-mo-hinh', ten:'Nên chọn quy trình nào cho từng hệ thống?',
+      nguon:'Bài 2, trang 59–61 · Gợi ý giải: Bổ sung', buoc:2,
       noiDung:<>
-        <p>Làm theo nhóm trên giấy. Chọn quy trình cho từng hệ thống và giải thích vì sao.</p>
-        <ViDu ten="Năm tình huống">
-          Phanh chống bó cứng, thay hệ thống kế toán đại học, lập hành trình ít hại môi trường, ngân hàng di động dựa trên web và ATM, robot lau nhà.
-        </ViDu>
-        <Buoc n={2}><HoiNhanh hoi="SCB thì sao?" dapAn="Phát triển từng phần để chủ sân góp ý sớm. Thử nguy cơ đặt trùng trước khi cho đặt cọc."/></Buoc>
+        <p>Nhóm ghi lựa chọn và lý do ra giấy, rồi đối chiếu với gợi ý. Nếu giả định khác đi, nhóm có thể chọn cách khác.</p>
+        <ol className="qt-tinh-huong">
+          {[
+            ['Phanh chống bó cứng', 'Phát triển hình thức giúp kiểm tra bằng toán xem chương trình có tuân thủ các điều kiện an toàn không.'],
+            ['Thay hệ thống kế toán đại học', 'Nếu quy định đã ổn định, chọn thác nước để chốt nghiệp vụ và tiêu chí đối chiếu số liệu trước khi chuyển hệ thống.'],
+            ['Lập hành trình ít gây ô nhiễm', 'Phát triển dần để khách thử và góp ý cách cân nhắc giữa thời gian đi lại và tác động môi trường.'],
+            ['Ngân hàng di động', 'Tái sử dụng dịch vụ đã có trên web và ATM, rồi tích hợp và kiểm thử giao diện mới.'],
+            ['Robot lau nhà', 'Dùng xoắn ốc để thử dần cách tránh vật cản và xử lý rủi ro rơi xuống cầu thang.'],
+          ].map(([ten,goiY])=><li key={ten}><strong>{ten}</strong><Buoc n={2}><span>{goiY}</span></Buoc></li>)}
+        </ol>
       </>,
     },
     {
       id:'tong-ket', ten:'Nhớ bốn việc, rồi chọn cách sắp chúng',
       nguon:'Bài 2, trang 4–7, 35–53', buoc:2,
       noiDung:<>
-        <p>Từ lúc chốt luật giữ sân đến khi sửa cách hoàn cọc, nhóm làm bốn việc nào?</p>
-        <Buoc n={2}><Nho>Đặc tả, phát triển, thẩm định, cải tiến. Thác nước làm tuần tự. Phát triển dần làm đan xen. Tái sử dụng ghép phần có sẵn.</Nho>
-          <HoiNhanh hoi="Mô hình nào chọn việc theo rủi ro?" luaChon={['Thác nước','Xoắn ốc','RUP']}
-            dapAn="Xoắn ốc. Mỗi vòng đặt mục tiêu, giảm rủi ro, phát triển và thẩm định rồi lập kế hoạch."/>
-        </Buoc>
+        <BonViec/>
+        <p>Thác nước xếp bốn việc theo thứ tự. Phát triển dần đan xen chúng trong từng phiên bản. Khi tái sử dụng, nhóm cần xem phần có sẵn đáp ứng được yêu cầu nào.</p>
+        <Buoc n={2}><HoiNhanh hoi="SCB nên chọn mô hình nào nếu mục tiêu chính là giảm rủi ro đặt trùng trong từng vòng?" luaChon={['Thác nước','Xoắn ốc','Phát triển dần']} dapAn="Xoắn ốc. Nhóm có thể thử cách giữ chỗ trước khi cho đặt cọc. Nếu muốn chủ sân góp ý sớm cho từng chức năng, nhóm có thể chọn phát triển dần."/></Buoc>
       </>,
     },
   ],
