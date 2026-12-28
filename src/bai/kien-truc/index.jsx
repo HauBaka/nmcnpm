@@ -41,12 +41,12 @@ function Coc(){
 
 function CaoDiem(){
   const b=useBuoc()
-  return <SoDo ten="Cùng tăng lượt tìm sân, hai cách thêm bản chạy" w={1120} h={280}
+  return <SoDo ten="Cùng tăng lượt tìm sân, hai cách thêm bản chạy" w={1120} h={244}
     nut={{
       a:hop(8,8,244,'Một khối|Monolith'),b:hop(320,8,332,'Tìm + Đặt + Ví|Một lần triển khai'),
       c:hop(736,8,372,'Thêm cả khối|Tìm + Đặt + Ví',2),
-      d:hop(8,164,244,'Vi dịch vụ|Microservices'),e:hop(320,164,332,'Tìm / Đặt / Ví|Triển khai độc lập'),
-      f:hop(736,164,372,'Chỉ thêm bản Tìm|Đặt và Ví giữ nguyên',2)
+      d:hop(8,128,244,'Vi dịch vụ|Microservices'),e:hop(320,128,332,'Tìm / Đặt / Ví|Triển khai độc lập'),
+      f:hop(736,128,372,'Chỉ thêm bản Tìm|Đặt và Ví giữ nguyên',2)
     }} noi={[{tu:'a',den:'b'},{tu:'d',den:'e'},{tu:'b',den:'c',chay:b===2},{tu:'e',den:'f',chay:b===2}]}/>
 }
 
@@ -177,7 +177,7 @@ export default {
     </>),
     bai('cao-diem','Giờ cao điểm chỉ có lượt tìm sân tăng, cần thêm gì?',thay('6–9'),<>
       <p>SCB đóng gói cả API thành một khối (monolith). Giả sử phần tìm sân quá tải và nhóm chọn thêm bản chạy. Hãy so với phương án tách thành các dịch vụ nhỏ triển khai độc lập (microservices).</p>
-      <div style={{width:"84%",margin:"auto"}}><CaoDiem/></div>
+      <CaoDiem/>
       <Buoc n={2}><p>Một khối dễ phát hành cùng nhau. Tách dịch vụ giúp tăng riêng năng lực tìm kiếm, nhưng nhóm phải xử lý lỗi mạng và phối hợp dữ liệu giữa các dịch vụ.</p></Buoc>
     </>),
     bai('dieu-phoi','Cổng chọn dịch vụ, bộ cân bằng tải chọn bản chạy',thay('2, 7–9'),<>
