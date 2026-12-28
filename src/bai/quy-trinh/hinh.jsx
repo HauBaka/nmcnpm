@@ -99,11 +99,11 @@ export function KhoiLuong() {
       </svg>
     </div>
     <div>
-      <p>Mỗi hàng là một công việc. Dải màu càng cao ở pha nào, nhóm càng dành nhiều công sức cho việc đó trong pha ấy.</p>
+      <p>Mỗi hàng là một luồng công việc (workflow). Dải màu càng cao, nhóm càng dành nhiều công sức cho việc đó.</p>
       {b===1 && <p>Nhóm dùng use case để mô tả công việc, người tham gia và yêu cầu. Khi thiết kế, nhóm vẽ kiến trúc, các thành phần, đối tượng và trình tự trao đổi giữa chúng.</p>}
       {b===2 && <p>Nhóm có thể sinh mã từ mô hình rồi ghép các phần thành hệ con. Nhóm vừa lập trình vừa kiểm thử, sau đó thử toàn hệ thống trước khi phát hành và cài đặt.</p>}
-      <Buoc n={3}><p>Chẳng hạn, nhóm bắt đầu kiểm thử từ sớm, dành nhiều công nhất ở pha xây dựng và tiếp tục thử khi triển khai.</p></Buoc>
-      <Buoc n={3}><p>RUP gọi cách xem dự án theo từng công việc là góc nhìn tĩnh (static perspective). Ba hàng cuối là các việc hỗ trợ.</p></Buoc>
+      <Buoc n={3}><p>Nhóm kiểm thử từ sớm, thử nhiều nhất khi xây dựng và tiếp tục thử khi triển khai.</p></Buoc>
+      <Buoc n={3}><p>RUP gọi cách xem dự án theo từng công việc là góc nhìn tĩnh (static perspective). Ba luồng hỗ trợ giúp nhóm kiểm soát thay đổi, quản lý tiến độ và chuẩn bị công cụ.</p></Buoc>
     </div>
   </div>
 }
