@@ -23,8 +23,12 @@ export function ViDu({ ten = 'Ví dụ', children }) {
   return <div className="vi-du"><strong>{ten}</strong><div>{children}</div></div>
 }
 
+// <BaiMau><ol><li><strong>Ưu điểm</strong>Nhóm dễ theo dõi tiến độ.</li></ol></BaiMau>
 export function BaiMau({ children }) {
-  return <div className="bai-mau">{children}</div>
+  return <div className="bai-mau">
+    <div className="nhan-bai-mau">Viết vào bài thi</div>
+    {children}
+  </div>
 }
 
 export function DienThoai({ children }) {
