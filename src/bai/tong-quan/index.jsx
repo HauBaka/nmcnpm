@@ -23,19 +23,19 @@ export default {
     {
       id: 'mo-dau',
       ten: 'Viết mã chạy được chưa đủ để ra một phần mềm thật',
-      nguon: 'Bài 1, trang 1–5 · SCB Project Proposal, mục 2',
+      nguon: 'Bài 1, trang 1–5 · SCB Project Proposal, mục 2 · SCB Analysis Report, NFR-01',
       buoc: 3,
       noiDung: (
         <div className="tq-mo">
           <div>
-            <p>Khách đặt sân cầu lông qua Zalo hay bị trùng lịch vì chủ sân quên ghi sổ, còn lúc hủy sân thì hoàn cọc tùy hứng. Nhóm năm sinh viên làm web SCB để giải quyết đúng chuyện đó.</p>
+            <p>Khách nhắn Zalo đặt sân. Chủ sân quên ghi sổ, thế là hai đội cùng đến chơi một giờ. Nhóm SCB làm web để khách xem lịch trống và giữ chỗ ngay.</p>
             <Buoc n={2}>
               <ViDu ten="SCB · Sport Court Booking">
-                Tuân có thể viết hàm giữ sân trong một buổi tối, nhưng web thật cần chạy ổn định cho hàng trăm người đặt cùng lúc, giữ tiền cọc chính xác và dễ sửa khi đổi bảng giá.
+                Với dữ liệu 50 cơ sở và mạng 4G, SCB đặt mục tiêu hiển thị trang tìm sân và lịch trống trong tối đa 3 giây ở 95% lượt tải.
               </ViDu>
             </Buoc>
             <Buoc n={3}>
-              <Nho>Công nghệ phần mềm giúp cả nhóm biến ý tưởng thành sản phẩm tin cậy, đúng hạn và duy trì được lâu dài.</Nho>
+              <Nho>Nhóm còn phải tính đúng tiền cọc và sửa được cách tính khi chủ sân đổi bảng giá.</Nho>
             </Buoc>
           </div>
           <MoBaiSCB />
@@ -44,30 +44,23 @@ export default {
     },
     {
       id: 'phan-mem-la-gi',
-      ten: 'Phần mềm gồm cả chương trình máy tính và tài liệu đi kèm',
+      ten: 'Phần mềm gồm chương trình, dữ liệu và tài liệu',
       nguon: 'Bài 1, trang 7–9',
       buoc: 2,
       noiDung: (
         <>
-          <p>Phần mềm (software) gồm chương trình máy tính, dữ liệu cấu hình và tài liệu liên quan như đặc tả hay hướng dẫn sử dụng. Nếu thiếu tài liệu, người sau mở mã SCB lên sẽ rất ngại sửa luật hoàn cọc.</p>
-          <SoDo
-            w={960}
-            h={148}
-            ten="Cấu thành và vai trò của phần mềm"
-            nut={{
-              ma: { x: 8, y: 20, w: 224, h: 104, ten: 'Chương trình & dữ liệu', phu: 'Mã nguồn, CSDL, cấu hình' },
-              tl: { x: 264, y: 20, w: 224, h: 104, ten: 'Tài liệu liên quan', phu: 'Đặc tả, thiết kế, hướng dẫn' },
-              pm: { x: 544, y: 20, w: 176, h: 104, ten: 'Phần mềm', loai: 'nhan', phu: 'Gắn hệ thống cụ thể', b: 2 },
-              kt: { x: 752, y: 20, w: 200, h: 104, ten: 'Kinh tế & đời sống', phu: 'Tỷ trọng lớn trong GNP', b: 2 },
-            }}
-            noi={[
-              { tu: 'ma', den: 'pm', b: 2 },
-              { tu: 'tl', den: 'pm', b: 2 },
-              { tu: 'pm', den: 'kt', chay: true, b: 2 },
-            ]}
-          />
+          <p>Muốn sửa quy định hoàn cọc của SCB, bạn cần biết hàm nào tính tiền, hệ thống lưu gì về đơn đặt sân và khách được hoàn bao nhiêu.</p>
+          <div className="tq-phep-tinh" role="img" aria-label="Phần mềm bằng chương trình cộng dữ liệu cộng tài liệu">
+            <strong>Phần mềm<br />(Software)</strong>
+            <span>=</span>
+            <div>Chương trình<small>Hàm tính tiền hoàn</small></div>
+            <span>+</span>
+            <div>Dữ liệu<small>Giờ chơi, tiền cọc và cấu hình</small></div>
+            <span>+</span>
+            <div>Tài liệu<small>Đặc tả và hướng dẫn hủy sân</small></div>
+          </div>
           <Buoc n={2}>
-            <Nho>Nền kinh tế các nước phát triển phụ thuộc mạnh vào phần mềm; chi phí phần mềm chiếm tỷ trọng đáng kể trong GNP.</Nho>
+            <Nho>Các nền kinh tế phát triển phụ thuộc nhiều vào phần mềm. Chi phí phần mềm chiếm tỷ trọng đáng kể trong tổng sản phẩm quốc dân (GNP).</Nho>
           </Buoc>
         </>
       ),
@@ -87,7 +80,7 @@ export default {
               ['Hao mòn', 'Mòn vật lý do ma sát, oxy hóa.', 'Không mòn vật lý, nhưng lỗi thời hoặc lộ lỗi khi đổi môi trường.'],
               { b: 2, o: ['Chi phí nhân bản', 'Mỗi sản phẩm mới tốn nguyên liệu, nhân công.', 'Tốn chính ở phát triển đầu; tạo bản sao gần như 0 đồng.'] },
               { b: 2, o: ['Phân phối & khan hiếm', 'Vận chuyển vật lý; khan hiếm tự nhiên.', 'Truyền qua Internet tức thời; khan hiếm nhân tạo nhờ license.'] },
-              { b: 3, o: ['Vòng đời', 'Thiết kế → Sản xuất → Sử dụng → Sửa → Thải bỏ.', 'Phân tích → Thiết kế → Lập trình → Kiểm thử → Bảo trì.'] },
+              { b: 3, o: ['Vòng đời', 'Thiết kế → Sản xuất → Phân phối → Sử dụng → Bảo trì hoặc sửa chữa → Thải bỏ hoặc tái chế.', 'Phân tích yêu cầu → Thiết kế → Lập trình → Kiểm thử → Triển khai → Bảo trì và cập nhật → Ngừng hỗ trợ.'] },
             ]}
           />
         </div>
@@ -124,7 +117,7 @@ export default {
     {
       id: 'tieu-chi-phan-mem-tot',
       ten: 'Bốn tiêu chí để đánh giá một phần mềm tốt',
-      nguon: 'Bài 1, trang 12',
+      nguon: 'Bài 1, trang 12 · SCB Analysis Report, NFR-01',
       buoc: 2,
       noiDung: (
         <>
@@ -141,7 +134,7 @@ export default {
             <Buoc n={2}>
               <div className="tq-the tq-hien">
                 <strong>3. Hiệu quả (Efficiency)</strong>
-                Không lãng phí CPU, bộ nhớ hay mạng. Trang tìm sân SCB hiện kết quả trong 3 giây ở 95% lượt tải.
+                Phần mềm dùng tiết kiệm CPU, bộ nhớ và mạng. Với 50 cơ sở, SCB đặt mục tiêu hiện trang tìm sân và lịch trống trong tối đa 3 giây ở 95% lượt tải qua 4G.
               </div>
             </Buoc>
             <Buoc n={2}>
@@ -156,15 +149,15 @@ export default {
     },
     {
       id: 'khung-hoang-1968',
-      ten: 'Khủng hoảng 1968: viết mã chỉ chiếm chưa tới 10% công việc',
+      ten: 'Nhiều dự án trễ hạn và đội vốn dẫn đến khủng hoảng phần mềm',
       nguon: 'Bài 1, trang 14–15, 17',
       buoc: 2,
       noiDung: (
         <>
-          <p>Những năm 1960, nhiều dự án phần mềm lớn trễ hạn, đội vốn và đầy lỗi. Tại hội nghị NATO năm 1968, thuật ngữ Công nghệ phần mềm (Software Engineering) ra đời để giải quyết khủng hoảng phần mềm (software crisis), giúp giảm chi phí và tăng độ tin cậy.</p>
+          <p>Năm 1968, hội nghị NATO bàn về cuộc khủng hoảng phần mềm (software crisis). Nhiều dự án lớn vừa vượt ngân sách vừa đầy lỗi. Thuật ngữ công nghệ phần mềm (software engineering) ra đời trong bối cảnh đó.</p>
           <ThoiGianKySu />
           <Buoc n={2}>
-            <Nho>Nếu cả nhóm chỉ lao vào gõ mã mà bỏ qua 90% việc phân tích, thiết kế, kiểm thử và trao đổi, dự án rất dễ vỡ tiến độ.</Nho>
+            <Nho>Theo Laplante (2007), kỹ sư có thể dành dưới 10% thời gian để viết mã. Phân tích, thiết kế và kiểm thử giúp giảm chi phí sửa lỗi và tăng độ tin cậy.</Nho>
           </Buoc>
         </>
       ),
@@ -215,10 +208,10 @@ export default {
       buoc: 2,
       noiDung: (
         <>
-          <p>Khi dự án SCB bàn giao xong, công việc mới đi được khoảng một phần ba tổng chi phí. Phần lớn tiền và công sức nằm ở khâu sửa lỗi và nâng cấp khi nhu cầu người dùng đổi.</p>
+          <p>Trong ví dụ này, chi phí trước bảo trì chiếm 33% tổng chi phí vòng đời. Phần còn lại dùng để sửa lỗi và cập nhật phần mềm khi nhu cầu thay đổi. Tỷ lệ thực tế tùy dự án.</p>
           <ChiPhiVongDoi />
           <Buoc n={2}>
-            <Nho>Làm bài bản theo CNPM nghe có vẻ tốn bước đầu, nhưng tổng chi phí cả vòng đời rẻ hơn nhiều so với viết tự phát.</Nho>
+            <Nho>Khi so sánh hai cách phát triển phần mềm, hãy tính cả chi phí sửa đổi sau bàn giao.</Nho>
           </Buoc>
         </>
       ),
@@ -357,32 +350,29 @@ export default {
             h={160}
             ten="Đặc điểm xây dựng hệ thống dựa trên Web"
             nut={{
-              td: { x: 8, y: 16, w: 288, h: 120, ten: 'Tái sử dụng là chính', phu: 'Ghép component và dịch vụ có sẵn\n(SCB dùng Brevo, OpenStreetMap)' },
-              dd: { x: 336, y: 16, w: 288, h: 120, ten: 'Phát triển dần dần', phu: 'Khó chốt hết yêu cầu từ đầu,\nnên giao và cập nhật theo từng đợt', loai: 'nhan', b: 2 },
-              ui: { x: 664, y: 16, w: 288, h: 120, ten: 'Ràng buộc trình duyệt', phu: 'Giao diện phụ thuộc khả năng\nhiển thị của trình duyệt', b: 2 },
+              td: { x: 8, y: 16, w: 288, h: 120, ten: 'Tái sử dụng là chính', phu: 'SCB dùng Brevo gửi thư\nvà OpenStreetMap để\nhiển thị bản đồ.' },
+              dd: { x: 336, y: 16, w: 288, h: 120, ten: 'Phát triển dần dần', phu: 'Yêu cầu còn thay đổi nên\nnhóm bàn giao từng đợt.', loai: 'nhan', b: 2 },
+              ui: { x: 664, y: 16, w: 288, h: 120, ten: 'Ràng buộc trình duyệt', phu: 'Trình duyệt giới hạn cách\nhiển thị giao diện.', b: 2 },
             }}
-            noi={[
-              { tu: 'td', den: 'dd', b: 2 },
-              { tu: 'dd', den: 'ui', b: 2 },
-            ]}
+            noi={[]}
           />
           <Buoc n={2}>
-            <Nho>Làm Web hiếm khi viết từ con số 0: nhóm chọn thư viện, API sẵn có và chia nhỏ đợt bàn giao.</Nho>
+            <Nho>Nhóm có thể giao trang tìm sân trước, rồi thêm chức năng đặt sân sau khi khách dùng thử.</Nho>
           </Buoc>
         </>
       ),
     },
     {
       id: 'thi-truong-nhan-luc',
-      ten: 'Thị trường CNTT rộng nhưng cần cả kỹ năng quy trình ngoài viết mã',
+      ten: 'Năm 2024, Việt Nam có 1.500 doanh nghiệp xuất khẩu phần mềm',
       nguon: 'Bài 1 (Part 2), trang 3–8',
       buoc: 2,
       noiDung: (
         <>
-          <p>Ngành CNTT là động lực tăng trưởng của nhiều nền kinh tế. Tại Việt Nam, hệ sinh thái doanh nghiệp phần mềm trải từ các nhóm sản phẩm khởi nghiệp đến hàng trăm công ty quy mô trung bình và lớn làm phần mềm xuất khẩu.</p>
+          <p>Theo số liệu năm 2024 trong bài giảng, Việt Nam có 11.200 doanh nghiệp phần mềm. Trong đó, 1.500 doanh nghiệp làm xuất khẩu với doanh thu ước tính 7,5 tỷ USD.</p>
           <Buoc n={2}>
             <ViDu ten="Sinh viên năm hai cần chuẩn bị gì?">
-              Doanh nghiệp tuyển người đọc hiểu được yêu cầu, làm việc nhóm bằng Git, viết mã dễ bảo trì và kiểm thử cẩn thận. Học tốt Nhập môn CNPM giúp bạn nói chung ngôn ngữ với đội dự án ngay từ kỳ thực tập đầu tiên.
+              Khi cùng sửa chức năng hoàn cọc, bạn cần đọc đúng yêu cầu, dùng Git để phối hợp với nhóm và kiểm thử lại trước khi giao.
             </ViDu>
           </Buoc>
         </>
@@ -395,7 +385,10 @@ export default {
       buoc: 3,
       noiDung: (
         <>
-          <p>Kỹ sư phần mềm chịu bốn trách nhiệm lớn: bảo mật thông tin (confidentiality), trung thực về năng lực (competence), tôn trọng sở hữu trí tuệ (IP) và không lạm dụng máy tính (computer misuse). ACM và IEEE gom thành tám nguyên tắc sau.</p>
+          <div className="tq-dao-duc">
+            <p>Kỹ sư cần bảo mật thông tin (confidentiality), trung thực về năng lực (competence), tôn trọng sở hữu trí tuệ (IP) và không lạm dụng máy tính (computer misuse). Đó là bốn trách nhiệm nghề nghiệp.</p>
+            <Buoc n={2}><Nho>Kỹ sư bảo vệ lợi ích tốt nhất của khách hàng và người sử dụng lao động trong phạm vi phù hợp với lợi ích công chúng.</Nho></Buoc>
+          </div>
           <TamNguyenTacDaoDuc />
         </>
       ),
@@ -502,7 +495,7 @@ export default {
                     <li><Thi>Phân tích tài liệu yêu cầu</Thi> để xác định phạm vi và lập kế hoạch kiểm thử.</li>
                     <li><Thi>Thiết kế ca kiểm thử (test case) và chuẩn bị dữ liệu thử</Thi> cho cả tình huống đúng lẫn ngoại lệ.</li>
                     <li><Thi>Thực thi kiểm thử</Thi> (chức năng, tích hợp, giao diện, hiệu năng) để đối chiếu với đặc tả.</li>
-                    <li><Thi>Báo cáo lỗi (log bug), theo dõi sửa lỗi</Thi> và chạy kiểm thử lại (retest, hồi quy) sau khi sửa.</li>
+                    <li>Tester <Thi>báo lỗi và theo dõi việc sửa lỗi</Thi>. Họ chạy lại ca từng thất bại để xác nhận lỗi đã sửa (retest), rồi <Thi>kiểm thử hồi quy</Thi> để xem chức năng cũ có bị ảnh hưởng không.</li>
                   </ol>
                 </div>
               </div>
@@ -575,7 +568,7 @@ export default {
         <div className="tq-luoi">
           <div className="tq-the">
             <strong>1. Phần mềm &amp; phân loại</strong>
-            Gồm chương trình và tài liệu; không mòn vật lý nhưng lỗi thời; chia thành dùng chung (Generic) và đặt hàng (Customized) theo người nắm đặc tả.
+            Gồm chương trình, dữ liệu và tài liệu; không mòn vật lý nhưng lỗi thời; chia thành dùng chung (Generic) và đặt hàng (Customized) theo người nắm đặc tả.
           </div>
           <div className="tq-the">
             <strong>2. Bốn tiêu chí phần mềm tốt</strong>

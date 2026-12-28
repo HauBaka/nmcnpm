@@ -8,7 +8,7 @@ export function TamGiacDuAn() {
   const b = useBuoc()
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Tam giác quản lý dự án: Thời gian, Chi phí, Phạm vi và Chất lượng ở giữa">
-      <svg viewBox="0 0 920 264" width="920" height="264" role="img" aria-label="Tam giác Thời gian, Chi phí, Phạm vi với Chất lượng ở trung tâm">
+      <svg className="ql-minh-hoa" viewBox="0 0 920 264" width="920" height="264" role="img" aria-label="Tam giác Thời gian, Chi phí, Phạm vi với Chất lượng ở trung tâm">
         <polygon points="240,28 80,232 400,232" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="3" />
         <rect x="164" y="4" width="152" height="36" rx="6" fill="var(--xanh)" />
         <text x="240" y="28" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--giay)">Phạm vi (Scope)</text>
@@ -50,7 +50,7 @@ export function CoCauChiPhi() {
   ]
   return (
     <div className="so-do" role="region" aria-label="Cấu trúc sáu khoản chi phí của dự án phần mềm">
-      <svg viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Chi phí gồm nhân lực, hạ tầng, bản quyền, vận hành, dự phòng 10 đến 20 phần trăm và bảo hành 10 đến 15 phần trăm">
+      <svg className="ql-minh-hoa" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Chi phí gồm nhân lực, hạ tầng, bản quyền, vận hành, dự phòng 10 đến 20 phần trăm và bảo hành 10 đến 15 phần trăm">
         {khoan.map(k => b >= k.buoc && (
           <g key={k.ten} className="ql-hien" transform={`translate(${k.x} ${k.y})`}>
             <rect width={k.w} height="92" rx="6" fill={k.mau} stroke={k.vien} strokeWidth="2" />
@@ -81,16 +81,16 @@ export function NonBatDinhVaPoker() {
   const b = useBuoc()
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Hình nón bất định khi ước lượng và quy trình Planning Poker">
-      <svg viewBox="0 0 960 228" width="960" height="228" role="img" aria-label="Sai số ước lượng thu hẹp từ 4 lần về 1 lần theo tiến trình dự án">
+      <svg className="ql-minh-hoa" viewBox="0 0 960 228" width="960" height="228" role="img" aria-label="Sai số ước lượng thu hẹp từ 4 lần về 1 lần theo tiến trình dự án">
         <text x="20" y="22" fontSize="15" fontWeight="700" fill="var(--xanh)">Hình nón bất định (Estimate Uncertainty)</text>
         <line x1="48" y1="36" x2="48" y2="196" stroke="var(--ke)" strokeWidth="2" />
         <line x1="48" y1="116" x2="424" y2="116" stroke="var(--ke)" strokeWidth="1.5" strokeDasharray="5 4" />
         <path d="M52 40 Q200 84 416 116 Q200 148 52 192 Z" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2" />
-        <text x="40" y="48" textAnchor="end" fontSize="12" fill="var(--mo)">4x</text>
-        <text x="40" y="120" textAnchor="end" fontSize="12" fill="var(--xanh)">1x</text>
-        <text x="40" y="192" textAnchor="end" fontSize="12" fill="var(--mo)">0.25x</text>
+        <text x="40" y="48" textAnchor="end" fontSize="14" fill="var(--mo)">4x</text>
+        <text x="40" y="120" textAnchor="end" fontSize="14" fill="var(--xanh)">1x</text>
+        <text x="40" y="192" textAnchor="end" fontSize="14" fill="var(--mo)">0.25x</text>
         {[['Khả thi', 64], ['Yêu cầu', 152], ['Thiết kế', 240], ['Code', 328], ['Giao', 404]].map(([t, x]) => (
-          <text key={t} x={x} y="214" textAnchor="middle" fontSize="12" fill="var(--mo)">{t}</text>
+          <text key={t} x={x} y="214" textAnchor="middle" fontSize="14" fill="var(--mo)">{t}</text>
         ))}
 
         {b >= 2 && (
@@ -119,7 +119,7 @@ export function CongThucCOCOMO() {
   const b = useBuoc()
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Công thức ước lượng nỗ lực COCOMO">
-      <svg viewBox="0 0 960 172" width="960" height="172" role="img" aria-label="Công thức COCOMO: E bằng A nhân S mũ b nhân F">
+      <svg className="ql-minh-hoa" viewBox="0 0 960 172" width="960" height="172" role="img" aria-label="Công thức COCOMO: E bằng A nhân S mũ b nhân F">
         <rect x="260" y="4" width="440" height="52" rx="8" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2.5" />
         <text x="480" y="38" textAnchor="middle" fontSize="26" fontWeight="800" fill="var(--xanh)">E = A × Sᵇ × F</text>
 
@@ -127,9 +127,9 @@ export function CongThucCOCOMO() {
           <g className="ql-hien">
             {[
               ['E (Effort)', 'Nỗ lực cần thiết\n(người-tháng)', 8, 'var(--xanh)'],
-              ['A (Hằng số)', 'Phụ thuộc đặc thù\ntổ chức & quy trình', 200, 'var(--mo)'],
-              ['S (Size)', 'Kích thước phần mềm\n(KLOC / điểm CN)', 392, 'var(--xanh)'],
-              ['b (Số mũ > 1)', 'Độ phức tạp tăng\nphi tuyến theo cỡ', 584, 'var(--xanh)'],
+              ['A (Hằng số)', 'Chọn theo\nloại dự án', 200, 'var(--mo)'],
+              ['S (Size)', 'Kích thước phần mềm\n(KLOC / điểm chức năng)', 392, 'var(--xanh)'],
+              ['b (Số mũ)', 'Chọn theo\nloại dự án', 584, 'var(--xanh)'],
               ['F (Hệ số nhân)', 'Kinh nghiệm nhóm,\ncông cụ, tin cậy', 776, 'var(--mo)'],
             ].map(([t, p, x, mau]) => (
               <g key={t} transform={`translate(${x} 72)`}>
@@ -152,7 +152,7 @@ const VI_TRI_12 = {
   A: [16, 12],
   B: [16, 168],
   C: [152, 12],
-  D: [152, 92],
+  D: [152, 128],
   G: [288, 84],
   F: [424, 12],
   H: [424, 128],
@@ -161,6 +161,17 @@ const VI_TRI_12 = {
   L: [696, 168],
   N: [840, 28],
   M: [840, 148],
+}
+
+// Tách các lối vào H, M và N để thấy đủ các việc phải hoàn tất trước.
+const DUONG_RIENG = {
+  'B-H': 'M120 212 H464 Q476 212 476 200 V184',
+  'G-H': 'M392 96 H468 Q476 96 476 104 V128',
+  'F-N': 'M528 48 H840',
+  'F-M': 'M528 28 H540 Q552 28 552 16 Q552 4 564 4 H956 Q968 4 968 16 V164 Q968 176 956 176 H944',
+  'K-N': 'M800 112 H884 Q892 112 892 104 V84',
+  'K-M': 'M800 124 H808 Q820 124 820 136 V148 Q820 160 832 160 H840',
+  'L-M': 'M800 196 H840',
 }
 
 export function MangCongViec12() {
@@ -178,7 +189,7 @@ export function MangCongViec12() {
   }
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Mạng công việc 12 tác vụ và đường găng 37 ngày">
-      <svg viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Sơ đồ mạng 12 công việc với đường găng A-C-G-H-I-K-N dài 37 ngày">
+      <svg className="ql-minh-hoa" viewBox="0 0 984 256" width="984" height="256" role="img" aria-label="Sơ đồ mạng 12 công việc với đường găng A-C-G-H-I-K-N dài 37 ngày">
         <defs>
           <marker id="ql-mui" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
             <path d="M0 1 L7 4 L0 7 Z" fill="var(--mo)" />
@@ -191,7 +202,7 @@ export function MangCongViec12() {
         {canh.map(c => {
           const toSang = b >= 3 && c.laGang
           const midX = Math.round((c.x1 + c.x2) / 2)
-          const d = `M${c.x1} ${c.y1} H${midX} V${c.y2} H${c.x2}`
+          const d = DUONG_RIENG[c.key] ?? `M${c.x1} ${c.y1} H${midX} V${c.y2} H${c.x2}`
           return (
             <path
               key={c.key}
@@ -223,8 +234,8 @@ export function MangCongViec12() {
               </text>
               {b >= 2 && (
                 <>
-                  <text x={W / 2} y="37" textAnchor="middle" fontSize="11" fill="var(--xanh)">S: {v.es}–{v.ef}</text>
-                  <text x={W / 2} y="51" textAnchor="middle" fontSize="11" fill="var(--mo)">M: {v.ls}–{v.lf}</text>
+                  <text x={W / 2} y="35" textAnchor="middle" fontSize="14" fill="var(--xanh)">S: {v.es}–{v.ef}</text>
+                  <text x={W / 2} y="50" textAnchor="middle" fontSize="14" fill="var(--mo)">M: {v.ls}–{v.lf}</text>
                 </>
               )}
             </g>
@@ -246,14 +257,14 @@ export function MangCongViec12() {
 export function BieuDoGantt12() {
   const b = useBuoc()
   const { viec, tongNgay } = KQ_CPM
-  const ox = 84, oy = 24, cw = 20.4, rh = 20
+  const ox = 84, oy = 24, cw = 20, rh = 20
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Biểu đồ Gantt 37 ngày cho 12 công việc">
-      <svg viewBox="0 0 960 284" width="960" height="284" role="img" aria-label="Biểu đồ Gantt thể hiện 12 công việc, đường găng và khoảng dự trữ toàn phần">
+      <svg className="ql-minh-hoa" viewBox="0 0 960 284" width="960" height="284" role="img" aria-label="Biểu đồ Gantt thể hiện 12 công việc, đường găng và khoảng dự trữ toàn phần">
         {[0, 5, 10, 15, 20, 25, 30, 35, 37].map(d => (
           <g key={d}>
             <line x1={ox + d * cw} y1={oy} x2={ox + d * cw} y2={oy + viec.length * rh} stroke="var(--ke)" strokeWidth="1" strokeDasharray="3 3" />
-            <text x={ox + d * cw} y="16" textAnchor="middle" fontSize="12" fill="var(--mo)">{d}</text>
+            <text x={ox + d * cw} y="16" textAnchor="middle" fontSize="14" fill="var(--mo)">{d}</text>
           </g>
         ))}
 
@@ -290,7 +301,7 @@ export function BieuDoGantt12() {
                   className="ql-hien"
                 />
               )}
-              <text x={x + w + (b >= 2 ? fw : 0) + 6} y={y + 11} fontSize="11" fill="var(--mo)">
+              <text x={x + w + (b >= 2 ? fw : 0) + 6} y={y + 11} fontSize="14" fill="var(--mo)">
                 {v.es}–{v.ef}{b >= 2 && v.duTruToanPhan > 0 ? ` (+${v.duTruToanPhan}d)` : ''}
               </text>
             </g>
@@ -299,16 +310,16 @@ export function BieuDoGantt12() {
 
         <g transform="translate(84 268)">
           <rect width="14" height="10" rx="2" fill="var(--xanh)" />
-          <text x="20" y="9" fontSize="12" fill="currentColor">Công việc găng (TF = 0)</text>
+          <text x="20" y="9" fontSize="14" fill="currentColor">Công việc găng (TF = 0)</text>
           <rect x="200" width="14" height="10" rx="2" fill="var(--mo)" />
-          <text x="220" y="9" fontSize="12" fill="currentColor">Công việc không găng</text>
+          <text x="220" y="9" fontSize="14" fill="currentColor">Công việc không găng</text>
           {b >= 2 && (
             <>
               <rect x="396" width="14" height="10" rx="2" fill="var(--nhat)" stroke="var(--xanh)" strokeDasharray="3 2" />
-              <text x="416" y="9" fontSize="12" fill="currentColor">Khoảng dự trữ toàn phần (TF)</text>
+              <text x="416" y="9" fontSize="14" fill="currentColor">Khoảng dự trữ toàn phần (TF)</text>
             </>
           )}
-          <text x="680" y="9" fontSize="12" fontWeight="700" fill="var(--xanh)">Tổng thời gian: {tongNgay} ngày</text>
+          <text x="680" y="9" fontSize="14" fontWeight="700" fill="var(--xanh)">Tổng thời gian: {tongNgay} ngày</text>
         </g>
       </svg>
     </div>
@@ -326,12 +337,12 @@ export function ThapMaslow() {
   ]
   return (
     <div className="so-do" role="region" aria-label="Tháp nhu cầu Maslow áp dụng cho nhóm phần mềm">
-      <svg viewBox="0 0 920 256" width="920" height="256" role="img" aria-label="Năm tầng tháp Maslow, nhóm phần mềm tập trung vào 3 tầng trên">
+      <svg className="ql-minh-hoa" viewBox="0 0 920 256" width="920" height="256" role="img" aria-label="Năm tầng tháp Maslow, nhóm phần mềm tập trung vào 3 tầng trên">
         {tang.map((t, i) => b >= t.buoc && (
           <g key={t.ten} className="ql-hien" transform={`translate(${(920 - t.w) / 2} ${t.y})`}>
             <rect width={t.w} height="42" rx="6" fill={t.mau} stroke={i < 3 ? 'var(--xanh)' : 'var(--ke)'} strokeWidth={i === 0 ? 2.5 : i < 3 ? 1.8 : 1.5} />
             <text x={t.w / 2} y="18" textAnchor="middle" fontSize="14" fontWeight="700" fill={t.chu}>{t.ten}</text>
-            <text x={t.w / 2} y="35" textAnchor="middle" fontSize="12" fill="var(--mo)">{t.phu}</text>
+            <text x={t.w / 2} y="35" textAnchor="middle" fontSize="14" fill="var(--mo)">{t.phu}</text>
           </g>
         ))}
       </svg>
@@ -341,33 +352,64 @@ export function ThapMaslow() {
 
 export function GanttSoTayTriThuc() {
   const pha = [
-    ['1. Khởi động & phân tích yêu cầu', 0, 2, 'PM/BA, cả nhóm'],
+    ['1. Khởi động và phân tích', 0, 2, 'PM/BA, cả nhóm'],
     ['2. Thiết kế kiến trúc, CSDL, UI', 2, 2, 'BE, FE, PM'],
-    ['3. Cài đặt lõi: sổ tay & nạp nguồn', 4, 3, '2 BE, 1 FE'],
-    ['4. Tích hợp LLM Google, chat & mời bạn', 6, 3, '2 BE, 1 FE'],
+    ['3. Tạo sổ tay và nạp nguồn', 4, 3, 'Backend, Frontend'],
+    ['4. Hỏi đáp và cộng tác', 6, 3, 'Backend, Frontend'],
     ['5. Kiểm thử tích hợp, sửa lỗi', 8, 3, 'Tester, Dev'],
-    ['6. Triển khai, tài liệu & bàn giao', 11, 1, 'Cả nhóm'],
+    ['6. Triển khai và bàn giao', 11, 1, 'Cả nhóm'],
   ]
   const ox = 264, cw = 44
   return (
     <div className="so-do ql-hinh" role="region" aria-label="Biểu đồ Gantt 12 tuần cho ứng dụng Sổ tay tri thức">
-      <svg viewBox="0 0 900 156" width="900" height="156" role="img" aria-label="Biểu đồ Gantt 12 tuần gồm 6 giai đoạn xây dựng Sổ tay tri thức">
-        {Array.from({ length: 13 }, (_, w) => (
+      <svg className="ql-minh-hoa" viewBox="0 0 900 156" width="900" height="156" role="img" aria-label="Biểu đồ Gantt 12 tuần gồm 6 giai đoạn xây dựng Sổ tay tri thức">
+        {Array.from({ length: 12 }, (_, w) => (
           <g key={w}>
-            <line x1={ox + w * cw} y1="18" x2={ox + w * cw} y2="146" stroke="var(--ke)" strokeWidth="1" strokeDasharray="3 3" />
-            <text x={ox + w * cw} y="13" textAnchor="middle" fontSize="11" fill="var(--mo)">T{w}</text>
+            <line x1={ox + w * cw} y1="20" x2={ox + w * cw} y2="146" stroke="var(--ke)" strokeWidth="1" strokeDasharray="3 3" />
+            <text x={ox + (w + 0.5) * cw} y="16" textAnchor="middle" fontSize="14" fill="var(--mo)">T{w + 1}</text>
           </g>
         ))}
+        <line x1={ox + 12 * cw} y1="20" x2={ox + 12 * cw} y2="146" stroke="var(--ke)" strokeDasharray="3 3" />
         {pha.map(([ten, tu, dai, ai], i) => {
           const y = 24 + i * 20
           return (
             <g key={ten}>
-              <text x="8" y={y + 12} fontSize="12" fill="currentColor">{ten}</text>
+              <text x="8" y={y + 12} fontSize="14" fill="currentColor">{ten}</text>
               <rect x={ox + tu * cw} y={y + 1} width={dai * cw} height="13" rx="3" fill={i === 3 ? 'var(--xanh)' : 'var(--mo)'} />
-              <text x={ox + (tu + dai) * cw + 6} y={y + 12} fontSize="11" fill="var(--mo)">{ai}</text>
+              <text x={ox + (tu + dai) * cw + 6} y={y + 12} fontSize="14" fill="var(--mo)">{ai}</text>
             </g>
           )
         })}
+      </svg>
+    </div>
+  )
+}
+
+export function VongRuiRo() {
+  const buoc = useBuoc()
+  const cacBuoc = [
+    ['1. Nhận diện', 'Liệt kê rủi ro', 1],
+    ['2. Phân tích', 'Xếp ưu tiên', 2],
+    ['3. Lập kế hoạch', 'Tránh, giảm hoặc dự phòng', 2],
+    ['4. Giám sát', 'Đánh giá lại', 3],
+  ]
+  return (
+    <div className="so-do">
+      <svg className="ql-minh-hoa" viewBox="0 0 1040 132" width="1040" height="132" role="img" aria-label="Sau khi giám sát, nhóm quay lại nhận diện rủi ro">
+        <defs>
+          <marker id="ql-quay-lai" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 1 L7 4 L0 7Z" fill="var(--xanh)" />
+          </marker>
+        </defs>
+        {cacBuoc.map(([ten, phu, n], i) => buoc >= n && (
+          <g key={ten} transform={`translate(${4 + i * 268} 4)`} className="ql-hien">
+            {i > 0 && <path d="M-36 40 H-2" stroke="var(--xanh)" strokeWidth="2" markerEnd="url(#ql-quay-lai)" />}
+            <rect width="228" height="80" rx="8" fill="none" stroke="var(--ke)" strokeWidth="2" />
+            <text x="114" y="32" textAnchor="middle" fontSize="20" fontWeight="700" fill="var(--xanh)">{ten}</text>
+            <text x="114" y="60" textAnchor="middle" fontSize="16" fill="currentColor">{phu}</text>
+          </g>
+        ))}
+        {buoc >= 3 && <path className="ql-hien" d="M920 84 V108 Q920 120 908 120 H128 Q116 120 116 108 V86" fill="none" stroke="var(--xanh)" strokeWidth="2" markerEnd="url(#ql-quay-lai)" />}
       </svg>
     </div>
   )

@@ -1,5 +1,6 @@
 import { Buoc, Nho, ViDu, Thi, SoSanh, SoDo, HoiNhanh, BaiMau } from '../../khung'
 import {
+  VongRuiRo,
   KQ_CPM,
   TamGiacDuAn,
   CoCauChiPhi,
@@ -197,10 +198,11 @@ export default {
       noiDung: (
         <div className="ql-hai">
           <div style={{ display: 'grid', gap: 10 }}>
-            <p><strong>Quy trình lập lịch:</strong> xác định tác vụ (nên dài 1–2 tuần) → tìm phụ thuộc → ước lượng tài nguyên → phân công người → vẽ biểu đồ Gantt và mạng công việc.</p>
+            <p>Nhóm chia việc thành các tác vụ dài khoảng 1–2 tuần, xác định quan hệ phụ thuộc, ước lượng nguồn lực rồi phân công.</p>
+            <p>Gantt cho biết khi nào từng việc diễn ra. Mạng công việc cho biết việc nào phải xong trước. Bản đồ nhân lực cho biết ai đang làm gì để nhóm phát hiện người quá tải.</p>
             <div className="ql-the">
               <strong>Bốn vấn đề khi lập lịch</strong>
-              Độ khó ước lượng sai kéo lệch chi phí; năng suất không tăng tỉ lệ thuận theo số người; thêm người vào dự án trễ làm trễ thêm (Định luật Brooks); bất ngờ luôn xảy ra nên phải có dự phòng.
+              Ước lượng sai độ khó làm lệch chi phí. Năng suất không tăng theo tỷ lệ số người. Thêm người vào dự án trễ có thể khiến dự án trễ hơn (định luật Brooks). Nhóm cần dự phòng cho việc bất ngờ.
             </div>
           </div>
           <Buoc n={2}>
@@ -253,50 +255,55 @@ export default {
     {
       id: 'cocomo',
       ten: 'Mô hình COCOMO ước lượng nỗ lực bằng công thức E = A × Sᵇ × F',
-      nguon: 'Bài 3, trang 25 · Quản lý dự án, trang 13–14',
+      nguon: 'Bài 3, trang 25 · Quản lý dự án, trang 13',
       buoc: 2,
       noiDung: (
         <>
-          <p>Bên cạnh kinh nghiệm, PM dùng mô hình chi phí dựa vào thuật toán (algorithmic cost modelling) như COCOMO để tính nỗ lực dự án từ kích thước phần mềm và các yếu tố đội ngũ.</p>
+          <p>Để dự tính công sức, nhóm có thể dùng mô hình chi phí theo thuật toán (algorithmic cost modelling). Trong COCOMO, nhóm chọn hai hệ số thực nghiệm A và b theo loại dự án.</p>
           <CongThucCOCOMO />
           <Buoc n={2}>
-            <Nho>Vì số mũ b luôn lớn hơn 1, phần mềm lớn gấp đôi thường tốn nhiều hơn gấp đôi công sức do chi phí giao tiếp và tích hợp tăng nhanh.</Nho>
+            <Nho>S là kích thước tính bằng nghìn dòng mã hoặc điểm chức năng. F điều chỉnh theo môi trường. Khi b lớn hơn 1 và A, F giữ nguyên, kích thước tăng gấp đôi thì công sức tăng hơn gấp đôi.</Nho>
           </Buoc>
         </>
       ),
     },
     {
       id: 'bai-tap-cpm-mang',
-      ten: 'Bài tập lập lịch 12 việc: tìm đường găng và thời gian sớm nhất 37 ngày',
+      ten: 'Dự án cần ít nhất 37 ngày vì H phải đợi cả B, D và G',
       nguon: 'Bài tập lập lịch · Quản lý dự án, trang 10–11',
       buoc: 3,
       noiDung: (
         <>
-          <p>Dữ liệu đề bài (việc: phụ thuộc, ngày): A(–,3), B(–,2), C(A,4), D(A,2), G(C,3), H(B·D·G,6), F(C,9), I(H,5), K(I,6), L(I,5), M(F·K·L,7), N(F·K,10). Số liệu trên hình được tính trực tiếp bằng hàm <code>tinhCPM</code>.</p>
+          <div className="ql-cpm">
+            <p>ES và EF là lúc bắt đầu và kết thúc sớm nhất. LS và LF là hai mốc muộn nhất vẫn kịp hạn dự án. Mỗi việc kéo dài d ngày.</p>
+            <Buoc n={2}><p>Lượt đi, lấy ES bằng EF lớn nhất của các việc ngay trước, rồi tính EF = ES + d. H bắt đầu ở max(2, 5, 10) = 10 và kết thúc ở ngày 16.</p></Buoc>
+            <Buoc n={3}><p>Lượt về, lấy LF bằng LS nhỏ nhất của các việc ngay sau, rồi tính LS = LF − d. Các việc cuối có LF = 37.</p></Buoc>
+          </div>
           <MangCongViec12 />
         </>
       ),
     },
     {
       id: 'bai-tap-cpm-gantt',
-      ten: 'Biểu đồ Gantt 37 ngày cho thấy 7 việc găng và khoảng trống của 5 việc còn lại',
+      ten: 'Bảy việc trên đường găng nối tiếp nhau suốt 37 ngày',
       nguon: 'Bài tập lập lịch · Quản lý dự án, trang 9–11',
       buoc: 2,
       noiDung: (
         <>
-          <p>Bảy công việc găng (A, C, G, H, I, K, N) nối tiếp nhau kín lịch từ ngày 0 đến ngày 37: chỉ cần một việc trong số đó trễ 1 ngày, toàn dự án sẽ trễ 1 ngày.</p>
+          <p>Trên biểu đồ Gantt, mỗi thanh bắt đầu ở ngày sớm nhất có thể. Nếu một việc trên đường găng trễ một ngày, dự án cũng trễ một ngày. Năm việc còn lại có thể lùi trong khoảng dự trữ ghi bên phải mỗi thanh.</p>
           <BieuDoGantt12 />
         </>
       ),
     },
     {
       id: 'bai-tap-cpm-du-tru',
-      ten: 'Phân biệt dự trữ toàn phần, dự trữ tự do và dự trữ độc lập cho 5 việc không găng',
+      ten: 'Một việc có thể lùi bao lâu mà không làm trễ việc khác?',
       nguon: 'Bài tập lập lịch · Bổ sung',
       buoc: 2,
       noiDung: (
         <div className="ql-bang">
-          <div className="ql-ba" style={{ marginBottom: 10 }}>
+          <p>ES và EF là thời điểm bắt đầu và kết thúc sớm nhất. LS và LF là các mốc tương ứng muộn nhất vẫn kịp hạn dự án. Mỗi việc kéo dài d ngày.</p>
+          <div className="ql-ba" style={{ marginBlock: 10 }}>
             <div className="ql-the"><strong>Toàn phần (TF = LS − ES)</strong>Trễ tối đa mà không làm trễ hạn chung 37 ngày.</div>
             <div className="ql-the"><strong>Tự do (FF = min ES sau − EF)</strong>Trễ tối đa mà không đẩy lùi ES của việc liền sau.</div>
             <div className="ql-the"><strong>Độc lập (IF = max(0, min ES sau − max LF trước − d))</strong>Dự trữ riêng ngay cả khi việc trước xong muộn nhất và việc sau làm sớm nhất.</div>
@@ -324,34 +331,21 @@ export default {
     {
       id: 'quan-ly-rui-ro',
       ten: 'Quản lý rủi ro đi theo vòng bốn bước từ nhận diện đến giám sát',
-      nguon: 'Bài 3, trang 28–35',
+      nguon: 'Bài 3, trang 28–35, 39–40',
       buoc: 3,
       noiDung: (
         <>
-          <p>Rủi ro là xác suất một tình huống bất lợi xảy ra, gồm ba loại ảnh hưởng: rủi ro dự án (lịch, nhân sự), rủi ro sản phẩm (chất lượng, hiệu năng) và rủi ro thương mại (đối thủ, công nghệ đổi). Sáu nguồn hay gặp: công nghệ, con người, tổ chức, công cụ, yêu cầu và ước lượng.</p>
-          <SoDo
-            w={984}
-            h={148}
-            ten="Quy trình bốn bước quản lý rủi ro"
-            nut={{
-              nd: { x: 8, y: 12, w: 216, h: 120, ten: '1. Nhận diện', phu: 'Lập danh sách rủi ro\ntừ nhóm và kinh nghiệm' },
-              pt: { x: 260, y: 12, w: 216, h: 120, ten: '2. Phân tích', phu: 'Xếp ưu tiên theo xác suất\n(<10%..>75%) × hậu quả', b: 2 },
-              kh: { x: 512, y: 12, w: 216, h: 120, ten: '3. Lập kế hoạch', phu: 'Chọn cách tránh,\ngiảm thiểu hoặc dự phòng', loai: 'nhan', b: 2 },
-              gs: { x: 764, y: 12, w: 212, h: 120, ten: '4. Giám sát', phu: 'Theo dõi chỉ số rủi ro\ntrong mỗi buổi họp', b: 3 },
-            }}
-            noi={[
-              { tu: 'nd', den: 'pt', b: 2 },
-              { tu: 'pt', den: 'kh', b: 2 },
-              { tu: 'kh', den: 'gs', chay: true, b: 3 },
-            ]}
-          />
+          <p>Rủi ro là khả năng xảy ra sự việc bất lợi cho dự án (trễ lịch), sản phẩm (chạy chậm) hoặc hoạt động kinh doanh (mất khách). Khi nhận diện, nhóm xem xét công nghệ, con người, tổ chức, công cụ, yêu cầu và ước lượng.</p>
+          <VongRuiRo />
+          <Buoc n={2}><div className="ql-the">Nhóm xếp xác suất theo năm mức từ rất thấp đến rất cao (dưới 10%, 10–25%, 25–50%, 50–75%, trên 75%). Để xếp ưu tiên, nhóm còn xét hậu quả từ không đáng kể đến rất trầm trọng.</div></Buoc>
+          <Buoc n={3}><p>Mỗi cuộc họp tiến độ, nhóm xem lại xác suất và hậu quả của từng rủi ro chính rồi điều chỉnh phương án xử lý.</p></Buoc>
         </>
       ),
     },
     {
       id: 'chien-luoc-rui-ro',
       ten: 'Ba chiến lược xử lý rủi ro áp dụng vào dự án SCB',
-      nguon: 'Bài 3, trang 36–40 · SCB Project Proposal, mục 5.1',
+      nguon: 'Bài 3, trang 36–40 · SCB Project Proposal, mục 4, 5.1',
       buoc: 2,
       noiDung: (
         <div className="ql-bang">
@@ -366,7 +360,7 @@ export default {
               hang={[
                 ['Frontend dồn vào 1 người (Đăng)', 'Hơn 2 subtask FE chạy song song hoặc trễ > 2 ngày.', 'Chia bớt phần FE cho Backend/CSDL ngay lúc Sprint Planning; chuyển task chưa làm khi kẹt.'],
                 ['Kiểm thử dồn vào Hậu', 'Hơn 3 task chờ kiểm thử cùng lúc.', 'Chạy unit test tự động qua CI; Bảo hỗ trợ test từ Sprint 3; không tự test mã của mình.'],
-                ['Trễ tiến độ do lịch thi', 'Giữa sprint còn hơn nửa task chưa sang In Review.', 'Chỉ lên lịch 70% quỹ giờ rảnh; nếu trễ thì cắt tính năng 5 rồi tính năng 4, giữ luồng chính.'],
+                ['Trễ tiến độ do lịch thi', 'Giữa sprint, hơn nửa số việc chưa được đưa ra rà soát.', 'Nhóm chỉ xếp việc vào 70% giờ rảnh. Nếu trễ, nhóm bỏ chức năng 5 trước, sau đó đơn giản hóa chức năng 4. Nhóm giữ nguyên luồng đặt sân, cọc và hủy hoàn cọc.'],
               ]}
             />
           </Buoc>
@@ -394,33 +388,34 @@ export default {
     },
     {
       id: 'quan-ly-con-nguoi',
-      ten: 'Con người là tài sản quan trọng nhất: bốn nhân tố quản trị và tháp Maslow',
+      ten: 'Hiểu nhu cầu của từng người giúp nhóm giao việc phù hợp',
       nguon: 'Bài 3, trang 42–46',
       buoc: 2,
       noiDung: (
         <>
-          <p>Quản lý nhân sự kém là nguyên nhân phổ biến khiến dự án thất bại. PM cần giữ bốn nhân tố: <strong>nhất quán</strong> (đối xử công bằng), <strong>tôn trọng</strong> (khác biệt kỹ năng), <strong>bao hàm</strong> (lắng nghe mọi ý kiến) và <strong>trung thực</strong> (nói thẳng tình hình tốt lẫn xấu).</p>
+          <p>Khi một thành viên muốn học kỹ năng mới, PM có thể giao thêm trách nhiệm kèm hướng dẫn. PM cần nhất quán khi đối xử với mọi người, tôn trọng khác biệt, lắng nghe cả nhóm (tính bao hàm) và trung thực về tình hình dự án.</p>
           <ThapMaslow />
         </>
       ),
     },
     {
       id: 'ca-tinh-va-lam-viec-nhom',
-      ten: 'Nhóm phần mềm hiệu quả cần cân bằng ba loại cá tính và giữ giao tiếp thoáng',
+      ten: 'Động lực làm việc thay đổi theo hoàn cảnh và văn hóa nhóm',
       nguon: 'Bài 3, trang 47–59',
       buoc: 2,
       noiDung: (
         <div className="ql-hai">
           <div style={{ display: 'grid', gap: 10 }}>
-            <p><strong>Ba loại cá tính động lực:</strong></p>
-            <div className="ql-the"><strong>Hướng tác vụ (Task-oriented)</strong>Lấy động lực từ chính bài toán kỹ thuật; nhóm toàn kiểu này ai cũng muốn làm theo ý mình.</div>
-            <div className="ql-the"><strong>Hướng bản thân (Self-oriented)</strong>Xem công việc là phương tiện cho mục tiêu riêng; nhiều người cùng kiểu dễ tranh làm chủ.</div>
-            <div className="ql-the"><strong>Hướng tương tác (Interaction-oriented)</strong>Thích giao tiếp với đồng nghiệp; quá nhiều thì làm chậm, nhưng rất cần để xoa dịu căng thẳng.</div>
+            <p>Khi tuyển người, PM cân nhắc kỹ năng, cá tính, ngân sách, nhân sự sẵn có và nhu cầu đào tạo.</p>
+            <div className="ql-the"><strong>Hướng tác vụ (Task-oriented)</strong>Người thích giải bài toán kỹ thuật dễ bất đồng khi ai cũng muốn làm theo cách riêng.</div>
+            <div className="ql-the"><strong>Hướng bản thân (Self-oriented)</strong>Người theo đuổi mục tiêu riêng có thể tranh quyền quyết định.</div>
+            <div className="ql-the"><strong>Hướng tương tác (Interaction-oriented)</strong>Người thích giao tiếp giúp giải tỏa căng thẳng. Trao đổi quá lâu có thể làm chậm việc.</div>
           </div>
           <Buoc n={2}>
             <ViDu ten="Nhóm gắn kết & giao tiếp nhóm">
-              <p style={{ fontSize: '.9em' }}>Nhóm gắn kết (cohesive) đặt mục tiêu chung lên trên cá nhân: dễ xây chuẩn chất lượng, chia sẻ kiến thức để không đứt gãy khi có người rời nhóm.</p>
-              <p style={{ fontSize: '.9em', marginTop: 8 }}>Nhóm nhỏ và Agile thường tổ chức phi hình thức (informal); dự án lớn mới phân cấp. Giao tiếp phụ thuộc 5 yếu tố: kích thước nhóm, cấu trúc, sự cân bằng cá tính và giới tính, không gian làm việc và kênh trao đổi.</p>
+              <p>Nhóm gắn kết (cohesive) ưu tiên mục tiêu chung, thống nhất chuẩn chất lượng và chia sẻ kiến thức để công việc tiếp tục khi có người rời nhóm.</p>
+              <p>Nhóm nhỏ làm Agile thường tổ chức phi hình thức (informal). Cả nhóm bàn bạc, thống nhất quyết định và chia việc theo năng lực, kinh nghiệm. Trưởng nhóm đại diện khi trao đổi với bên ngoài.</p>
+              <p>Dự án lớn thường phân cấp. Giao tiếp phụ thuộc vào quy mô, cơ cấu nhóm, sự cân bằng cá tính và giới tính, chỗ làm và kênh trao đổi.</p>
             </ViDu>
           </Buoc>
         </div>
@@ -476,36 +471,35 @@ export default {
     },
     {
       id: 'bai-mau-ke-hoach-1',
-      ten: 'Đề 25h1/II.1 (Phần 1): Kế hoạch nhân sự và thời gian cho Sổ tay tri thức',
+      ten: 'Sổ tay tri thức cần bao nhiêu người và bao lâu?',
       tomTat: 'Kế hoạch nhân sự và thời gian Sổ tay tri thức',
-      nguon: 'Đề thi 25h1/II.1 · Bổ sung',
+      nguon: 'Đề thi 25h1/II.1 · Bài 3, trang 24 · Bổ sung',
       thi: [keHoachSoTay],
       buoc: 2,
       noiDung: (
-        <div className="ql-bang">
-          <p style={{ marginBottom: 8 }}>Bài toán: Web quản lý sổ tay tri thức (nạp web, YouTube, PDF/DOC, văn bản), kết nối LLM Google để tóm tắt, hỏi đáp dạng chat, lưu/chia sẻ phản hồi và mời bạn bè (xác nhận trong 3 ngày).</p>
-          <Buoc n={2}>
-            <BaiMau>
-              <SoSanh
-                cot={['Vai trò (5 người)', 'Số lượng', 'Nhiệm vụ chính trong 12 tuần (3 tháng)']}
-                hang={[
-                  [<Thi>PM kiêm BA</Thi>, '1', 'Lập kế hoạch, chốt yêu cầu, viết đặc tả use case, quản lý rủi ro và báo cáo tiến độ.'],
-                  [<Thi>Backend &amp; tích hợp AI</Thi>, '2', 'Xây dựng API, quản lý sổ tay/thành viên, xử lý tệp nguồn, kết nối LLM Google.'],
-                  [<Thi>Frontend</Thi>, '1', 'Thiết kế và cài đặt giao diện quản lý sổ tay, khung chat hỏi đáp, màn hình thống kê.'],
-                  [<Thi>Tester (QA)</Thi>, '1', 'Lập Test Plan, viết và chạy Test Case chức năng/tích hợp, kiểm thử hồi quy, log bug.'],
-                ]}
-              />
-              <div style={{ marginTop: 8 }}>
-                <GanttSoTayTriThuc />
-              </div>
-            </BaiMau>
-          </Buoc>
+        <div className="ql-bang ql-ke-hoach">
+          <BaiMau>
+            <SoSanh
+              cot={['Vai trò (5 người)', 'Số lượng', 'Nhiệm vụ chính trong 12 tuần (3 tháng)']}
+              hang={[
+                [<Thi>PM kiêm BA</Thi>, '1', 'Chốt yêu cầu, viết đặc tả, lập lịch, theo dõi tiến độ và rủi ro.'],
+                [<Thi>Backend</Thi>, '2', 'Nạp web, YouTube, PDF, DOC, văn bản và kết nối LLM Google để tóm tắt, hỏi đáp.'],
+                [<Thi>Frontend</Thi>, '1', 'Làm màn hình tài khoản, quản lý sổ tay, hỏi đáp và thống kê.'],
+                [<Thi>Tester (QA)</Thi>, '1', 'Lập kế hoạch, kiểm thử chức năng, tích hợp và hồi quy, báo lỗi.'],
+              ]}
+            />
+            <Buoc n={2}>
+              <GanttSoTayTriThuc />
+              <p><Thi>Tuần 7</Thi>, một Backend hoàn tất nạp nguồn, một Backend tích hợp LLM. Frontend chia thời gian giữa hai màn hình.</p>
+              <p><Thi>Tuần 7–9</Thi>, nhóm hoàn thiện đánh giá, lưu, xóa và chia sẻ phản hồi. Người được mời có 3 ngày để xác nhận và được rời sổ tay. Chủ sổ được xóa nguồn, loại thành viên và xem thống kê.</p>
+            </Buoc>
+          </BaiMau>
         </div>
       ),
     },
     {
       id: 'bai-mau-ke-hoach-2',
-      ten: 'Đề 25h1/II.1 (Phần 2): Bảng dự toán chi phí theo man-month',
+      ten: 'Chi phí cho 5 người làm Sổ tay tri thức trong 12 tuần là bao nhiêu?',
       tomTat: 'Dự toán chi phí Sổ tay tri thức',
       nguon: 'Đề thi 25h1/II.1 · Quản lý dự án, trang 4–7',
       thi: [keHoachSoTay],
@@ -522,7 +516,7 @@ export default {
                   [<Thi>Backend &amp; AI (2 người)</Thi>, '6 man-month', '22 triệu/tháng', '132 triệu'],
                   [<Thi>Frontend (1 người)</Thi>, '3 man-month', '20 triệu/tháng', '60 triệu'],
                   [<Thi>Tester (1 người)</Thi>, '3 man-month', '18 triệu/tháng', '54 triệu'],
-                  ['Hạ tầng Cloud, tên miền, SSL &amp; API LLM Google', '3 tháng', 'Trọn gói dự kiến', '19 triệu'],
+                  ['Hạ tầng Cloud, tên miền, SSL và API LLM Google', '3 tháng', 'Trọn gói dự kiến', '19 triệu'],
                   [<Thi>Dự phòng rủi ro (15% trên 340 triệu)</Thi>, '15%', 'Risk Buffer (10–20%)', '51 triệu'],
                   [<strong>Tổng chi phí dự kiến</strong>, <strong>15 man-month</strong>, <strong>Chưa gồm bảo hành sau Go-live</strong>, <strong>391 triệu</strong>],
                 ]}

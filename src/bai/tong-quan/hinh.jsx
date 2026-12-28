@@ -36,7 +36,7 @@ export function MoBaiSCB() {
             <g key={ten} transform={`translate(${x} 204)`}>
               <rect width={w} height="60" rx="6" fill="var(--giay)" stroke="var(--ke)" strokeWidth="1.5" />
               <text x={w / 2} y="24" textAnchor="middle" fontSize="13" fontWeight="700" fill="currentColor">{ten}</text>
-              <text x={w / 2} y="46" textAnchor="middle" fontSize="12" fill="var(--mo)">{viec}</text>
+              <text x={w / 2} y="46" textAnchor="middle" fontSize="13" fill="var(--mo)">{viec}</text>
             </g>
           ))}
         </g>
@@ -49,8 +49,8 @@ export function ThoiGianKySu() {
   const b = useBuoc()
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Phân bổ thời gian của kỹ sư phần mềm">
-      <svg viewBox="0 0 960 160" width="960" height="160" role="img" aria-label="Kỹ sư phần mềm dành chưa tới 10 phần trăm thời gian để viết mã">
-        <text x="16" y="20" fontSize="16" fontWeight="700" fill="currentColor">100% thời gian làm dự án của kỹ sư phần mềm</text>
+      <svg className="tq-minh-hoa" viewBox="0 0 960 160" width="960" height="160" role="img" aria-label="Ví dụ của Laplante (2007), kỹ sư có thể dành chưa tới 10 phần trăm thời gian để viết mã">
+        <text x="16" y="20" fontSize="16" fontWeight="700" fill="currentColor">Ví dụ phân bổ thời gian của kỹ sư theo Laplante (2007)</text>
 
         <rect x="16" y="32" width="92" height="44" rx="4" fill="var(--xanh)" className="tq-thanh" />
         <text x="62" y="60" textAnchor="middle" fontSize="16" fontWeight="700" fill="var(--giay)">&lt;10%</text>
@@ -62,7 +62,7 @@ export function ThoiGianKySu() {
             <text x="530" y="60" textAnchor="middle" fontSize="16" fontWeight="700" fill="currentColor">Hơn 90% thời gian dành cho các hoạt động CNPM khác</text>
 
             {[
-              ['Thu thập & phân tích yêu cầu', 116, 200],
+              ['Phân tích yêu cầu', 116, 200],
               ['Thiết kế & làm bản mẫu', 324, 188],
               ['Viết test case & tài liệu', 520, 196],
               ['Họp nhóm, cài công cụ', 724, 220],
@@ -89,7 +89,7 @@ export function CongNghePhanTang() {
   ]
   return (
     <div className="so-do" role="region" aria-label="Mô hình bốn tầng của Công nghệ phần mềm">
-      <svg viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="Bốn tầng công nghệ phân tầng: Chất lượng, Quy trình, Phương pháp, Công cụ">
+      <svg className="tq-minh-hoa" viewBox="0 0 880 260" width="880" height="260" role="img" aria-label="Bốn tầng công nghệ phân tầng: Chất lượng, Quy trình, Phương pháp, Công cụ">
         {tang.map((t, i) => b >= t.buoc && (
           <g key={t.ten} className="tq-hien" transform={`translate(${40 + i * 24} ${t.y})`}>
             <rect width={800 - i * 48} height="52" rx="6" fill={t.mau} stroke={t.vien} strokeWidth={t.day} />
@@ -106,7 +106,7 @@ export function PhamViCNPM() {
   const b = useBuoc()
   return (
     <div className="so-do tq-hinh" role="region" aria-label="So sánh CNPM với Khoa học máy tính và Công nghệ hệ thống">
-      <svg viewBox="0 0 960 192" width="960" height="192" role="img" aria-label="Khoa học máy tính làm nền lý thuyết, CNPM nằm trong Công nghệ hệ thống">
+      <svg className="tq-minh-hoa" viewBox="0 0 960 192" width="960" height="192" role="img" aria-label="Khoa học máy tính làm nền lý thuyết, CNPM nằm trong Công nghệ hệ thống">
         <rect x="16" y="16" width="384" height="160" rx="10" fill="var(--giay)" stroke="var(--mo)" strokeWidth="2" />
         <text x="208" y="46" textAnchor="middle" fontSize="18" fontWeight="700" fill="currentColor">Khoa học máy tính (CS)</text>
         <text x="208" y="76" textAnchor="middle" fontSize="15" fill="currentColor">Tập trung vào lý thuyết và nền tảng:</text>
@@ -143,7 +143,7 @@ export function ChiPhiVongDoi() {
   ]
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Biểu đồ tỷ lệ chi phí vòng đời phần mềm">
-      <svg viewBox="0 0 960 196" width="960" height="196" role="img" aria-label="Bảo trì chiếm 67 phần trăm chi phí cả vòng đời phần mềm">
+      <svg className="tq-minh-hoa" viewBox="0 0 960 196" width="960" height="196" role="img" aria-label="Trong ví dụ này, bảo trì chiếm 67 phần trăm chi phí cả vòng đời phần mềm">
         {muc.map((m, i) => {
           const hien = m.nhan ? b >= 2 : true
           if (!hien) return null
@@ -165,7 +165,7 @@ export function ChiPhiVongDoi() {
             <text x="668" y="76" fontSize="14" fill="currentColor">phần cứng.</text>
             <text x="656" y="102" fontSize="14" fill="currentColor">• Pha sản xuất: ~60% phát triển,</text>
             <text x="668" y="122" fontSize="14" fill="currentColor">~40% kiểm thử.</text>
-            <text x="656" y="142" fontSize="12" fill="var(--mo)">Nguồn: Bài 1, trang 23–24</text>
+            <text x="656" y="142" fontSize="14" fill="var(--mo)">Nguồn: Bài 1, trang 23–24</text>
           </g>
         )}
       </svg>
@@ -183,7 +183,7 @@ export function SuCoAriane5() {
   ]
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Diễn biến sự cố tên lửa Ariane 5 trong 37 giây">
-      <svg viewBox="0 0 968 164" width="968" height="164" role="img" aria-label="Tên lửa Ariane 5 tự hủy sau 37 giây do lỗi ép kiểu 64-bit sang 16-bit">
+      <svg className="tq-minh-hoa" viewBox="0 0 968 164" width="968" height="164" role="img" aria-label="Tên lửa Ariane 5 tự hủy sau 37 giây do lỗi ép kiểu 64-bit sang 16-bit">
         <line x1="60" y1="36" x2="908" y2="36" stroke="var(--ke)" strokeWidth="3" />
         {moc.map((m, i) => b >= m.buoc && (
           <g key={m.giay} className="tq-hien">
@@ -215,7 +215,7 @@ export function KhungHoangAI() {
   ]
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Software Crisis 2.0 và hướng dịch chuyển của ngành">
-      <svg viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Từ rủi ro Software Crisis 2.0 sang tư duy thẩm định và kiến trúc">
+      <svg className="tq-minh-hoa" viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Từ rủi ro Software Crisis 2.0 sang tư duy thẩm định và kiến trúc">
         <rect x="12" y="8" width="428" height="236" rx="8" fill="var(--giay)" stroke="var(--mo)" strokeWidth="2" strokeDasharray="6 4" />
         <text x="226" y="38" textAnchor="middle" fontSize="17" fontWeight="700" fill="currentColor">Software Crisis 2.0 (Kỷ nguyên AI)</text>
         {vanDe.map((s, i) => (
@@ -249,7 +249,7 @@ export function TamNguyenTacDaoDuc() {
   const b = useBuoc()
   const ds = [
     ['1. Công chúng', 'Đặt lợi ích cộng đồng lên trước', 356, 8, true],
-    ['2. Khách hàng & Chủ', 'Phục vụ lợi ích hợp pháp của họ', 676, 52],
+    ['2. Khách hàng và bên thuê', 'Tôn trọng lợi ích công chúng', 676, 52],
     ['3. Sản phẩm', 'Đạt chuẩn nghề nghiệp cao nhất', 676, 128],
     ['4. Phán đoán', 'Giữ chính trực và độc lập', 676, 204],
     ['5. Quản lý', 'Thúc đẩy quản trị có đạo đức', 356, 204],
@@ -259,7 +259,7 @@ export function TamNguyenTacDaoDuc() {
   ]
   return (
     <div className="so-do tq-hinh" role="region" aria-label="Tám nguyên tắc đạo đức ACM/IEEE">
-      <svg viewBox="0 0 960 272" width="960" height="272" role="img" aria-label="Tám nguyên tắc đạo đức ACM/IEEE lấy lợi ích công chúng làm gốc">
+      <svg className="tq-minh-hoa" viewBox="0 0 960 272" width="960" height="272" role="img" aria-label="Tám nguyên tắc đạo đức ACM/IEEE lấy lợi ích công chúng làm gốc">
         <rect x="352" y="96" width="256" height="84" rx="8" fill="var(--nhat)" stroke="var(--xanh)" strokeWidth="2.5" />
         <text x="480" y="128" textAnchor="middle" fontSize="17" fontWeight="700" fill="var(--xanh)">Quy tắc ACM / IEEE</text>
         <text x="480" y="156" textAnchor="middle" fontSize="14" fill="currentColor">8 nguyên tắc ứng xử nghề nghiệp</text>

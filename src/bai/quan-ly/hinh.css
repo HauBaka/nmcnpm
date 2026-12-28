@@ -22,3 +22,10 @@
   .ql-mo { flex-direction:column }
   .ql-hai,.ql-ba,.ql-luoi-2 { grid-template-columns:1fr }
 }
+
+.so-do svg.ql-minh-hoa { --rong-lon:1200px }
+.ql-cpm { font-size:.8em; line-height:1.45 }
+.ql-bang .so-do.ql-hinh svg { width:100%; height:auto; max-height:176px }
+.ql-ke-hoach .bai-mau { line-height:1.35 }
+.ql-ke-hoach .so-sanh td { padding-block:6px }
+.ql-hai .vi-du p { font-size:.9em; margin-bottom:8px }

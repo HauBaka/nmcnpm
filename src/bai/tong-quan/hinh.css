@@ -25,3 +25,12 @@
   .tq-mo { flex-direction:column }
   .tq-hai,.tq-luoi,.tq-bai-hai,.tq-luoi-4 { grid-template-columns:1fr }
 }
+
+.tq-dao-duc + .so-do svg.tq-minh-hoa { --rong-lon:1080px }
+.tq-dao-duc { display:grid; grid-template-columns:1.25fr 1fr; gap:24px; align-items:center; font-size:.81em }
+.tq-mo .tq-hinh { width:42%; height:auto }
+.tq-phep-tinh { display:flex; align-items:center; gap:16px; margin:24px 0; text-align:center }
+.tq-phep-tinh div { flex:1; padding:24px 8px; border:2px solid var(--ke); border-radius:12px }
+.tq-phep-tinh strong,.tq-phep-tinh span { color:var(--xanh) }
+.tq-phep-tinh small { display:block; color:var(--mo); margin-top:8px }
+.so-do svg.tq-minh-hoa { --rong-lon:1200px }
