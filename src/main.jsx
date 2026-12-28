@@ -218,7 +218,7 @@ function MayChieu({bai,viTri,batDau}) {
 function dinhVi() {
   const [,id,ma] = location.hash.split('/')
   const bai = baiHoc.find(b=>b.id===id)
-  return {bai,viTri:bai?.slides.findIndex(s=>s.id===ma),de:id==='de-thi'&&DE_THI.find(d=>d.ma===ma)}
+  return {bai,viTri:bai&&Math.max(0,bai.slides.findIndex(s=>s.id===ma)),de:id==='de-thi'&&DE_THI.find(d=>d.ma===ma)}
 }
 
 function App() {
