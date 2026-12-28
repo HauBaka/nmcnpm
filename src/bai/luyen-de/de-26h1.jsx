@@ -24,7 +24,7 @@ export const de26h1Slides = [
         </div>
 
         <Buoc n={2}>
-          <div className="ld-cot ld-bang-gon">
+          <div className="ld-cot ld-bang-gon ld-bang-mo">
             <SoSanh
               cot={['Phần I · Lý thuyết', 'Ôn ở bài nào?']}
               hang={[
@@ -159,7 +159,7 @@ export const de26h1Slides = [
           w={960}
           h={280}
           nut={{
-            ui: { x: 12, y: 96, w: 184, h: 88, loai: 'c4-container', ten: 'Web / Mobile UI', phu: 'Giao diện người dùng' },
+            ui: { x: 12, y: 92, w: 192, h: 96, loai: 'c4-container', ten: 'Web / Mobile', phu: 'Giao diện' },
             auth: { x: 264, y: 12, w: 196, h: 76, loai: 'c4-component', ten: 'Xác thực & Tài khoản' },
             diem: { x: 264, y: 104, w: 196, h: 76, loai: 'c4-component', ten: 'Chấm điểm & Hạng A-D' },
             kn: { x: 264, y: 196, w: 196, h: 76, loai: 'c4-component', ten: 'Quản lí khiếu nại' },
@@ -180,9 +180,9 @@ export const de26h1Slides = [
         <Buoc n={2}>
           <div className="ld-luoi">
             <div className="ld-hop">
-              <h3>Mô tả ngắn để viết kèm sơ đồ</h3>
+              <h3>Mô tả ngắn viết kèm sơ đồ</h3>
               <p>
-                <strong>Web/Mobile UI:</strong> hiển thị điểm, hạng và biểu mẫu gửi minh chứng, khiếu nại. <strong>Xác thực:</strong> quản lí đăng ký, xác thực và phân quyền Thành viên / Bộ phận xử lí. <strong>Chấm điểm:</strong> tính cộng/trừ điểm từ hành vi tích cực và sự kiện vi phạm, xếp hạng A–D. <strong>Quản lí khiếu nại:</strong> kiểm tra hạn 30 ngày, chuyển 4 trạng thái và gọi Hoàn điểm khi xác minh đúng.
+                <strong>Giao diện:</strong> hiển thị điểm, hạng và biểu mẫu gửi minh chứng, khiếu nại. <strong>Xác thực:</strong> quản lí tài khoản và phân quyền. <strong>Chấm điểm:</strong> cộng/trừ điểm từ hành vi tích cực và vi phạm, xếp hạng A–D. <strong>Khiếu nại:</strong> kiểm tra hạn 30 ngày, chuyển 4 trạng thái và gọi Hoàn điểm khi xác minh đúng.
               </p>
             </div>
             <div className="ld-cot">

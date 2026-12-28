@@ -1,16 +1,30 @@
 /* Kiểu dáng riêng cho bài 11 Luyện đề. Chỉ dùng biến CSS của khung và currentColor. */
 
+.noi-dung:has(.ld-luoi),
+.noi-dung:has(.ld-cot),
+.noi-dung:has(.ld-bang-gon),
+.noi-dung:has(.ld-phut) {
+  gap: 10px;
+  font-size: 19px;
+  line-height: 1.44;
+}
+
+.noi-dung:has(.ld-luoi) > .so-do > svg[viewBox],
+.noi-dung:has(.ld-cot) > .so-do > svg[viewBox] {
+  max-height: 244px;
+}
+
 .ld-luoi {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 24px;
+  gap: 16px;
   align-items: start;
 }
 
 .ld-cot {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
   min-width: 0;
 }
 
@@ -18,82 +32,86 @@
   background: var(--card);
   border: 1px solid var(--edge);
   border-radius: var(--r2);
-  padding: 16px 20px;
-  font-size: 0.88em;
-  line-height: 1.5;
+  padding: 12px 16px;
+  font-size: 0.92em;
+  line-height: 1.42;
 }
 
 .ld-hop h3 {
-  font-size: 0.95em;
-  margin-bottom: 8px;
+  font-size: 0.98em;
+  margin-bottom: 6px;
   color: var(--ink);
 }
 
 .ld-hop p + p {
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .ld-nhan {
   display: inline-block;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-2);
   background: var(--field);
   border: 1px solid var(--edge);
   border-radius: var(--r);
-  padding: 2px 10px;
+  padding: 2px 9px;
   margin-bottom: 6px;
 }
 
 .ld-ghi-chu {
-  font-size: 16px;
+  font-size: 15px;
   color: var(--dim);
-  line-height: 1.45;
+  line-height: 1.38;
 }
 
 .ld-loi {
   border-left: 3px solid var(--bad);
-  padding: 10px 16px;
+  padding: 8px 14px;
   background: var(--card);
   border-radius: 0 var(--r) var(--r) 0;
-  font-size: 0.86em;
-  line-height: 1.5;
+  font-size: 0.88em;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 
 .ld-loi strong {
   color: var(--bad);
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .ld-scb {
   border-left: 3px solid var(--xanh);
-  padding: 10px 16px;
+  padding: 8px 14px;
   background: var(--nen-nut);
   border-radius: 0 var(--r) var(--r) 0;
-  font-size: 0.86em;
-  line-height: 1.5;
+  font-size: 0.88em;
+  line-height: 1.4;
   color: var(--ink);
 }
 
 .ld-scb strong {
   color: var(--xanh);
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 .ld-de {
   background: var(--field);
   border: 1px solid var(--edge);
   border-radius: var(--r2);
-  padding: 14px 20px;
-  font-size: 0.9em;
-  line-height: 1.55;
+  padding: 12px 16px;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.ld-de p + p {
+  margin-top: 6px;
 }
 
 .ld-de u {
   text-decoration-color: var(--xanh);
   text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
   font-weight: 600;
 }
 
@@ -101,19 +119,19 @@
 .ld-tan-suat {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: 17px;
+  gap: 6px;
+  font-size: 16px;
 }
 
 .ld-hang-ts {
   display: grid;
-  grid-template-columns: 1fr 120px 52px;
+  grid-template-columns: 1fr 116px 46px;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ld-thanh {
-  height: 10px;
+  height: 9px;
   background: var(--on);
   border-radius: 5px;
   overflow: hidden;
@@ -137,17 +155,17 @@
   display: grid;
   grid-template-columns: 5fr 20fr 50fr 10fr 5fr;
   gap: 4px;
-  margin: 4px 0;
+  margin: 2px 0;
 }
 
 .ld-moc {
   background: var(--card);
   border: 1px solid var(--edge);
   border-radius: var(--r);
-  padding: 10px 8px;
+  padding: 8px 6px;
   text-align: center;
-  font-size: 16px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.32;
 }
 
 .ld-moc.chinh {
@@ -157,7 +175,7 @@
 
 .ld-moc b {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -173,15 +191,15 @@
   border: 2px solid var(--net);
   border-radius: var(--r2);
   overflow: hidden;
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .ld-thanh-tren {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px;
+  padding: 7px 14px;
   background: var(--field);
   border-bottom: 1px solid var(--edge);
   font-weight: 600;
@@ -189,26 +207,26 @@
 }
 
 .ld-than-web {
-  padding: 16px 20px;
+  padding: 12px 16px;
   display: grid;
-  gap: 12px;
+  gap: 9px;
 }
 
 .ld-o-nhap {
   border: 1px solid var(--edge);
   background: var(--field);
   border-radius: var(--r);
-  padding: 8px 12px;
+  padding: 7px 10px;
   color: var(--ink-2);
 }
 
 .ld-nut-gia {
   display: inline-block;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: var(--r);
   border: 1px solid var(--edge);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .ld-nut-gia.chinh {
@@ -219,7 +237,7 @@
 
 .ld-hang-nut {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -228,11 +246,11 @@
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .ld-trang-thai span {
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--r);
   border: 1px solid var(--edge);
   color: var(--ink-2);
@@ -247,15 +265,15 @@
 
 /* Wireframe điện thoại (tận dụng DienThoai của khung) */
 .ld-dt-wrap .dien-thoai {
-  width: min(330px, 100%);
+  width: min(312px, 100%);
   min-height: 0;
-  padding: 14px 16px;
-  font-size: 15px;
-  line-height: 1.4;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.36;
 }
 
 .ld-dt-wrap .dien-thoai::before {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ld-dt-wrap .trinh-duyet {
@@ -266,7 +284,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--edge);
   font-weight: 600;
 }
@@ -275,22 +293,22 @@
   background: var(--nen-nut);
   border: 1px solid var(--xanh);
   border-radius: var(--r);
-  padding: 10px 12px;
-  margin: 10px 0;
+  padding: 8px 10px;
+  margin: 8px 0;
 }
 
 .ld-dt-luoi {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-  margin: 10px 0;
+  gap: 6px;
+  margin: 8px 0;
 }
 
 .ld-dt-o {
   border: 1px solid var(--edge);
   background: var(--field);
   border-radius: var(--r);
-  padding: 8px;
+  padding: 6px;
   text-align: center;
   font-weight: 500;
 }
@@ -306,11 +324,11 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
-  padding-top: 8px;
-  margin-top: 10px;
+  padding-top: 6px;
+  margin-top: 8px;
   border-top: 1px solid var(--edge);
   text-align: center;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 
@@ -321,11 +339,11 @@
 /* Danh sách gọn cho bước nghĩ và kế hoạch */
 .ld-buoc-nghi {
   list-style: decimal;
-  padding-left: 1.4em;
+  padding-left: 1.3em;
   display: grid;
-  gap: 8px;
-  font-size: 0.9em;
-  line-height: 1.5;
+  gap: 6px;
+  font-size: 0.94em;
+  line-height: 1.4;
 }
 
 .ld-buoc-nghi li::marker {
@@ -333,27 +351,36 @@
   font-weight: 700;
 }
 
-/* Bảng đặc tả và test case gọn để vừa khung 1366x768 */
-.noi-dung:has(.ld-bang-gon) {
-  gap: 12px;
-}
-
+/* Bảng đặc tả, mở đề và test case gọn vừa 1366x768 */
 .ld-bang-gon .so-sanh {
-  font-size: 0.78em;
-  line-height: 1.42;
+  font-size: 0.84em;
+  line-height: 1.38;
 }
 
 .ld-bang-gon .so-sanh td,
 .ld-bang-gon .so-sanh th {
-  padding: 7px 12px;
+  padding: 6px 10px;
 }
 
 .ld-bang-gon .so-sanh td:first-child {
-  width: 22%;
+  width: 20%;
+}
+
+.ld-bang-mo .so-sanh td:first-child {
+  width: 56%;
+}
+
+.ld-bang-kh .so-sanh td:first-child {
+  width: 44%;
 }
 
 .ld-bang-tc .so-sanh td:first-child {
-  width: 10%;
+  width: 9%;
+}
+
+.noi-dung:has(.ld-luoi) .nho {
+  padding-top: 10px;
+  font-size: 0.9em;
 }
 
 @media (max-width: 1000px) {

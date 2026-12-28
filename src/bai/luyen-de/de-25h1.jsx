@@ -24,7 +24,7 @@ export const de25h1Slides = [
         </div>
 
         <Buoc n={2}>
-          <div className="ld-cot ld-bang-gon">
+          <div className="ld-cot ld-bang-gon ld-bang-mo">
             <SoSanh
               cot={['Phần I · Lý thuyết', 'Ôn ở bài nào?']}
               hang={[
@@ -60,11 +60,11 @@ export const de25h1Slides = [
           nut={{
             tv: { x: 20, y: 40, w: 120, h: 120, loai: 'nguoi', ten: 'Thành viên' },
             cn: { x: 20, y: 232, w: 120, h: 120, loai: 'nguoi', ten: 'Chủ sổ tay' },
-            nguon: { x: 236, y: 40, w: 208, h: 56, loai: 'usecase', ten: 'Bổ sung nguồn tri thức' },
-            chat: { x: 236, y: 124, w: 208, h: 64, loai: 'usecase', ten: 'Hỏi đáp, đánh giá & lưu phản hồi' },
-            moi: { x: 236, y: 216, w: 208, h: 60, loai: 'usecase', ten: 'Mời / xác nhận / rời sổ tay', b: 2 },
-            tao: { x: 484, y: 48, w: 208, h: 56, loai: 'usecase', ten: 'Tạo sổ tay điện tử', b: 2 },
-            qt: { x: 484, y: 288, w: 208, h: 64, loai: 'usecase', ten: 'Quản lí nguồn, thành viên & thống kê', b: 2 },
+            nguon: { x: 232, y: 40, w: 220, h: 56, loai: 'usecase', ten: 'Bổ sung nguồn tri thức' },
+            chat: { x: 232, y: 124, w: 220, h: 64, loai: 'usecase', ten: 'Hỏi đáp & lưu phản hồi' },
+            moi: { x: 232, y: 216, w: 220, h: 60, loai: 'usecase', ten: 'Mời / xác nhận / rời', b: 2 },
+            tao: { x: 488, y: 48, w: 212, h: 56, loai: 'usecase', ten: 'Tạo sổ tay điện tử', b: 2 },
+            qt: { x: 488, y: 284, w: 212, h: 64, loai: 'usecase', ten: 'Quản lí nguồn & thống kê', b: 2 },
             llm: { x: 760, y: 48, w: 184, h: 76, loai: 'ngoai', ten: 'Google LLM', b: 2 },
             mxh: { x: 760, y: 176, w: 184, h: 76, loai: 'ngoai', ten: 'Mạng xã hội', b: 2 },
           }}
@@ -186,13 +186,13 @@ export const de25h1Slides = [
             <div className="ld-hop">
               <h3>Ba lý do giải thích lựa chọn (II.3b)</h3>
               <p>
-                <strong>1. Đáp ứng nền tảng Web nhiều người dùng:</strong> <Thi>Client-Server</Thi> cho phép sinh viên truy cập sổ tay mọi nơi qua trình duyệt mà không cần cài phần mềm, đồng bộ dữ liệu nhóm theo thời gian thực.
+                <strong>1. Phù hợp nền tảng Web:</strong> <Thi>Client-Server</Thi> giúp nhiều sinh viên truy cập sổ tay qua trình duyệt, đồng bộ dữ liệu nhóm mà không cần cài phần mềm.
               </p>
               <p>
-                <strong>2. Tách tầng dễ bảo trì và đổi LLM:</strong> <Thi>Phân tầng (Layered)</Thi> tách riêng tầng tích hợp giúp đổi mô hình LLM hoặc thêm định dạng tệp mới mà không sửa giao diện hay luật nghiệp vụ.
+                <strong>2. Dễ bảo trì và đổi LLM:</strong> <Thi>Phân tầng (Layered)</Thi> tách riêng tầng tích hợp nên đổi mô hình LLM hoặc thêm định dạng tệp không ảnh hưởng giao diện.
               </p>
               <p>
-                <strong>3. Bảo mật khóa API:</strong> Khóa gọi Google LLM nằm ở Server, không lộ xuống trình duyệt.
+                <strong>3. Bảo mật khóa API:</strong> Khóa Google LLM giữ ở Server, không lộ xuống trình duyệt.
               </p>
             </div>
             <div className="ld-cot">
@@ -220,7 +220,7 @@ export const de25h1Slides = [
           Lời giải gợi ý. Giả định: nhóm 5 người làm trong <strong>12 tuần (3 tháng)</strong> theo Scrum (mỗi sprint 2 tuần), mức lương tham khảo lập trình viên junior tại Việt Nam.
         </p>
 
-        <div className="ld-luoi">
+        <div className="ld-luoi ld-bang-kh">
           <SoSanh
             cot={['Vai trò (Nhân sự)', 'Thời gian', 'Chi phí ước tính']}
             hang={[
@@ -299,13 +299,13 @@ export const de25h1Slides = [
             <div className="ld-hop">
               <h3>Phân tích 4 thành phần & 3 điểm hay</h3>
               <p>
-                <strong>1. Ưu tiên tác vụ chính:</strong> Bản đồ chiếm phần lớn khung hình, thanh tìm kiếm và chip lọc nằm nổi ngay phía trên để người dùng tìm địa điểm chỉ với 1 chạm.
+                <strong>1. Ưu tiên tác vụ chính:</strong> Bản đồ chiếm phần lớn khung hình, thanh tìm kiếm và chip lọc đặt nổi phía trên để tìm địa điểm chỉ với 1 chạm.
               </p>
               <p>
-                <strong>2. Tối ưu tầm với ngón cái:</strong> Nút <Thi>Chỉ đường</Thi>, nút định vị và thanh 4 tab đặt ở nửa dưới màn hình, thuận tiện khi dùng một tay ngoài đường.
+                <strong>2. Tối ưu tầm với ngón cái:</strong> Nút <Thi>Chỉ đường</Thi>, nút định vị và thanh 4 tab đặt ở nửa dưới, dễ bấm một tay ngoài đường.
               </p>
               <p>
-                <strong>3. Giảm tải chữ:</strong> Dùng biểu tượng quen thuộc và thẻ kéo lên (bottom sheet) để giấu thông tin phụ, tránh che mất bản đồ.
+                <strong>3. Giảm tải chữ:</strong> Dùng biểu tượng và thẻ kéo lên để giấu thông tin phụ, không che mất bản đồ.
               </p>
             </div>
             <div className="ld-loi">

@@ -21,7 +21,7 @@ export const de24h1Slides = [
         </div>
 
         <Buoc n={2}>
-          <div className="ld-cot ld-bang-gon">
+          <div className="ld-cot ld-bang-gon ld-bang-mo">
             <SoSanh
               cot={['Phần I · Lý thuyết (4 điểm)', 'Ôn ở bài nào?']}
               hang={[
@@ -68,16 +68,16 @@ export const de24h1Slides = [
             <div className="ld-hop">
               <h3>II.1c · Bốn yêu cầu phi chức năng (có ngưỡng đo)</h3>
               <p>
-                <strong>1. Bảo mật:</strong> mã hóa truyền tải TLS/HTTPS, <Thi>xác thực hai yếu tố (PIN/OTP)</Thi> cho mọi giao dịch chuyển tiền, tự đăng xuất sau 5 phút không thao tác.
+                <strong>1. Bảo mật:</strong> truyền tải HTTPS, <Thi>xác thực hai yếu tố (PIN/OTP)</Thi> khi chuyển tiền, tự đăng xuất sau 5 phút không thao tác.
               </p>
               <p>
-                <strong>2. Hiệu năng:</strong> thời gian phản hồi giao dịch QR dưới <Thi>3 giây</Thi> trong 95% lượt gọi ở giờ cao điểm.
+                <strong>2. Hiệu năng:</strong> giao dịch QR phản hồi dưới <Thi>3 giây</Thi> ở 95% lượt gọi giờ cao điểm.
               </p>
               <p>
-                <strong>3. Tính sẵn sàng:</strong> hệ thống hoạt động 24/7 với độ sẵn sàng tối thiểu <Thi>99,9%</Thi> mỗi tháng.
+                <strong>3. Sẵn sàng:</strong> chạy 24/7 với độ sẵn sàng tối thiểu <Thi>99,9%</Thi> mỗi tháng.
               </p>
               <p>
-                <strong>4. Khả dụng:</strong> khách hàng mới hoàn tất thanh toán QR trong dưới 1 phút với tối đa 4 thao tác chạm.
+                <strong>4. Khả dụng:</strong> khách mới thanh toán QR xong trong dưới 1 phút với tối đa 4 chạm.
               </p>
             </div>
             <div className="ld-loi">
@@ -187,13 +187,13 @@ export const de24h1Slides = [
             <div className="ld-hop">
               <h3>Đặc tả thành phần & lý giải tính hợp lý</h3>
               <p>
-                <strong>1. Bảo vệ quyền riêng tư:</strong> Thẻ số dư đặt ngay trên cùng nhưng có <Thi>nút ẩn/hiện số dư</Thi> để người dùng mở app ở nơi đông người không bị nhìn trộm.
+                <strong>1. Riêng tư:</strong> Thẻ số dư đặt trên cùng nhưng có <Thi>nút ẩn/hiện số dư</Thi> để tránh bị nhìn trộm nơi đông người.
               </p>
               <p>
-                <strong>2. Ưu tiên tác vụ dùng hằng ngày:</strong> Bốn nút lớn (Chuyển tiền, <Thi>Quét QR nổi bật</Thi>, Hóa đơn, Tiết kiệm) đặt giữa màn hình; nút Quét QR lặp lại ở thanh đáy để bấm bằng một tay.
+                <strong>2. Ưu tiên tác vụ chính:</strong> Bốn nút lớn đặt giữa màn hình; <Thi>Quét QR nổi bật</Thi> và lặp lại ở thanh đáy cho thao tác một tay.
               </p>
               <p>
-                <strong>3. Phản hồi nhanh:</strong> Hiện 2 giao dịch gần nhất giúp kiểm tra ngay tiền vừa vào/ra mà không cần vào sâu mục sao kê.
+                <strong>3. Phản hồi nhanh:</strong> Hiện 2 giao dịch gần nhất để kiểm tra ngay tiền vào/ra mà không cần vào sâu mục sao kê.
               </p>
             </div>
             <div className="ld-loi">
