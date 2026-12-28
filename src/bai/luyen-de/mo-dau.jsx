@@ -18,27 +18,22 @@ const nhomThucHanh = tanSuat.filter((x) =>
 export const moDauSlides = [
   {
     id: 'cau-truc-va-tan-suat',
-    ten: 'Phần thực hành chiếm hơn nửa số điểm trong cả 8 đề thi',
-    nguon: 'Thống kê từ src/du-lieu/de-thi.js và ảnh chụp đề 25h1, 25h1-tn, 24h1',
+    ten: 'Trong bảy đề có ảnh, phần thực hành chiếm từ 5 đến 6 điểm',
+    nguon: 'Bảy đề thi từ 22h3 đến 25h1, trang 1 và bản ghi nhớ 26h1, phần I',
     buoc: 2,
     noiDung: (
       <div className="ld-luoi">
         <div className="ld-cot">
           <div className="ld-hop">
-            <h3>Cấu trúc đề cuối kỳ (90 phút, không tài liệu)</h3>
-            <p>
-              <strong>Phần I · Lý thuyết (3–4đ):</strong> 2 câu khái niệm, quy trình, kiến trúc hoặc kiểm thử (có bài mẫu ở bài 1–10).
-            </p>
-            <p>
-              <strong>Phần II · Thực hành (5–6đ):</strong> Tình huống mới; vẽ sơ đồ, đặc tả, giao diện hoặc test case.
-            </p>
-            <p>
-              <strong>Phần III · Tự đánh giá (1–1,5đ):</strong> Vai trò, thành phẩm, khó khăn trong đồ án nhóm.
-            </p>
+            <h3>Bảy đề có ảnh đều thi 90 phút</h3>
+            <p>Riêng 22h3-b cho dùng một tờ A4 viết tay.</p>
+            <p><strong>Lý thuyết (3–4 điểm).</strong> Bài 1 đến 10 có câu trả lời mẫu. Bản ghi nhớ 26h1 có 4 câu lý thuyết.</p>
+            <p><strong>Thực hành (5–6 điểm).</strong> Từ tình huống đề cho, bạn vẽ sơ đồ, phác giao diện, viết đặc tả hoặc test case.</p>
+            <p><strong>Tự đánh giá (1–2 điểm).</strong> Đề có thể hỏi về đồ án, seminar hoặc điều bạn học được.</p>
           </div>
           <Buoc n={2}>
             <Nho>
-              Use case, đặc tả, test case và giao diện lặp lại nhiều nhất; nắm chắc 4 dạng này giữ được phần lớn điểm.
+              Hãy tập vẽ use case và viết đặc tả trước. Mỗi dạng xuất hiện trong 7 trên 8 đề.
             </Nho>
           </Buoc>
         </div>

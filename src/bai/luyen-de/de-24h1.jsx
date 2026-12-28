@@ -16,7 +16,7 @@ export const de24h1Slides = [
             </p>
           </div>
           <p className="ld-ghi-chu">
-            Đề rất ngắn nên cần tự chia nhóm chức năng rõ và ghi giả định (xác thực PIN/Smart OTP, tài khoản VND) để đặc tả và test case khớp nhau.
+            Giả sử ứng dụng dùng VND và xác thực trên thiết bị đã đăng ký. Người dùng có thể dùng OTP dự phòng nếu không dùng được PIN.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export const de24h1Slides = [
           <ol>
             <li>
               <strong>Bảo mật</strong>
-              Truyền tải HTTPS, <Thi>xác thực hai yếu tố (PIN/OTP)</Thi> khi chuyển tiền, tự đăng xuất sau 5 phút không thao tác.
+              Ứng dụng dùng HTTPS, yêu cầu <Thi>thiết bị đã đăng ký kết hợp với PIN hoặc sinh trắc học</Thi> khi chuyển tiền và tự đăng xuất sau 5 phút không thao tác.
             </li>
             <li>
               <strong>Hiệu năng</strong>
@@ -117,7 +117,7 @@ export const de24h1Slides = [
     noiDung: (
       <div className="ld-cot">
         <p className="ld-ghi-chu">
-          Giả định: hỗ trợ QR tĩnh (nhập số tiền) và QR động (có sẵn số tiền), xác thực bằng PIN hoặc Smart OTP.
+          Giả sử QR tĩnh cần nhập số tiền, QR động có sẵn số tiền. OTP dự phòng thay cho PIN trên thiết bị đã đăng ký.
         </p>
 
         <BaiMau>
@@ -132,7 +132,7 @@ export const de24h1Slides = [
                   <p>1. Khách hàng chọn nút "Quét QR" trên màn hình chính và đưa camera vào mã QR (hoặc chọn ảnh QR).</p>
                   <p>2. Hệ thống giải mã, hiện tên đơn vị nhận, số tiền (nếu QR động) và tài khoản nguồn.</p>
                   <p>3. Khách hàng nhập số tiền (nếu QR tĩnh), ghi chú và nhấn "Tiếp tục".</p>
-                  <p>4. Hệ thống <Thi>kiểm tra số dư và hạn mức</Thi>, rồi yêu cầu <Thi>xác thực PIN / sinh trắc / Smart OTP</Thi>.</p>
+                  <p>4. Hệ thống <Thi>kiểm tra số dư và hạn mức</Thi>. Khách dùng <Thi>PIN hoặc sinh trắc học trên thiết bị đã đăng ký</Thi>.</p>
                   <p>5. Xác thực đúng, hệ thống trừ tiền, cộng cho bên nhận, lưu lịch sử và hiện biên lai.</p>
                 </div>,
               ],
@@ -159,13 +159,13 @@ export const de24h1Slides = [
                 <div className="ld-dong-buoc" key="alt">
                   <p>2a. Mã QR mờ, sai chuẩn hoặc hết hạn: báo "Mã QR không hợp lệ", cho phép quét lại.</p>
                   <p>4a. Số dư nhỏ hơn số tiền cần trả hoặc vượt hạn mức ngày: chặn giao dịch, báo rõ lý do.</p>
-                  <p>4b. Nhập sai PIN/OTP quá 3 lần: hủy giao dịch, khóa tạm xác thực.</p>
+                  <p>4b. Giả sử khách nhập sai PIN hoặc OTP <Thi>đủ 3 lần liên tiếp</Thi> thì hệ thống hủy giao dịch và khóa tạm xác thực.</p>
                   <p>5a. Mất mạng lúc trừ tiền: giữ giao dịch ở trạng thái đối soát, không trừ hai lần.</p>
                 </div>,
               ],
               [
                 'Điều kiện sau',
-                'Số dư tài khoản giảm đúng số tiền thanh toán; giao dịch lưu vào lịch sử và gửi thông báo biến động số dư.',
+                'Nếu thành công, hệ thống trừ đúng số tiền, lưu giao dịch và thông báo số dư mới.',
               ],
             ]}
           />
@@ -308,12 +308,12 @@ export const de24h1Slides = [
               ],
               [
                 'TC04',
-                'Nhập sai PIN/OTP. Số dư 500.000đ; mã QR 120.000đ; sai PIN 3 lần.',
+                'Sai PIN trên thiết bị đã đăng ký. Số dư 500.000đ, mã QR 120.000đ.',
                 <div className="ld-dong-buoc" key="s4">
                   <p>1. Quét mã, nhấn Tiếp tục.</p>
                   <p>2. Nhập sai PIN 3 lần liên tiếp.</p>
                 </div>,
-                <span key="e4">Từ chối thanh toán, <Thi>giữ nguyên 500.000đ</Thi>, khóa tạm xác thực.</span>,
+                <span key="e4">Ngay lần sai thứ ba, hệ thống hủy giao dịch, <Thi>giữ nguyên 500.000đ</Thi> và khóa tạm xác thực.</span>,
               ],
             ]}
           />

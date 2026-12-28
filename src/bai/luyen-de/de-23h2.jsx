@@ -103,9 +103,9 @@ export const de23h2Slides = [
             kh: { x: 16, y: 16, w: 120, h: 112, loai: 'nguoi', ten: 'Khách' },
             nd: { x: 16, y: 160, w: 120, h: 116, loai: 'nguoi', ten: 'Người dùng' },
             ad: { x: 16, y: 320, w: 120, h: 120, loai: 'nguoi', ten: 'Quản trị viên' },
-            dv: { x: 212, y: 36, w: 296, h: 68, loai: 'usecase', ten: 'Xem dịch vụ &\nđăng nhập' },
-            ql: { x: 212, y: 116, w: 296, h: 68, loai: 'usecase', ten: 'Quản lý hồ sơ,\nTK & PIN' },
-            gd: { x: 212, y: 196, w: 296, h: 68, loai: 'usecase', ten: 'Gởi tiền & Scan&Pay', b: 2 },
+            dv: { x: 212, y: 44, w: 296, h: 60, loai: 'usecase', ten: 'Xem dịch vụ &\nđăng nhập' },
+            ql: { x: 212, y: 108, w: 576, h: 84, loai: 'usecase', ten: 'Quản lý hồ sơ, tài khoản ngân hàng,\ngiao dịch, danh sách người nhận và PIN' },
+            gd: { x: 212, y: 196, w: 296, h: 68, loai: 'usecase', ten: 'Gửi tiền & Scan&Pay', b: 2 },
             yc: { x: 212, y: 276, w: 296, h: 68, loai: 'usecase', ten: 'Tạo yêu cầu nhận tiền', b: 2 },
             qt: { x: 212, y: 360, w: 296, h: 72, loai: 'usecase', ten: 'Quản lý user &\nlọc giao dịch', b: 2 },
             qr: { x: 564, y: 348, w: 220, h: 64, loai: 'usecase', ten: 'Chia sẻ mã QR', b: 2 },
@@ -202,7 +202,7 @@ export const de23h2Slides = [
                 'Luồng ngoại lệ',
                 <div className="ld-dong-buoc" key="alt">
                   <p>2a. Chưa liên kết tài khoản ngân hàng nào: báo lỗi và điều hướng sang mục liên kết.</p>
-                  <p>4a. Số tiền ≤ 0, không phải số hoặc vượt hạn mức: báo lỗi tại ô nhập.</p>
+                  <p>4a. Hệ thống từ chối số tiền <Thi>dưới 1.000đ</Thi>, vượt hạn mức hoặc sai định dạng và báo lỗi ngay tại ô nhập.</p>
                   <p>5a. Người dùng nhấn "Hủy bỏ": không tạo mã QR, quay về màn hình nhập.</p>
                 </div>,
               ],
@@ -227,59 +227,45 @@ export const de23h2Slides = [
     ten: 'Đề 23h2 · II.2: Giao diện di động "Tạo một yêu cầu nhận tiền"',
     nguon: 'Đề thi 23h2, câu II.2 · Bài 8 Giao diện người dùng',
     thi: ['23h2/II.2'],
-    buoc: 2,
+    buoc: 3,
     noiDung: (
-      <div className="ld-luoi">
-        <BaiMau>
-          <div className="ld-dt-wrap" aria-label="Bản phác màn hình di động Tạo yêu cầu nhận tiền">
+      <BaiMau>
+        <div className="ld-dt-wrap ld-upi">
+          <DienThoai>
+            <div className="ld-dt-dau">1. Yêu cầu nhận tiền</div>
+            <div className="ld-o-nhap">Tài khoản nhận<br />Vietcombank · **** 8842 ▼</div>
+            <div className="ld-o-nhap">Số tiền (VND)<br />250.000</div>
+            <div className="ld-o-nhap">Nội dung giao dịch<br />Chia tiền ăn trưa nhóm</div>
+            <span className="ld-nut-gia chinh">Tạo yêu cầu</span>
+          </DienThoai>
+          <Buoc n={2}>
             <DienThoai>
-              <div className="ld-dt-dau">
-                <span>← Yêu cầu nhận tiền</span>
-                <span>UPI</span>
-              </div>
-              <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
-                <div className="ld-o-nhap">
-                  <strong>Tài khoản nhận (*):</strong>
-                  <div>Vietcombank · **** 8842 [▼]</div>
-                </div>
-                <div className="ld-o-nhap">
-                  <strong>Số tiền yêu cầu (*):</strong>
-                  <div>250.000 VND</div>
-                </div>
-                <div className="ld-o-nhap">
-                  <strong>Nội dung giao dịch:</strong>
-                  <div>Chia tiền ăn trưa nhóm</div>
-                </div>
-                <div className="ld-hang-nut" style={{ justifyContent: 'space-between' }}>
-                  <span className="ld-nut-gia">Hủy bỏ</span>
-                  <span className="ld-nut-gia chinh">Tạo yêu cầu</span>
-                </div>
-                <div className="ld-dt-so-du" style={{ margin: 0, textAlign: 'center' }}>
-                  <strong>Bước 2 · Xác nhận &amp; Mã QR</strong>
-                  <div>Hiện lại TK, số tiền → Xác nhận → Hiện QR + Chia sẻ</div>
-                </div>
+              <div className="ld-dt-dau">2. Kiểm tra yêu cầu</div>
+              <strong>250.000 VND</strong>
+              <div>Tài khoản nhận<br />Vietcombank · **** 8842</div>
+              <div>Nội dung giao dịch<br />Chia tiền ăn trưa nhóm</div>
+              <div className="ld-hang-nut">
+                <span className="ld-nut-gia">Hủy bỏ</span>
+                <span className="ld-nut-gia chinh">Xác nhận</span>
               </div>
             </DienThoai>
-          </div>
-        </BaiMau>
-
-        <Buoc n={2}>
-          <div className="ld-cot">
-            <div className="ld-hop">
-              <h3>Các thành phần cần vẽ đủ trên giấy thi</h3>
-              <p>
-                <strong>Màn nhập:</strong> chọn tài khoản liên kết, ô nhập số tiền kèm đơn vị VND, ô nội dung và cặp nút <Thi>Tạo yêu cầu / Hủy bỏ</Thi>.
-              </p>
-              <p>
-                <strong>Màn xác nhận &amp; kết quả:</strong> hiện lại đủ thông tin trước khi sinh <Thi>mã QR</Thi>, kèm nút Lưu ảnh hoặc Chia sẻ QR.
-              </p>
-            </div>
-            <div className="ld-loi">
-              <strong>Hay mất điểm:</strong> Quên bước hiện lại thông tin để xác nhận/hủy bỏ hoặc quên vùng hiển thị mã QR.
-            </div>
-          </div>
-        </Buoc>
-      </div>
+          </Buoc>
+          <Buoc n={3}>
+            <DienThoai>
+              <div className="ld-dt-dau">3. Đã tạo yêu cầu</div>
+              <svg width="148" height="148" viewBox="-2 -2 25 25" role="img" aria-label="Mã QR minh họa" fill="currentColor">
+                {[[0, 0], [14, 0], [0, 14]].map(([x, y]) => (
+                  <path key={x + '-' + y} transform={'translate(' + x + ' ' + y + ')'} fillRule="evenodd" d="M0 0h7v7H0z M1 1h5v5H1z M2 2h3v3H2z" />
+                ))}
+                <path d="M8 0h2v3H8z M11 1h2v4h-2z M8 4h2v4H8z M11 6h2v3h-2z M0 8h4v2H0z M5 8h2v1H5z M2 11h5v2H2z M7 10h4v2H7z M12 10h4v4h-2v-2h-2z M14 8h4v1h-4z M17 10h4v2h-4z M19 8h2v1h-2z M8 13h4v3h-2v-1H8z M8 16h2v5H8z M11 18h2v3h-2z M13 15h4v2h-4z M15 18h2v2h-2z M18 13h3v3h-3z M18 17h2v2h1v2h-3z" />
+              </svg>
+              <strong>250.000 VND</strong>
+              <span className="ld-nut-gia chinh">Chia sẻ</span>
+            </DienThoai>
+          </Buoc>
+        </div>
+        <p>Người nhận có thể <Thi>hủy bỏ</Thi> để sửa thông tin. Hệ thống chỉ tạo <Thi>mã QR</Thi> sau khi người nhận <Thi>xác nhận</Thi>.</p>
+      </BaiMau>
     ),
   },
   {
@@ -309,13 +295,13 @@ export const de23h2Slides = [
                 <span key="e1">Lưu yêu cầu và <Thi>hiển thị mã QR hợp lệ</Thi> đúng 250.000đ.</span>,
               ],
               [
-                <span key="c2"><strong>TC02 · Số tiền bằng 0.</strong> Kiểm tra biên không hợp lệ.</span>,
-                'TK VCB ****8842; số tiền 0đ; nội dung trống.',
+                <span key="c2"><strong>TC02 · Dưới mức tối thiểu.</strong> Thử số tiền thiếu đúng 1đ.</span>,
+                'TK VCB ****8842, số tiền 999đ, nội dung “Ăn trưa”.',
                 <div className="ld-dong-buoc" key="s2">
-                  <p>1. Chọn TK, nhập số tiền = 0.</p>
+                  <p>1. Chọn TK, nhập 999đ và nội dung.</p>
                   <p>2. Nhấn Tạo yêu cầu.</p>
                 </div>,
-                <span key="e2">Chặn chuyển bước, báo <Thi>"Số tiền phải lớn hơn 0"</Thi>, không tạo QR.</span>,
+                <span key="e2">Báo <Thi>“Số tiền tối thiểu là 1.000đ”</Thi>, giữ màn nhập và không tạo QR.</span>,
               ],
             ]}
           />
@@ -326,7 +312,7 @@ export const de23h2Slides = [
   {
     id: 'de-23h2-test-case-tiep',
     ten: 'Đề 23h2 · II.3: Test case "Tạo một yêu cầu nhận tiền" (TC03–TC04)',
-    nguon: 'Đề thi 23h2, câu II.3 · Bài 9 Kiểm thử',
+    nguon: 'Đề thi 23h2, câu II.3 · Báo cáo kiểm thử SCB, mục 3',
     thi: ['23h2/II.3'],
     buoc: 2,
     noiDung: (
@@ -359,7 +345,7 @@ export const de23h2Slides = [
 
         <Buoc n={2}>
           <div className="ld-scb">
-            <strong>SCB cũng gặp chuyện này:</strong> Bộ test TC 4, 6, 7 của SCB tách rõ ca hợp lệ, ca biên giá trị không hợp lệ và ca hủy giữa chừng.
+            Trong SCB, TC4 kiểm tra tạo đơn, TC6 kiểm tra cọc hợp lệ và TC7 kiểm tra số dư vừa đủ hoặc thiếu 1đ. TC8 kiểm tra hủy đơn đã cọc.
           </div>
         </Buoc>
       </div>

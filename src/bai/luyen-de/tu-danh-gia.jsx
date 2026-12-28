@@ -4,92 +4,60 @@ export const tuDanhGiaSlides = [
   {
     id: 'tdg-vai-tro-dong-gop',
     ten: 'Tự đánh giá · Dạng 1: Vai trò, đóng góp cá nhân, sở thích và seminar',
-    nguon: 'Đề 24h1/III.a–b, 23h1/III.a, 25h1-tn/III.a–b · Phân tích SCB mục 1',
+    nguon: 'Đề 24h1 và 25h1-tn, trang 1 · Đề 23h1, trang 2 · Ví dụ SCB',
     thi: ['24h1/III.a', '24h1/III.b', '23h1/III.a', '25h1-tn/III.a', '25h1-tn/III.b'],
     buoc: 2,
     noiDung: (
       <div className="ld-luoi">
-        <div className="ld-cot">
-          <div className="ld-hop">
-            <h3>Khung trả lời (3 ý ngắn, rõ)</h3>
-            <ol className="ld-buoc-nghi">
-              <li>
-                <strong>Cả nhóm:</strong> ghi đủ tên từng thành viên và vai trò chính.
-              </li>
-              <li>
-                <strong>Đóng góp cá nhân:</strong> nêu 2–3 <Thi>thành phẩm cụ thể</Thi> (tài liệu, màn hình, API, kịch bản test...) kèm phần trăm đóng góp thật.
-              </li>
-              <li>
-                <strong>Sở thích / Seminar:</strong> chọn 1 vai trò hợp thế mạnh kèm lý do; nếu hỏi seminar thì nêu tên chủ đề và 3 ý chính.
-              </li>
-            </ol>
-          </div>
-          <div className="ld-loi">
-            <strong>Lưu ý:</strong> Viết bằng trải nghiệm thật của bạn, không chép nguyên ví dụ bên cạnh.
-          </div>
-        </div>
-
+        <BaiMau>
+          <h3>24h1 · Ai làm gì trong đồ án?</h3>
+          <p>Hậu làm PO, Scrum Master và kiểm thử. Tuân và Toàn viết backend, Bảo thiết kế cơ sở dữ liệu, Đăng làm giao diện.</p>
+          <p>Tôi viết <Thi>đặc tả đặt sân</Thi>, mô tả điều kiện trước, luồng đặt thành công và cách xử lý khi khung giờ đã có người giữ.</p>
+          <p>Tôi còn viết <Thi>ca kiểm thử đặt cọc</Thi>, ghi số dư ban đầu và số tiền còn lại khi cọc thành công.</p>
+          <p className="ld-dien">23h1 hỏi sở thích. Tôi thích vai trò [____] vì [____].</p>
+        </BaiMau>
         <Buoc n={2}>
-          <div className="ld-cot">
-            <div className="ld-hop">
-              <h3>Ví dụ gắn SCB &amp; chỗ tự điền</h3>
-              <p>
-                <strong>Phân công SCB (5 người):</strong> Hậu (PO, SM, Test), Tuân &amp; Toàn (Backend), Bảo (CSDL), Đăng (Frontend).
-              </p>
-              <p>
-                <strong>Thành phẩm mẫu:</strong> PO/SM/Test (Backlog, kịch bản test, Postman); Backend (kiến trúc, API, unit test); CSDL (ERD, SQL); Frontend (wireframe, React).
-              </p>
-              <p className="ld-dien">
-                <strong>Tự điền:</strong> Vai trò của tôi là [____], đóng góp [__%]. Thành phẩm chính: [____]. Tôi thích vai trò [____] vì [____].
-              </p>
-            </div>
-          </div>
+          <BaiMau>
+            <h3>25h1-tn · Nhóm trình bày seminar gì?</h3>
+            <p>Seminar của nhóm có chủ đề [tên]. Bạn [A] tìm tài liệu, [B] làm ví dụ, [C] trình bày.</p>
+            <p>Ví dụ, nếu nhóm nói về kiểm thử giá trị biên, tôi sẽ giải thích hai ý sau.</p>
+            <ol>
+              <li>Chúng tôi tìm <Thi>mốc đổi kết quả</Thi>. Ví phải đủ 78.000đ mới cọc được.</li>
+              <li>Chúng tôi thử ngay sát mốc. Ví có 77.999đ bị từ chối, còn 78.000đ thì vừa đủ. Cặp này giúp phát hiện lỗi dùng &gt; thay cho ≥.</li>
+            </ol>
+          </BaiMau>
         </Buoc>
       </div>
     ),
   },
   {
     id: 'tdg-kho-khan-lam-viec-nhom',
-    ten: 'Tự đánh giá · Dạng 2: Khó khăn, cách xử lý và cách làm việc nhóm',
-    nguon: 'Đề 25h1/III.a–b, 23h2/III, 22h3-a/III · Phân tích SCB mục 1',
+    ten: 'Nhóm chia việc và giải quyết khó khăn ra sao?',
+    nguon: 'Đề 25h1, 23h2 và 22h3-a, phần III, trang 1 · Tình huống minh họa theo SCB',
     thi: ['25h1/III.a', '25h1/III.b', '23h2/III', '22h3-a/III'],
     buoc: 2,
     noiDung: (
       <div className="ld-luoi">
         <div className="ld-cot">
           <div className="ld-hop">
-            <h3>Khung trả lời (tình huống → giải pháp → bài học)</h3>
-            <ol className="ld-buoc-nghi">
-              <li>
-                <strong>Khó khăn lớn nhất:</strong> chọn 1 khó khăn tổ chức (phân tải, lịch thi) và 1 bài toán kỹ thuật cốt lõi.
-              </li>
-              <li>
-                <strong>Nếu là trưởng nhóm:</strong> nêu cách <Thi>chia lại việc, dùng kiểm thử tự động và chốt thứ tự cắt giảm phạm vi</Thi> để giữ luồng chính.
-              </li>
-              <li>
-                <strong>Giao tiếp nhóm:</strong> nhịp họp sprint, công cụ quản lý task, quy tắc review code và 1 bài học rút ra.
-              </li>
-            </ol>
+            <h3>23h2 · Các bạn trong nhóm làm gì?</h3>
+            <p>Với mỗi thành viên khác, viết “Bạn [tên] phụ trách [việc cụ thể]”.</p>
+            <p>Tuân viết API đặt sân, Toàn xử lý cọc, Bảo thiết kế CSDL và Đăng làm giao diện. Nhóm giao việc qua Jira, họp qua Meet và duyệt mã trên GitHub.</p>
           </div>
-          <div className="ld-loi">
-            <strong>Tránh kể lỗi suông:</strong> Chuyển điểm yếu của đồ án thành "bài học rút ra" cho dự án sau thay vì chê nhóm.
+          <div className="ld-hop">
+            <h3>25h1 · Nếu là trưởng nhóm, bạn xử lý ra sao?</h3>
+            <p>Hai khách có thể đặt trùng sân. Tôi sẽ giao một bạn sửa bước giữ chỗ, một bạn chạy thử hai yêu cầu cùng lúc. Chỉ một khách được giữ sân.</p>
           </div>
         </div>
-
         <Buoc n={2}>
           <div className="ld-cot">
-            <div className="ld-hop">
-              <h3>Ví dụ theo SCB &amp; chỗ tự điền</h3>
-              <p>
-                <strong>Rủi ro dự kiến ở SCB:</strong> FE dồn 1 người, quản lý + test dồn 1 người, trễ lịch thi; kỹ thuật khó là chống đặt trùng và giữ ví nhất quán.
-              </p>
-              <p>
-                <strong>Cách xử lý:</strong> chia bớt subtask FE, tăng unit test + CI, lập lịch 70% quỹ giờ, cắt tính năng theo thứ tự 5 → 4. Họp Scrum 5 sprint qua Meet, quản lý trên Jira, GitHub (PR ≥1 review + CI xanh).
-              </p>
-              <p className="ld-dien">
-                <strong>Tự điền:</strong> Khó khăn nhóm tôi gặp là [____] (effort: [____]). Cách xử lý là [____], bài học là [____].
-              </p>
-            </div>
+            <p className="ld-ghi-chu">22h3-a yêu cầu hơn 100 từ. Hãy thay tên, nhiệm vụ và số giờ minh họa bằng thông tin thật.</p>
+            <BaiMau>
+              <div lang="en">
+                <p>We built a court booking app. I am [name], and I spent 12 hours testing refunds. [name] built the booking API in 16 hours. [name] spent 14 hours implementing deposits. [name] designed the database in 10 hours. [name] spent 15 hours building the calendar that shows which courts are available each day.</p>
+                <p>Our biggest challenge was <Thi>preventing double bookings</Thi>. Two customers could select the same court before either booking appeared on the calendar. We put the availability check and the reservation in <Thi>one database transaction</Thi> and locked the slot during the check. We then sent two requests at once. One customer got the court. The other had to choose another time.</p>
+              </div>
+            </BaiMau>
           </div>
         </Buoc>
       </div>
@@ -133,33 +101,21 @@ export const tuDanhGiaSlides = [
   {
     id: 'tdg-tieng-anh-150-tu',
     ten: 'Tự đánh giá · Dạng 3 (tiếp): Bài viết tiếng Anh 150 từ (3 điều học được)',
-    nguon: 'Đề 22h3-b/3 · Phân tích SCB mục 1',
+    nguon: 'Đề 22h3-b, câu 3, trang 1 · Ví dụ theo quy định hoàn cọc và giữ chỗ của SCB',
     thi: ['22h3-b/3'],
     buoc: 1,
     noiDung: (
       <div className="ld-cot">
         <p className="ld-ghi-chu">
-          Thay phần trong ngoặc vuông bằng tên dự án và tính năng thật của bạn để bài viết tự nhiên và vừa khoảng 130–160 từ.
+          Bài mẫu 150 từ dùng tình huống minh họa. Với mỗi điều học được, hãy kể bạn đã gặp chuyện gì, làm gì và kết quả thực tế ra sao.
         </p>
 
         <BaiMau>
-          <p>
-            During our <strong>[project name]</strong> project, I learned three practical lessons from Software Engineering.
-          </p>
-          <ol>
-            <li>
-              <strong>First</strong>
-              Writing clear <Thi>functional and measurable non-functional requirements</Thi> early prevents misunderstandings later.
-            </li>
-            <li>
-              <strong>Second</strong>
-              Careful <Thi>architecture and database design</Thi> protects data integrity, especially for concurrent actions such as [your feature, e.g., booking/payment].
-            </li>
-            <li>
-              <strong>Third</strong>
-              Working in <Thi>Scrum sprints with PR reviews, CI, and boundary testing</Thi> keeps code quality stable even under tight deadlines.
-            </li>
-          </ol>
+          <div lang="en">
+            <p>I learned to <Thi>make requirements measurable</Thi>. When we designed our sports court booking app, everyone agreed that search should be fast. We disagreed about what fast meant. We settled on three seconds for at least 95 percent of searches. That gave us a clear way to judge each performance test.</p>
+            <p>I also learned to <Thi>test boundaries</Thi>. A customer who cancels exactly 24 hours before a game gets 80 percent of the deposit back. I tried cancelling one minute later. The refund dropped to 50 percent, confirming that our code applied the right rule on each side of the cutoff.</p>
+            <p>Finally, I learned why we <Thi>review code together</Thi>. I had assumed that a failed payment would release the court immediately. A teammate pointed out that the customer still had time to add money. We corrected the expected result in our test and checked that the booking remained open until the deadline.</p>
+          </div>
         </BaiMau>
       </div>
     ),

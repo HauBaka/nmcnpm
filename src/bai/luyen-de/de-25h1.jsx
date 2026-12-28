@@ -42,7 +42,7 @@ export const de25h1Slides = [
   },
   {
     id: 'de-25h1-use-case',
-    ten: 'Đề 25h1 & 25h1-tn · II.2a: Sơ đồ Use Case gom gọn theo 2 vai trò',
+    ten: 'Đề 25h1 & 25h1-tn · II.2a: Chủ sổ và người được mời có những quyền nào?',
     nguon: 'Đề thi 25h1 & 25h1-tn, câu II.2a · Bài 5 Mô hình hoá',
     thi: ['25h1/II.2a', '25h1-tn/II.2a'],
     buoc: 2,
@@ -52,27 +52,26 @@ export const de25h1Slides = [
           ten="Sơ đồ Use Case gợi ý cho ứng dụng Sổ tay LLM"
           w={1040}
           h={464}
-          vung={[{ x: 184, y: 12, w: 620, h: 440, ten: 'Ứng dụng Sổ tay điện tử LLM' }]}
+          vung={[{ x: 196, y: 8, w: 600, h: 448, ten: 'Sổ tay điện tử' }]}
           nut={{
-            tv: { x: 16, y: 64, w: 128, h: 120, loai: 'nguoi', ten: 'Thành viên' },
-            cn: { x: 16, y: 288, w: 128, h: 120, loai: 'nguoi', ten: 'Chủ sổ tay' },
-            nguon: { x: 212, y: 44, w: 304, h: 68, loai: 'usecase', ten: 'Bổ sung nguồn tri thức' },
-            moi: { x: 212, y: 128, w: 304, h: 68, loai: 'usecase', ten: 'Xác nhận mời /\nRời sổ tay' },
-            chat: { x: 212, y: 212, w: 304, h: 68, loai: 'usecase', ten: 'Hỏi đáp & lưu phản hồi', b: 2 },
-            tao: { x: 212, y: 296, w: 304, h: 68, loai: 'usecase', ten: 'Tạo sổ tay điện tử', b: 2 },
-            qt: { x: 212, y: 376, w: 304, h: 68, loai: 'usecase', ten: 'Mời bạn, quản lí\n& thống kê', b: 2 },
-            mxh: { x: 840, y: 152, w: 184, h: 80, loai: 'ngoai', ten: 'Mạng xã hội', b: 2 },
-            llm: { x: 840, y: 280, w: 184, h: 80, loai: 'ngoai', ten: 'Google LLM', b: 2 },
+            nd: { x: 4, y: 4, w: 152, h: 100, loai: 'nguoi', ten: 'Người dùng' },
+            tv: { x: 4, y: 128, w: 152, h: 124, loai: 'nguoi', ten: 'Người được\nmời' },
+            cn: { x: 4, y: 320, w: 152, h: 116, loai: 'nguoi', ten: 'Chủ sổ' },
+            tao: { x: 236, y: 36, w: 512, h: 64, loai: 'usecase', ten: 'Đăng ký, đăng nhập và tạo sổ' },
+            moi: { x: 236, y: 108, w: 512, h: 64, loai: 'usecase', ten: 'Xác nhận lời mời, rời sổ' },
+            chung: { x: 236, y: 180, w: 512, h: 132, loai: 'usecase', ten: 'Thêm nguồn, hỏi đáp\nĐánh giá và lưu phản hồi\nXóa hoặc chia sẻ phản hồi đã lưu', b: 2 },
+            qt: { x: 236, y: 332, w: 512, h: 96, loai: 'usecase', ten: 'Mời bạn, loại thành viên,\nxóa nguồn và xem thống kê', b: 2 },
+            llm: { x: 832, y: 88, w: 192, h: 80, loai: 'ngoai', ten: 'Google LLM', b: 2 },
+            mxh: { x: 832, y: 256, w: 192, h: 80, loai: 'ngoai', ten: 'Mạng xã hội', b: 2 },
           }}
           noi={[
-            { tu: 'cn', den: 'tv', kieu: 'keThua', tuCanh: 'tren', denCanh: 'duoi' },
-            { tu: 'tv', den: 'nguon', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
+            { tu: 'nd', den: 'tao', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
             { tu: 'tv', den: 'moi', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
-            { tu: 'tv', den: 'chat', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'cn', den: 'tao', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            { tu: 'tv', den: 'chung', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            { tu: 'cn', den: 'chung', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
             { tu: 'cn', den: 'qt', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'chat', den: 'mxh', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'chat', den: 'llm', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            { tu: 'chung', den: 'mxh', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
+            { tu: 'chung', den: 'llm', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
             { tu: 'tao', den: 'llm', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
           ]}
         />
@@ -88,12 +87,12 @@ export const de25h1Slides = [
     noiDung: (
       <div className="ld-cot">
         <div className="ld-hop">
-          <h3>Cách gom nhóm cho gọn sơ đồ</h3>
+          <h3>Người tạo sổ trở thành chủ sổ</h3>
           <p>
-            <Thi>Chủ sổ tay</Thi> làm được mọi việc của <Thi>Thành viên</Thi> (dùng mũi tên kế thừa), cộng thêm quyền tạo sổ tay, mời bạn và quản lí.
+            <Thi>Người được mời</Thi> có 3 ngày để xác nhận. Khi đã là thành viên, họ có thể rời sổ bất cứ lúc nào. Chủ sổ không cần nhận lời mời vào sổ của mình.
           </p>
           <p>
-            Hai dịch vụ ngoài <Thi>Google LLM</Thi> và <Thi>Mạng xã hội</Thi> đặt bên phải để đường nối không cắt ngang khung.
+            Nối cả hai vai trò với <Thi>các quyền chung</Thi>. Google LLM tóm tắt nguồn và hỗ trợ hỏi đáp. Người dùng có thể chia sẻ phản hồi đã lưu qua mạng xã hội.
           </p>
         </div>
 
@@ -126,7 +125,7 @@ export const de25h1Slides = [
           <SoSanh
             cot={['Mục đặc tả', 'Nội dung viết vào bài thi']}
             hang={[
-              ['Tên UC & Tác nhân', 'Tạo sổ tay điện tử · Tác nhân chính: Chủ sổ tay · Tác nhân phụ: Google LLM.'],
+              ['Tên UC & Tác nhân', 'Tạo sổ tay điện tử · Tác nhân chính: Người dùng tạo sổ · Tác nhân phụ: Google LLM.'],
               ['Điều kiện trước', 'Người dùng đã đăng ký tài khoản và đăng nhập vào ứng dụng Web.'],
               [
                 'Luồng chính',

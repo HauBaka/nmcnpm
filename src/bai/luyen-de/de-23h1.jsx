@@ -48,7 +48,7 @@ export const de23h1Slides = [
           <li>Đăng ký, đăng nhập tài khoản để quản lý lịch họp cá nhân.</li>
           <li><Thi>Tạo, lên lịch phòng họp mới</Thi> kèm mã phòng, mật khẩu và phòng chờ.</li>
           <li><Thi>Tham gia cuộc họp</Thi> bằng đường dẫn hoặc mã phòng.</li>
-          <li>Bật/tắt micro, camera và <Thi>chia sẻ màn hình</Thi> trong lúc họp.</li>
+          <li>Là người tham gia, tôi muốn bật/tắt micro, camera và <Thi>giơ tay xin phát biểu</Thi>.</li>
           <li>Nhắn tin trò chuyện (chat) và gửi tệp đính kèm trong phòng họp.</li>
           <li>Người tổ chức duyệt người vào, tắt micro hoặc mời người vi phạm ra khỏi phòng.</li>
           <li>Ghi hình cuộc họp (có thông báo cho mọi người) và lưu để xem lại.</li>

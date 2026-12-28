@@ -40,14 +40,14 @@ export const de22h3aSlides = [
   },
   {
     id: 'de-22h3a-use-case',
-    ten: 'Đề 22h3-a · II.1: Use Case Diagram with Crypto Wallet secondary actor',
+    ten: 'Đề 22h3-a · II.1: Khi nào cần kết nối ví?',
     nguon: 'Đề thi 22h3-a, câu II.1 (2 điểm) · Bài 5 Mô hình hoá',
     thi: ['22h3-a/II.1'],
     buoc: 2,
     noiDung: (
       <div className="ld-cot">
         <p className="ld-ghi-chu">
-          User kế thừa Guest; mọi giao dịch Buy/Sell/Swap đều «include» Connect wallet và nối sang hệ thống ngoài Crypto Wallet.
+          Swap Tokens «include» Check wallet connection. Nếu ví chưa kết nối, người dùng chọn Connect wallet rồi mới tiếp tục.
         </p>
 
         <BaiMau>
@@ -60,13 +60,13 @@ export const de22h3aSlides = [
               kh: { x: 16, y: 20, w: 120, h: 112, loai: 'nguoi', ten: 'Guest' },
               nd: { x: 16, y: 180, w: 120, h: 112, loai: 'nguoi', ten: 'User' },
               ad: { x: 16, y: 340, w: 120, h: 112, loai: 'nguoi', ten: 'Admin' },
-              tt: { x: 204, y: 36, w: 268, h: 64, loai: 'usecase', ten: 'View market &\nsearch token' },
+              tt: { x: 204, y: 44, w: 268, h: 64, loai: 'usecase', ten: 'View market &\nsearch token' },
               dn: { x: 204, y: 112, w: 268, h: 60, loai: 'usecase', ten: 'Log in / Register' },
-              gd: { x: 204, y: 192, w: 268, h: 68, loai: 'usecase', ten: 'Buy, Sell &\nSwap token', b: 2 },
+              gd: { x: 204, y: 192, w: 268, h: 68, loai: 'usecase', ten: 'Buy, Sell &\nSwap Tokens', b: 2 },
               tk: { x: 204, y: 276, w: 268, h: 64, loai: 'usecase', ten: 'View analytics\n& statistics', b: 2 },
-              kyc: { x: 204, y: 360, w: 268, h: 68, loai: 'usecase', ten: 'Verify KYC &\nmanage users', b: 2 },
-              vi: { x: 596, y: 194, w: 192, h: 64, loai: 'usecase', ten: 'Connect wallet', b: 2 },
-              mm: { x: 844, y: 186, w: 180, h: 80, loai: 'ngoai', ten: 'Crypto Wallet', phu: 'MetaMask / WC', b: 2 },
+              kyc: { x: 204, y: 344, w: 576, h: 96, loai: 'usecase', ten: 'Verify KYC and manage users\nView user and token ownership statistics', b: 2 },
+              vi: { x: 592, y: 188, w: 204, h: 76, loai: 'usecase', ten: 'Check wallet\nconnection', b: 2 },
+              mm: { x: 844, y: 184, w: 180, h: 80, loai: 'ngoai', ten: 'Crypto Wallet', phu: 'MetaMask / WC', b: 2 },
             }}
             noi={[
               { tu: 'nd', den: 'kh', kieu: 'keThua', tuCanh: 'tren', denCanh: 'duoi' },
@@ -92,7 +92,7 @@ export const de22h3aSlides = [
     noiDung: (
       <div className="ld-luoi">
         <div className="ld-loi">
-          <strong>Hay mất điểm:</strong> Quên tác nhân phụ Crypto Wallet (MetaMask/WalletConnect) ở bên phải, hoặc vẽ ngược mũi tên nét đứt «include» từ Connect wallet về Buy, Sell &amp; Swap token.
+          Mũi tên <Thi>«include»</Thi> đi từ Buy, Sell &amp; Swap Tokens đến Check wallet connection. Nối bước kiểm tra với Crypto Wallet ở ngoài hệ thống.
         </div>
         <div className="ld-scb">
           <strong>SCB cũng gặp chuyện này:</strong> Sơ đồ SCB đặt các dịch vụ ngoài (Brevo, OpenStreetMap) sang bên phải để rõ ranh giới hệ thống.
@@ -116,15 +116,15 @@ export const de22h3aSlides = [
           <SoSanh
             cot={['Field', 'Specification']}
             hang={[
-              ['Use Case & Actors', 'Swap Two Token Types (Atomic Swap) · Primary: User · Secondary: Crypto Wallet (MetaMask/WalletConnect).'],
-              ['Preconditions', 'User is logged into CTS and has connected a valid crypto wallet.'],
+              ['Use Case & Actors', 'Swap Tokens (atomic) · Primary actor: User · Secondary actor: Crypto Wallet.'],
+              ['Preconditions', 'The user is logged into CTS.'],
               [
                 'Main Flow',
                 <div className="ld-dong-buoc" key="main">
-                  <p>1. User clicks "Swap", selects the From token, enters the amount, and selects the To token.</p>
+                  <p>1. CTS checks the wallet connection. The user selects both tokens and enters the amount.</p>
                   <p>2. System verifies <Thi>wallet balance ≥ swap amount + estimated fee</Thi>.</p>
-                  <p>3. System displays estimated To amount, <Thi>Minimum received, Price impact, and LP Fee (0.30%)</Thi>.</p>
-                  <p>4. User reviews the quote and clicks "Swap".</p>
+                  <p>3. CTS shows the estimated output, <Thi>Minimum received, Price impact and LP Fee (0.30%)</Thi>.</p>
+                  <p>4. The user reviews the quote and taps Swap.</p>
                   <p>5. System redirects to the connected wallet for transaction signing.</p>
                   <p>6. Once confirmed, system notifies the user and shows updated From and To balances.</p>
                 </div>,
@@ -150,15 +150,16 @@ export const de22h3aSlides = [
               [
                 'Alternative / Exception Flows',
                 <div className="ld-dong-buoc" key="alt">
-                  <p>1a. Wallet not connected: prompt user to run "Connect wallet" first.</p>
+                  <p>1a. If no wallet is connected, CTS prompts the user to select Connect wallet before continuing.</p>
                   <p>2a. Insufficient balance: disable "Swap" button and show insufficient balance error.</p>
                   <p>5a. User rejects signature in wallet: cancel swap; balances remain unchanged.</p>
-                  <p>6a. Price drops below Minimum received or network fails: <Thi>atomic rollback</Thi>; From token is not deducted.</p>
+                  <p>6a. If the output falls below Minimum received, the swap <Thi>reverts</Thi>. Neither token changes hands.</p>
+                  <p>6b. If the connection is lost, show <Thi>Pending</Thi> and check the transaction status before retrying.</p>
                 </div>,
               ],
               [
                 'Postconditions',
-                'From token decreases and To token increases atomically; swap record is saved in history.',
+                'On success, From token decreases and To token increases atomically; swap record is saved in history.',
               ],
             ]}
           />

@@ -55,12 +55,12 @@ export const de26h1Slides = [
           vung={[{ x: 184, y: 12, w: 628, h: 440, ten: 'Phần mềm chấm điểm hành vi' }]}
           nut={{
             tv: { x: 16, y: 76, w: 128, h: 120, loai: 'nguoi', ten: 'Thành viên' },
-            bp: { x: 16, y: 312, w: 128, h: 124, loai: 'nguoi', ten: 'Bộ phận xử lí' },
+            bp: { x: 844, y: 232, w: 180, h: 124, loai: 'nguoi', ten: 'Bộ phận xử lí' },
             dk: { x: 212, y: 48, w: 268, h: 68, loai: 'usecase', ten: 'Đăng ký & xác thực' },
             xem: { x: 212, y: 132, w: 268, h: 68, loai: 'usecase', ten: 'Xem điểm & hạng A-D' },
             tc: { x: 212, y: 216, w: 268, h: 72, loai: 'usecase', ten: 'Bổ sung hành vi\ntích cực', b: 2 },
             kn: { x: 212, y: 304, w: 268, h: 68, loai: 'usecase', ten: 'Gửi khiếu nại', b: 2 },
-            xl: { x: 512, y: 344, w: 276, h: 80, loai: 'usecase', ten: 'Duyệt minh chứng &\nxử lí khiếu nại', b: 2 },
+            xl: { x: 512, y: 344, w: 276, h: 80, loai: 'usecase', ten: 'Xử lí khiếu nại', b: 2 },
             vp: { x: 512, y: 84, w: 276, h: 80, loai: 'usecase', ten: 'Ghi nhận vi phạm\n& trừ điểm', b: 2 },
             gs: { x: 844, y: 80, w: 180, h: 88, loai: 'ngoai', ten: 'Hệ thống giám sát\nvi phạm', b: 2 },
           }}
@@ -69,7 +69,8 @@ export const de26h1Slides = [
             { tu: 'tv', den: 'xem', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai' },
             { tu: 'tv', den: 'tc', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
             { tu: 'tv', den: 'kn', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', b: 2 },
-            { tu: 'bp', den: 'xl', kieu: 'lienKet', tuCanh: 'phai', denCanh: 'trai', qua: [[164, 396], [496, 396]], b: 2 },
+            { tu: 'bp', den: 'tc', kieu: 'lienKet', tuCanh: 'trai', denCanh: 'phai', b: 2 },
+            { tu: 'bp', den: 'xl', kieu: 'lienKet', tuCanh: 'trai', denCanh: 'phai', b: 2 },
             { tu: 'gs', den: 'vp', kieu: 'lienKet', tuCanh: 'trai', denCanh: 'phai', b: 2 },
           ]}
         />
@@ -87,10 +88,10 @@ export const de26h1Slides = [
         <div className="ld-hop">
           <h3>Cách lọc tác nhân và chức năng từ đề</h3>
           <p>
-            Lọc danh từ làm tác nhân: <Thi>Thành viên</Thi> và <Thi>Bộ phận xử lí</Thi> đứng bên trái; <Thi>Hệ thống giám sát vi phạm</Thi> là hệ thống ngoài đứng bên phải.
+            <Thi>Thành viên</Thi> gửi minh chứng. Giả sử <Thi>Bộ phận xử lí</Thi> duyệt minh chứng, ta nối cả hai tác nhân với chức năng Bổ sung hành vi tích cực.
           </p>
           <p>
-            Lọc động từ làm 6 use case đặt trong khung biên, nối thẳng mỗi tác nhân với việc của mình bằng nét liền không mũi tên.
+            Bộ phận này còn xử lí khiếu nại. Hệ thống giám sát cung cấp dữ liệu để ghi nhận vi phạm và trừ điểm.
           </p>
         </div>
 
@@ -131,7 +132,7 @@ export const de26h1Slides = [
                   <p>1. Thành viên mở mục "Hành vi tích cực" và chọn "Thêm mới".</p>
                   <p>2. Thành viên nhập loại hành vi, ngày thực hiện, mô tả và tải tệp minh chứng.</p>
                   <p>3. Hệ thống kiểm tra đủ trường và định dạng tệp, rồi lưu hồ sơ ở trạng thái "Chờ duyệt".</p>
-                  <p>4. Bộ phận xử lí kiểm tra minh chứng và nhấn "Duyệt".</p>
+                  <p>4. Theo giả định, bộ phận xử lí kiểm tra minh chứng và nhấn "Duyệt".</p>
                   <p>5. Hệ thống <Thi>cộng điểm, cập nhật hạng A–D</Thi> nếu đổi mốc và gửi thông báo.</p>
                 </div>,
               ],

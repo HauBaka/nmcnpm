@@ -258,7 +258,7 @@ export const de22h3bSlides = [
 
         <Buoc n={2}>
           <div className="ld-scb">
-            <strong>Đối chiếu SCB:</strong> Khớp trực tiếp với 3 nhóm kịch bản của SCB (TR 2.2, TS 3): DAT (đặt hợp lệ &amp; biên), TRUNG (chống đặt trùng đồng thời) và COC (lỗi thanh toán không giữ chỗ).
+            Ở SCB, nếu ví thiếu tiền cọc, đơn vẫn ở trạng thái Chờ đặt cọc đến hết hạn giữ chỗ. Số dư ví không đổi.
           </div>
         </Buoc>
       </div>
