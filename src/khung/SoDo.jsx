@@ -88,7 +88,7 @@ function DauNoi({id}) {
 function BoiSo({so,p,q}) {
   if (!so) return null
   const dx=Math.sign(q[0]-p[0]),dy=Math.sign(q[1]-p[1])
-  return <text x={p[0]+(dx?dx*27:24)} y={p[1]+(dy?dy*26:-8)} textAnchor="middle">{so}</text>
+  return <text x={p[0]+(dx?dx*20:24)} y={p[1]+(dy?dy*26:-10)} textAnchor="middle">{so}</text>
 }
 
 function Duong({e,t,id}) {
@@ -98,6 +98,8 @@ function Duong({e,t,id}) {
   const net = e.net===true||e.net==='dut'||k==='phuThuoc'?'7 5':undefined
   const dong = tach(e.nhan,rong?Math.min(184,Math.max(50,rong-16)):164,16)
   const w = Math.max(0,...dong.map(s=>s.length))*10+10
+  const cao = dong.length*22
+  const nhanY = rong>0 ? (y-cao-6>=0 ? y-cao-6 : y+6) : y-dong.length*11
   return <g>
     <path d={d} stroke={e.chay?'var(--xanh)':'var(--ink-2)'} strokeWidth="2" fill="none" strokeDasharray={net||1}
       pathLength={net?undefined:1} className={net?'nut':'duong'}
@@ -106,8 +108,8 @@ function Duong({e,t,id}) {
     {e.chay && <circle r="5" fill="var(--xanh)" className="cham-chay">
       <animateMotion dur="2.4s" repeatCount="indefinite" path={d}/>
     </circle>}
-    {!!dong.length && <g transform={`translate(${x} ${y-dong.length*11})`}>
-      <rect x={-w/2} width={w} height={dong.length*22} fill="var(--giay)"/>
+    {!!dong.length && <g transform={`translate(${x} ${nhanY})`}>
+      <rect x={-w/2} width={w} height={cao} fill="var(--giay)"/>
       {dong.map((s,i)=><text key={i} textAnchor="middle" y={17+i*22}>{s}</text>)}
     </g>}
     <BoiSo so={e.soTu} p={ds[0]} q={ds[1]}/><BoiSo so={e.soDen} p={ds.at(-1)} q={ds.at(-2)}/>
