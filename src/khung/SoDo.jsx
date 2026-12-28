@@ -3,10 +3,9 @@ import { useId, useMemo } from 'react'
 import { useBuoc } from './index'
 import { dinhTuyen, kiemTra } from './duong'
 
-const mau = {
+const mauC4 = {
   'c4-nguoi':'#08427b', 'c4-hethong':'#1168bd', 'c4-container':'#438dd5',
   'c4-component':'#85bbf0', 'c4-ngoai':'#8a8a8a',
-  nhan:'var(--xanh)', ngoai:'var(--nhat)',
 }
 
 function tach(chu,rong,co=18) {
@@ -25,8 +24,8 @@ function tach(chu,rong,co=18) {
 export function LopUML({w,h,ten,thuocTinh=[],phuongThuc=[]}) {
   const y = 52+thuocTinh.length*24
   return <>
-    <rect width={w} height={h} fill="var(--giay)" stroke="currentColor" strokeWidth="2"/>
-    <path d={'M0 40H'+w+' M0 '+y+'H'+w} stroke="currentColor"/>
+    <rect width={w} height={h} fill="var(--card)" stroke="var(--net)" strokeWidth="1.6"/>
+    <path d={'M0 40H'+w+' M0 '+y+'H'+w} stroke="var(--net)"/>
     <text x={w/2} y="26" textAnchor="middle" fontWeight="700">{ten}</text>
     {[thuocTinh,phuongThuc].map((phan,i)=>phan.map((s,j)=>
       <text key={i+'-'+j} x="12" y={(i?y:40)+23+j*24}>{s}</text>))}
@@ -34,11 +33,16 @@ export function LopUML({w,h,ten,thuocTinh=[],phuongThuc=[]}) {
 }
 
 function Hinh({loai,w,h}) {
-  const chung = {fill:mau[loai]||'var(--giay)', stroke:loai==='ngoai'?'var(--mo)':loai==='c4-nguoi'?'#438dd5':mau[loai]||'var(--xanh)', strokeWidth:2}
+  const c4=mauC4[loai]
+  const chung = {
+    fill:c4?'var(--nen-c4)':loai==='nhan'?'var(--nen-nut)':'var(--card)',
+    stroke:c4?'var(--vien-c4)':loai==='nhan'?'var(--xanh)':'var(--net)',
+    strokeWidth:loai==='nhan'?2.5:1.7,
+  }
   const x=w/2,y=h/2
   switch(loai) {
     case 'kho': return <path {...chung} d={`M0 12a${x} 12 0 0 1 ${w} 0V${h-12}a${x} 12 0 0 1 -${w} 0Z M0 12a${x} 12 0 0 0 ${w} 0`}/>
-    case 'nguoi': return <g fill="none" stroke="currentColor" strokeWidth="3">
+    case 'nguoi': return <g fill="none" stroke="var(--ink-2)" strokeWidth="3">
       <circle cx={x} cy="12" r="10"/><path d={`M${x} 22v25l-16 18m16-18 16 18M${x-22} 32h44`}/>
     </g>
     case 'c4-nguoi': return <path {...chung} d={`M${x-13} 36a19 19 0 1 1 26 0H${w-16}q16 0 16 16V${h}H0V52Q0 36 16 36Z`}/>
@@ -58,9 +62,8 @@ function Nut({n}) {
   const chinh = tach(ten,rong,19), moTa = tach(phu,rong,16)
   const le = ({nguoi:68,'c4-nguoi':36,kho:14})[loai]||0
   const dau = (h+le-(chinh.length+moTa.length)*24)/2+18
-  const chu = ['c4-nguoi','c4-hethong'].includes(loai)?'white':
-    loai.startsWith('c4-')?'#020e17':loai==='nhan'?'var(--giay)':'currentColor'
-  return <g data-nut={loai} transform={`translate(${x} ${y})`} className="nut">
+  const chu = loai==='nhan'?'var(--xanh)':'currentColor'
+  return <g data-nut={loai} style={mauC4[loai]?{'--mau-c4':mauC4[loai]}:undefined} transform={`translate(${x} ${y})`} className="nut">
     {loai==='lop'?<LopUML {...n}/>:<>
       <Hinh loai={loai} w={w} h={h}/>
       {[...chinh,...moTa].map((s,i)=><text key={i} x={w/2} y={dau+i*24} textAnchor="middle" fill={chu}
@@ -71,7 +74,8 @@ function Nut({n}) {
 
 function DauNoi({id}) {
   const kieu = {
-    mui:<path d="M1 1L13 7 1 13Z" fill="currentColor"/>,
+    mui:<path d="M1 1L13 7 1 13Z" fill="var(--ink-2)"/>,
+    flux:<path d="M1 1L13 7 1 13Z" fill="var(--xanh)"/>,
     keThua:<path d="M1 1L13 7 1 13Z" stroke="currentColor" fill="var(--giay)"/>,
     hopThanh:<path d="M0 7L7 2 14 7 7 12Z" fill="currentColor"/>,
     ketTap:<path d="M1 7L7 2 13 7 7 12Z" stroke="currentColor" fill="var(--giay)"/>,
@@ -89,13 +93,13 @@ function BoiSo({so,p,q}) {
 
 function Duong({e,t,id}) {
   const {d,ds,x,y,rong} = t
-  const k = (e.kieu||'mui').replace(/-(.)/g,(_,c)=>c.toUpperCase())
+  const k = (e.kieu||(e.chay?'flux':'mui')).replace(/-(.)/g,(_,c)=>c.toUpperCase())
   const dau = ['hopThanh','ketTap'].includes(k)
   const net = e.net===true||e.net==='dut'||k==='phuThuoc'?'7 5':undefined
   const dong = tach(e.nhan,rong?Math.min(184,Math.max(50,rong-16)):164,16)
   const w = Math.max(0,...dong.map(s=>s.length))*10+10
   return <g>
-    <path d={d} stroke="currentColor" strokeWidth="2" fill="none" strokeDasharray={net||1}
+    <path d={d} stroke={e.chay?'var(--xanh)':'var(--ink-2)'} strokeWidth="2" fill="none" strokeDasharray={net||1}
       pathLength={net?undefined:1} className={net?'nut':'duong'}
       markerStart={dau?'url(#'+id+k+')':undefined}
       markerEnd={dau||k==='lienKet'?undefined:'url(#'+id+k+')'}/>
@@ -119,7 +123,7 @@ export function SoDo({nut,noi=[],vung=[],w=960,h=400,ten='Sơ đồ'}) {
   },[nut,noi,w,h])
   const hien = n => (n.b||1)<=b
   return <div className="so-do" tabIndex={0} role="region" aria-label={ten}>
-    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} fill="currentColor" fontSize="16" role="img" aria-label={ten}>
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{'--rong-lon': Math.round(w*1.18)+'px'}} fill="currentColor" fontSize="16" role="img" aria-label={ten}>
       <DauNoi id={id}/>
       {vung.filter(hien).map(({x,y,w,h,ten},i)=><g key={i}>
         <rect x={x} y={y} width={w} height={h} fill="none" stroke="currentColor" strokeDasharray="6 5"/>

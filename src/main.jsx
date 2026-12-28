@@ -1,9 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource/be-vietnam-pro/400.css'
-import '@fontsource/be-vietnam-pro/600.css'
-import '@fontsource/be-vietnam-pro/700.css'
 import './so-tay.css'
 import { BuocHienTai } from './khung'
 import { DE_THI } from './du-lieu/de-thi'
@@ -25,7 +21,7 @@ function BieuTuong({id}) {
 }
 
 function Nut({ten,id,onClick}) {
-  return <button title={ten} aria-label={ten} onClick={onClick}><BieuTuong id={id}/></button>
+  return <button type="button" className="icon" title={ten} aria-label={ten} onClick={onClick}><BieuTuong id={id}/></button>
 }
 
 function Dau({children}) {
@@ -45,7 +41,15 @@ function Dau({children}) {
 
 function Hop({ten,dong,children}) {
   const ref=useRef()
-  useEffect(()=>{ref.current.showModal()},[])
+  useEffect(()=>{
+    const dialog=ref.current
+    const opener=document.activeElement
+    dialog.showModal()
+    return ()=>{
+      dialog.close()
+      if (opener?.isConnected) opener.focus({preventScroll:true})
+    }
+  },[])
   return <dialog ref={ref} aria-label={ten} onCancel={dong} onClick={e=>{if(e.target===ref.current)dong()}}>
     <div><div className="hang-dau"><h2>{ten}</h2><Nut id="dong" ten="Đóng" onClick={dong}/></div>
       {children}</div>
@@ -57,8 +61,15 @@ function DanhSach({ds}) {
   return <>
     {!!links.size && <nav>{[...links.values()].map(l=><a key={l.href} href={l.href}>Bài {l.bai.so} · {l.ten}</a>)}</nav>}
     {!links.size && <p>Chưa có slide cho chủ đề này.</p>}
-    {ds.map(c=><p key={c.ma}><a href={'#/de-thi/'+c.de.ma}>{c.ma}</a> · {c.noiDung}</p>)}
+    {ds.map(c=><p key={c.ma}><a className="ma-de" href={'#/de-thi/'+c.de.ma}>{c.ma}</a> · {c.noiDung}</p>)}
   </>
+}
+
+function Nhom({ten,phu,children}) {
+  return <section>
+    <div className="hang-dau"><h2>{ten}</h2><span>{phu}</span></div>
+    <div className="plate">{children}</div>
+  </section>
 }
 
 function TrangChu() {
@@ -84,23 +95,21 @@ function TrangChu() {
         </svg>
       </section>
       <div className="hai-cot">
-        <section>
-          <div className="hang-dau"><h2>Mục lục 11 bài</h2><span>Số đề</span></div>
+        <Nhom ten="Mục lục 11 bài" phu="Số đề">
           <ol>{mucLuc.map(({ten,so:n,bai,soDe})=>{
             const muc=<><span>{so(n)}</span><b>{ten}</b>
               {bai?<BieuTuong id="phai"/>:<small>đang soạn</small>}<span>{soDe} đề</span></>
             return <li key={n}>{bai?<a className="bai" href={link(bai)} title={bai.tomTat}>{muc}</a>:<div className="bai mo">{muc}</div>}</li>
           })}</ol>
-        </section>
-        <section>
-          <div className="hang-dau"><h2>Chủ đề từng thi</h2><span>Trong {DE_THI.length} đề</span></div>
+        </Nhom>
+        <Nhom ten="Chủ đề từng thi" phu={'Trong '+DE_THI.length+' đề'}>
           {chuDe.map(c=><button key={c.id} className="tan-suat" onClick={()=>dat(c)}>
             <span>{c.ten}</span><span><i style={{width:c.soDe/DE_THI.length*100+'%'}}/></span><b>{c.soDe}</b>
           </button>)}
-        </section>
+        </Nhom>
       </div>
       <section id="danh-sach-de" tabIndex={-1}><h2>Đề thi các năm</h2>
-        {DE_THI.map(d=><a key={d.ma} href={'#/de-thi/'+d.ma}>{d.ma} · {d.ten}</a>)}
+        {DE_THI.map(d=><a key={d.ma} className="ma-de" href={'#/de-thi/'+d.ma} title={d.ten} aria-label={d.ma+' · '+d.ten}>{d.ma}</a>)}
       </section>
     </main>
     {chon && <Hop ten={chon.ten} dong={()=>dat(null)}><DanhSach ds={chon.ds}/></Hop>}
@@ -111,7 +120,7 @@ function DeThi({de}) {
   return <>
     <Dau><a className="den-de" href="#/">Mục lục</a></Dau>
     <main className="de-thi">
-      <h1>{de.ten}</h1>
+      <h1>{de.ten} <span className="ma-de">{de.ma}</span></h1>
       {de.ghiChu && <p><em>{de.ghiChu}</em></p>}
       {de.tinhHuong && <section className="vi-du"><h2>{de.tinhHuong.ten}</h2>
         {de.tinhHuong.moTa.map((s,i)=><p key={i}>{s}</p>)}</section>}

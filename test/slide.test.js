@@ -51,7 +51,15 @@ test('Bài giảng', async t => {
   await t.test('Bảy câu có bài mẫu',()=>{
     const ds=baiHoc.find(b=>b.id==='quy-trinh').slides
     for (const ma of ['23h2/I.1a','23h2/I.1b','24h1/I.1a','23h1/I.2b','22h3-b/1b','25h1-tn/I.1a','25h1-tn/I.1b']) {
-      assert.ok(ds.some(s=>s.ten.startsWith('Viết vào bài thi thế này') && s.thi.includes(ma)),ma)
+      const mau=ds.filter(s=>s.thi?.includes(ma) && thu(s.noiDung,s.buoc??1).includes('class="bai-mau"'))
+      assert.ok(mau.length,ma)
+      for (const s of mau) {
+        assert.match(s.ten,/\?$/,ma)
+        const html=thu(s.noiDung,s.buoc??1)
+        assert.match(html,/Viết vào bài thi/,ma)
+        assert.match(html,/<ol>.*<li>/s,ma)
+        assert.match(html,/<mark>/,ma)
+      }
     }
   })
   await t.test('C4 của SCB',()=>{
