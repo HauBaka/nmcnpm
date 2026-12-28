@@ -32,7 +32,7 @@ export const de26h1Slides = [
                 ['I.2 · Đặc trưng, mạnh, yếu TDD', 'Bài 9 · Kiểm thử & Bài 10'],
                 ['I.3 · Sơ đồ & đặc điểm V-Model', 'Bài 9 · Kiểm thử'],
                 ['I.4 · Performance vs Stress testing', 'Bài 9 · Kiểm thử'],
-                ['Phần III · AI Agent & Junior Dev', 'Ôn ở Phần 2 của bài Luyện đề'],
+                ['Phần III · AI Agent & Junior Dev', 'Xem phần Tự đánh giá cuối bài này'],
               ]}
             />
           </div>

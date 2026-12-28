@@ -29,7 +29,7 @@ export const de24h1Slides = [
                 ['I.1b · Đặc điểm, ưu nhược điểm Scrum', 'Bài 10 · Phương pháp linh hoạt'],
                 ['I.2a · Mô tả mô hình V-Model', 'Bài 9 · Kiểm thử'],
                 ['I.2b · Các pha trong quy trình kiểm thử', 'Bài 9 · Kiểm thử'],
-                ['Phần III · Thành viên & thành phẩm đồ án', 'Ôn ở Phần 2 của bài Luyện đề'],
+                ['Phần III · Thành viên & thành phẩm đồ án', 'Xem phần Tự đánh giá cuối bài này'],
               ]}
             />
           </div>

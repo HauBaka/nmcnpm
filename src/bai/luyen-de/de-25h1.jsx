@@ -32,7 +32,7 @@ export const de25h1Slides = [
                 ['25h1-tn · I.1a, I.1b (Hoạt động quy trình & khó khăn)', 'Bài 2 · Quy trình phần mềm'],
                 ['Cả 2 đề · I.2a (NFR ảnh hưởng kiến trúc)', 'Bài 6 · Thiết kế kiến trúc'],
                 ['25h1 · I.2b (Kiến trúc phân tầng)', 'Bài 6 · Thiết kế kiến trúc'],
-                ['Phần III · Đồ án / Seminar', 'Ôn ở Phần 2 của bài Luyện đề'],
+                ['Phần III · Đồ án / Seminar', 'Xem phần Tự đánh giá cuối bài này'],
               ]}
             />
           </div>
@@ -210,48 +210,48 @@ export const de25h1Slides = [
   },
   {
     id: 'de-25h1-ke-hoach',
-    ten: 'Đề 25h1 (riêng) · II.1: Lập kế hoạch nhân sự, thời gian và chi phí',
-    nguon: 'Đề thi 25h1, câu II.1 (1,5 điểm) · Bài 3 Quản lý dự án',
+    ten: 'Đề 25h1 (riêng) · II.1: Tóm tắt kế hoạch 5 người, 12 tuần và 391 triệu',
+    nguon: 'Đề thi 25h1, câu II.1 (1,5 điểm) · Khớp bài mẫu ở Bài 3 Quản lý dự án',
     thi: ['25h1/II.1'],
     buoc: 2,
     noiDung: (
       <div className="ld-cot ld-bang-gon">
         <p className="ld-ghi-chu">
-          Lời giải gợi ý. Giả định: nhóm 5 người làm trong <strong>12 tuần (3 tháng)</strong> theo Scrum (mỗi sprint 2 tuần), mức lương tham khảo lập trình viên junior tại Việt Nam.
+          Lời giải gợi ý (khớp hoàn toàn với bảng chi tiết và biểu đồ Gantt ở <a href="#/quan-ly">Bài 3 · Quản lý dự án</a>). Giả định: nhóm 5 người làm trong <strong>12 tuần (3 tháng, 15 man-month)</strong>.
         </p>
 
         <div className="ld-luoi ld-bang-kh">
           <SoSanh
-            cot={['Vai trò (Nhân sự)', 'Thời gian', 'Chi phí ước tính']}
+            cot={['Khoản mục (5 người · 3 tháng)', 'Khối lượng', 'Thành tiền']}
             hang={[
-              ['1 PM / BA', '3 tháng', '36 triệu (12 tr/tháng)'],
-              ['1 Frontend Web', '3 tháng', '30 triệu (10 tr/tháng)'],
-              ['2 Backend & tích hợp LLM', '3 tháng', '72 triệu (12 tr/người)'],
-              ['1 UI/UX & Tester', '2 tháng', '18 triệu (9 tr/tháng)'],
-              { b: 2, o: ['Hạ tầng & Google LLM API', '3 tháng', '14 triệu'] },
-              { b: 2, o: ['Dự phòng rủi ro (~15%)', 'Toàn dự án', '25 triệu · Tổng: 195 triệu'] },
+              ['1 PM kiêm BA (25 tr/tháng)', '3 man-month', '75 triệu'],
+              ['2 Backend & tích hợp AI (22 tr/tháng)', '6 man-month', '132 triệu'],
+              ['1 Frontend Web (20 tr/tháng)', '3 man-month', '60 triệu'],
+              ['1 Tester / QA (18 tr/tháng)', '3 man-month', '54 triệu'],
+              { b: 2, o: ['Cloud, tên miền, SSL & API LLM Google', '3 tháng', '19 triệu'] },
+              { b: 2, o: ['Dự phòng rủi ro (15% trên 340 tr)', 'Toàn dự án', '51 tr · Tổng: 391 tr'] },
             ]}
           />
 
           <Buoc n={2}>
             <div className="ld-cot">
               <div className="ld-hop">
-                <h3>Lộ trình 12 tuần (4 mốc chính)</h3>
+                <h3>Sáu mốc thời gian trong 12 tuần</h3>
                 <p>
-                  <strong>Tuần 1–2:</strong> Khảo sát yêu cầu, vẽ wireframe, chốt đặc tả.
+                  <strong>T1–2:</strong> Khởi động, phân tích yêu cầu. <strong>T3–4:</strong> Thiết kế kiến trúc, CSDL, UI.
                 </p>
                 <p>
-                  <strong>Tuần 3–4:</strong> Thiết kế kiến trúc, CSDL, thử nghiệm API Google LLM.
+                  <strong>T5–7:</strong> Cài đặt lõi (sổ tay, nạp nguồn). <strong>T7–9:</strong> Tích hợp LLM Google, chat, mời bạn.
                 </p>
                 <p>
-                  <strong>Tuần 5–9:</strong> Lập trình lần lượt: tài khoản & sổ tay → nạp nguồn & tóm tắt → chat & chia sẻ → mời nhóm & thống kê.
+                  <strong>T9–11:</strong> Kiểm thử tích hợp, sửa lỗi. <strong>T12:</strong> Triển khai, tài liệu, bàn giao.
                 </p>
-                <p>
-                  <strong>Tuần 10–12:</strong> Kiểm thử hệ thống, sửa lỗi, triển khai và bàn giao.
+                <p className="ld-ghi-chu" style={{ marginTop: 6 }}>
+                  Xem đủ bảng đơn giá man-month và biểu đồ Gantt ở <a href="#/quan-ly">Bài 3 · Quản lý dự án</a>.
                 </p>
               </div>
               <div className="ld-loi">
-                <strong>Hay mất điểm:</strong> Chỉ liệt kê 3 gạch đầu dòng không có số, quên <Thi>chi phí API LLM / máy chủ</Thi> hoặc quên <Thi>khoản dự phòng rủi ro</Thi>.
+                <strong>Hay mất điểm:</strong> Quên <Thi>chi phí Cloud / API LLM</Thi> hoặc quên <Thi>dự phòng rủi ro 10–20%</Thi>.
               </div>
             </div>
           </Buoc>
