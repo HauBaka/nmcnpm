@@ -27,17 +27,17 @@ export function ThacNuoc() {
     </div>
     <div>
       <p>Nhóm chốt luật hoàn cọc từ đầu. Theo mô hình thác nước (Waterfall), <Thi>xong pha trước mới sang pha sau</Thi>.</p>
-      {b===1?<Nho>Theo dòng xanh từ yêu cầu đến vận hành. Nếu đến pha tích hợp mới biết luật huỷ bị sai thì sao?</Nho>:
-        <p className="loi">Đến pha 4 mới phát hiện huỷ trước đúng 24 giờ phải hoàn 80% cọc. Nhóm phải sửa từ đặc tả rồi thử lại.</p>}
+      {b===1?<Nho>Dòng xanh đi từ yêu cầu đến vận hành. Nếu đến lúc ghép các phần lại, nhóm mới phát hiện đã hiểu sai luật hoàn cọc thì sao?</Nho>:
+        <p className="loi">Đến pha 4, Hậu mới thấy khách huỷ trước đúng 24 giờ phải được hoàn 80% tiền cọc. Dòng đỏ chỉ những việc nhóm phải làm lại, từ sửa đặc tả đến kiểm thử.</p>}
     </div>
   </div>
 }
 
 const khu = [
-  ['Chốt mục tiêu','Một khung giờ chỉ có một người đặt. So sánh các cách khoá sân, với giới hạn giữ chỗ 10 phút.'],
-  ['Giảm rủi ro','Thử bản mẫu, mô phỏng hai khách cùng bấm giữ chỗ. Chỉ một người được giữ sân.'],
-  ['Phát triển và thẩm định','Chọn cách phát triển phù hợp. Làm chức năng giữ chỗ rồi kiểm tra với chủ sân.'],
-  ['Lập kế hoạch','Duyệt kết quả. Nếu còn rủi ro, lên kế hoạch tích hợp và kiểm thử ở vòng sau.'],
+  ['Chốt mục tiêu','Nhóm cần đảm bảo chỉ một khách giữ được sân. Tuân so sánh các cách khoá khung giờ trong tối đa 10 phút.'],
+  ['Giảm rủi ro','Tuân dùng bản mẫu để mô phỏng hai khách cùng bấm giữ chỗ. Nếu cả hai đều thành công, cách khoá này chưa đạt.'],
+  ['Phát triển và thẩm định','Nhóm chọn cách phát triển phù hợp, viết chức năng giữ chỗ rồi mời chủ sân kiểm tra kết quả.'],
+  ['Lập kế hoạch','Nhóm xem lại kết quả và lên kế hoạch cho vòng sau. Chẳng hạn, chuyện gì xảy ra nếu khách cọc đúng lúc hết hạn giữ chỗ?'],
 ]
 function cung(i) {
   return Array.from({length:41},(_,j)=>{
@@ -55,10 +55,10 @@ export function XoanOc() {
         {['1. Mục tiêu','2. Rủi ro','3. Phát triển','4. Kế hoạch'].map((s,i)=>
           <text key={s} x={[94,430,430,94][i]} y={i<2?28:346} fill={b===i+1?'var(--xanh)':'currentColor'} fontWeight="700">{s}</text>)}
         {Array.from({length:b===5?8:b},(_,i)=><g key={i}>
-          <path d={cung(i)} pathLength="1" fill="none" stroke={i<4?'var(--xanh)':'var(--nuoc)'}
+          <path d={cung(i)} pathLength="1" fill="none" stroke={i>=4||b<5?'var(--xanh)':'var(--net)'}
             strokeWidth="5" className="phan-tu" style={{animationDelay:Math.max(0,i-4)*.6+'s'}}/>
         </g>)}
-        <circle r="6" fill="currentColor" className="cham-chay" key={b}>
+        <circle r="6" fill="var(--xanh)" className="cham-chay" key={b}>
           <animateMotion dur={b===5?'2.4s':'.6s'} fill="freeze" path={b===5?[4,5,6,7].map(cung).join(' '):cung(b-1)}/>
         </circle>
       </svg>
@@ -66,7 +66,7 @@ export function XoanOc() {
     <div>
       <p>Hai khách cùng đặt sân lúc 19 giờ. Theo mô hình xoắn ốc Boehm (spiral model), nhóm xử lý nguy cơ trùng lịch thế nào?</p>
       {b<=4?<div className="vi-du"><strong>{b}. {khu[b-1][0]}</strong>{khu[b-1][1]}</div>:
-        <Nho>Mỗi vòng là một pha. Rủi ro còn lại quyết định pha kế tiếp.</Nho>}
+        <Nho>Mỗi vòng là một pha. Các pha không cố định từ đầu. Sau mỗi vòng, nhóm chọn việc tiếp theo dựa trên rủi ro còn lại.</Nho>}
     </div>
   </div>
 }
@@ -94,14 +94,16 @@ export function KhoiLuong() {
           <text y="-5">{s}</text>
           <path d="M205 0H685" stroke="var(--ke)"/>
           {b>=1+Math.floor(i/3) && <path className="khoi" d={'M0 0 C'+d+' Z'} transform="translate(205 0) scale(1 -1)"
-            fill={['var(--xanh)','var(--nuoc)','var(--mo)'][Math.floor(i/3)]}/>}
+            fill={['var(--ink-2)','var(--nuoc)','var(--net)'][Math.floor(i/3)]}/>}
         </g>)}
       </svg>
     </div>
-    <div><p>Dải cao hơn nghĩa là nhiều việc hơn.</p>
-      <p>Use case mô tả nghiệp vụ, tác nhân, yêu cầu. Thiết kế gồm kiến trúc, thành phần, đối tượng và trình tự.</p>
-      <Buoc n={2}><p>Có thể sinh mã từ mô hình. Vừa lập trình vừa thử, rồi thử toàn hệ thống trước khi phát hành.</p></Buoc>
-      <Buoc n={3}><p>Ba dòng cuối là việc hỗ trợ.</p></Buoc>
+    <div>
+      <p>Mỗi hàng là một công việc. Dải màu càng cao ở pha nào, nhóm càng dành nhiều công sức cho việc đó trong pha ấy.</p>
+      {b===1 && <p>Nhóm dùng use case để mô tả công việc, người tham gia và yêu cầu. Khi thiết kế, nhóm vẽ kiến trúc, các thành phần, đối tượng và trình tự trao đổi giữa chúng.</p>}
+      {b===2 && <p>Nhóm có thể sinh mã từ mô hình rồi ghép các phần thành hệ con. Nhóm vừa lập trình vừa kiểm thử, sau đó thử toàn hệ thống trước khi phát hành và cài đặt.</p>}
+      <Buoc n={3}><p>Chẳng hạn, nhóm bắt đầu kiểm thử từ sớm, dành nhiều công nhất ở pha xây dựng và tiếp tục thử khi triển khai.</p></Buoc>
+      <Buoc n={3}><p>RUP gọi cách xem dự án theo từng công việc là góc nhìn tĩnh (static perspective). Ba hàng cuối là các việc hỗ trợ.</p></Buoc>
     </div>
   </div>
 }
