@@ -188,7 +188,13 @@ function MayChieu({bai,viTri,batDau}) {
     }} onTouchEnd={vuot}>
       <div className="tieu-de">
         <h1>{slide.ten}</h1>
-        {!!ma.length && <aside>{ma.map(c=><button key={c} onClick={()=>mo(c)}><mark>{c.replace('/',' · ')}</mark></button>)}</aside>}
+        {!!ma.length && <aside>
+          {ma.slice(0,3).map(c=><button key={c} onClick={()=>mo(c)}><mark>{c.replace('/',' · ')}</mark></button>)}
+          {ma.length>3 && <div className="them-de">
+            <button type="button" aria-label={`Xem thêm ${ma.length-3} mã đề`}><mark>+{ma.length-3}</mark></button>
+            <div className="ds-them">{ma.map(c=><button key={c} onClick={()=>mo(c)}><mark>{c.replace('/',' · ')}</mark></button>)}</div>
+          </div>}
+        </aside>}
       </div>
       <div className="noi-dung"><BuocHienTai.Provider value={b}>{slide.noiDung}</BuocHienTai.Provider></div>
       <div className="nguon">{slide.nguon}</div>
