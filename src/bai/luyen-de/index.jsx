@@ -1,5 +1,6 @@
 import './luyen-de.css'
 import { moDauSlides } from './mo-dau'
+import { de26h1Slides } from './de-26h1'
 
 export default {
   id: 'luyen-de',
@@ -8,5 +9,6 @@ export default {
   tomTat: 'Cấu trúc đề 90 phút và lời giải gợi ý phần thực hành của các đề thật.',
   slides: [
     ...moDauSlides,
+    ...de26h1Slides,
   ],
 }
