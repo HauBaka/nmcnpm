@@ -142,4 +142,3 @@ export default {
  'Khách có 38.999đ, đơn cần cọc 39.000đ. Trước khi nhìn đáp án, hãy tự viết kết quả mong đợi, chỉ ra mức thử phù hợp rồi giải thích tại sao một phép thử hàm vẫn chưa đủ để giao SCB cho chủ sân.',
  [['Đơn vị','Hàm kiểm tra số dư phải trả về thiếu tiền.'],['Tích hợp','Ví và đơn giữ nguyên, không có giao dịch.'],['Người dùng','Khách hiểu lý do bị từ chối và biết đơn còn chờ cọc.']])
  ]}
-

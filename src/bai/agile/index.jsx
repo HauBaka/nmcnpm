@@ -151,4 +151,3 @@ export default {
  'Nếu thi hỏi nguyên lý Agile, nhớ năm cách làm từ khách tham gia đến giữ đơn giản. Nếu hỏi XP, giải thích từng kỹ thuật bằng một thao tác cụ thể. Với Scrum, hãy lần theo thẻ việc và chỉ ra ai quyết định ở từng bước.',
  [['Agile','Khách thử giữ chỗ và yêu cầu xem thời gian còn lại.'],['Scrum','PO xếp ưu tiên. Nhóm chọn việc, làm và trình diễn cuối sprint.'],['XP','Hai người viết test trước, ghép mã và chạy lại mọi ca.']])
  ]}
-
