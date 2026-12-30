@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { statSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { createServer } from 'vite'
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
@@ -30,10 +32,21 @@ test('Bài giảng', async t => {
   for (const bai of baiHoc) {
     assert.match(bai.id,slug)
     assert.ok(bai.slides.length)
+    if (bai.video) {
+      await t.test(bai.id+'/video',()=>{
+        assert.ok(bai.video.tep?.trim(),'Thiếu video.tep')
+        assert.ok(Number.isFinite(bai.video.phut) && bai.video.phut>0,'Thiếu video.phut')
+        const tep = resolve('public', bai.video.tep)
+        const info = statSync(tep)
+        assert.ok(info.isFile(),'Không phải tệp video')
+        assert.ok(info.size>0 && info.size < 95*1024*1024,'Video vượt quá 95 MB')
+      })
+    }
     const ma = new Set()
     for (const s of bai.slides) {
       await t.test(bai.id+'/'+s.id,()=>{
         assert.match(s.id,slug)
+        assert.notEqual(s.id,'video','Không dùng mã slide video')
         assert.ok(!ma.has(s.id),'Trùng mã slide')
         ma.add(s.id)
         assert.ok(s.nguon?.trim())

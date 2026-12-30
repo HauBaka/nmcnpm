@@ -25,7 +25,7 @@
 }
 @supports (corner-shape:squircle) {
   :root { --r:12px; --r2:26px }
-  button, dialog, .plate, .vi-du, .hoi, .bai, .so-sanh, nav a, #danh-sach-de, #danh-sach-de a, .lua-chon { corner-shape:squircle }
+  button, dialog, .plate, .vi-du, .hoi, .bai, .so-sanh, nav a, #danh-sach-de, #danh-sach-de a, .lua-chon, .nut-dau, .nut-video, a.lui, a.tiep, .loi-video { corner-shape:squircle }
 }
 body,h1,h2,h3,p,ol { margin:0; min-width:0 }
 h1,h2,h3 { font-weight:600; line-height:1.28; letter-spacing:-.015em; text-wrap:balance }
@@ -35,8 +35,8 @@ p+p { margin-top:.68em }
 small,kbd { font-size:15px; color:var(--ink-2) }
 strong,b { font-weight:600 }
 a,button { cursor:pointer; color:inherit; font:inherit; text-underline-offset:3px; transition:background-color .15s var(--glide),color .15s var(--glide),border-color .15s var(--glide) }
-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--h); padding:0 12px; border:1px solid transparent; border-radius:var(--r); background:none; font-weight:500; line-height:1.3; -webkit-tap-highlight-color:transparent }
-button:hover:not(:disabled),nav a:hover { background:var(--hover) }
+button, .nut-dau, .lui, .tiep { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:var(--h); padding:0 12px; border:1px solid transparent; border-radius:var(--r); background:none; font-weight:500; line-height:1.3; text-decoration:none; -webkit-tap-highlight-color:transparent }
+button:hover:not(:disabled),nav a:hover,.nut-dau:hover { background:var(--hover) }
 button:active:not(:disabled) { transform:translateY(1px) }
 button:disabled { opacity:.42; cursor:default }
 :focus-visible { outline:2px solid var(--ink); outline-offset:2px }
@@ -87,6 +87,13 @@ ol { padding:0; list-style:none }
 .mo small { color:inherit; font-size:14px }
 a.bai { background:var(--on); color:var(--ink) }
 a.bai:hover b { text-decoration:underline }
+.bai.co-video { position:relative; background:var(--on); color:var(--ink) }
+.bai.co-video .mo-slide { flex:1; display:flex; align-items:center; gap:14px; text-decoration:none; min-width:0 }
+.bai.co-video .mo-slide::after { content:''; position:absolute; inset:0 }
+.bai.co-video:has(.mo-slide:hover) b { text-decoration:underline }
+.nut-video { position:relative; z-index:1; display:inline-flex; align-items:center; gap:5px; padding:2px 9px; border:1px solid var(--edge); border-radius:var(--r); background:var(--card); color:var(--ink-2); font-size:14px; font-weight:500; text-decoration:none; white-space:nowrap; flex:none }
+.nut-video:hover { background:var(--hover); color:var(--ink); border-color:var(--ink-2) }
+.nut-video svg { width:13px; height:13px; fill:currentColor }
 .tan-suat { display:grid; grid-template-columns:1fr 27% 24px; width:100%; gap:12px; padding:4px 12px; color:var(--ink-2); text-align:left; min-height:36px; font-weight:400 }
 .tan-suat span:nth-child(2),.tien-do { background:var(--on); height:7px; border-radius:5px; overflow:hidden }
 .tan-suat i,.tien-do i { display:block; height:100%; border-radius:inherit; background:var(--ink-2) }
@@ -127,6 +134,12 @@ nav a { font-size:17px; color:var(--ink-2); line-height:1.5; text-decoration:non
 nav [aria-current] { background:var(--on); color:var(--ink); font-weight:500 }
 
 .may-chieu { min-height:100dvh; display:grid; grid-template-rows:auto 1fr auto; grid-template-columns:minmax(0,1fr) }
+.xem-video { height:100dvh; display:grid; grid-template-rows:auto 1fr auto; grid-template-columns:minmax(0,1fr); overflow:hidden }
+.xem-video main { min-height:0; display:grid; place-items:center; padding:12px 5%; overflow:hidden }
+.xem-video video { width:min(100%,calc((100dvh - 146px) * 16 / 9)); max-width:100%; max-height:100%; aspect-ratio:16 / 9; object-fit:contain; border-radius:var(--r); background:var(--tray) }
+.xem-video video:focus { outline:none }
+.xem-video footer { justify-content:center; gap:12px }
+.loi-video { display:flex; flex-direction:column; align-items:center; gap:14px; padding:24px 32px; background:var(--card); border:1px solid var(--edge); border-radius:var(--r2); color:var(--ink-2); text-align:center }
 [data-slide] { width:min(90%,1280px); margin:0 auto; display:flex; flex-direction:column; padding:10px 0; gap:12px }
 .tieu-de { min-height:96px }
 .tieu-de h1 { min-width:0 }
@@ -227,8 +240,8 @@ kbd { background:var(--field); border:1px solid var(--edge); border-radius:5px; 
   .dau,footer { gap:5px; padding:0 14px }
   .dau { min-height:58px }
   .logo { font-size:17px }
-  .may-chieu .logo span,.dau button span,.tien-do,kbd { display:none }
-  .dau button { padding:8px }
+  .may-chieu .logo span,.dau button span,.dau .nut-dau span,.tien-do,kbd { display:none }
+  .dau button,.dau .nut-dau { padding:8px }
   .bia { margin:24px 0 }
   .bia h1,h1 { font-size:30px }
   h2 { font-size:23px }

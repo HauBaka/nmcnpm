@@ -12,6 +12,7 @@ for (const de of DE_THI) {
 }
 
 export const link = (bai, slide = bai.slides[0]) => '#/' + bai.id + '/' + slide.id
+export const linkVideo = bai => '#/' + bai.id + '/video'
 for (const bai of baiHoc) {
   for (const s of bai.slides) {
     for (const ma of s.thi ?? []) {
