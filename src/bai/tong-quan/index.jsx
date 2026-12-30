@@ -19,6 +19,7 @@ export default {
   so: 1,
   ten: 'Tổng quan CNPM',
   tomTat: 'Vì sao viết mã chạy được vẫn chưa đủ để tạo ra phần mềm dùng lâu dài, và ai làm gì trong một dự án.',
+  video: { tep: 'video/tong-quan.mp4', phut: 6 },
   slides: [
     {
       id: 'mo-dau',
