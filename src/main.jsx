@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './so-tay.css'
 import { BuocHienTai } from './khung'
 import { DE_THI } from './du-lieu/de-thi'
-import { baiHoc, mucLuc, chuDe, cauHoi, link } from './danh-muc'
+import { baiHoc, mucLuc, chuDe, cauHoi, link, linkVideo } from './danh-muc'
 
 window.__slides = Object.fromEntries(baiHoc.map(b=>[b.id,b.slides.map(s=>s.id)]))
 const so = n => String(n).padStart(2,'0')
@@ -14,6 +14,7 @@ const icon = {
   lon:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
   muc:'M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5',
   trai:'M20 12H4m7-7-7 7 7 7', phai:'M4 12h16m-7-7 7 7-7 7', dong:'M5 5l14 14M5 19 19 5',
+  play:'M7 5l12 7-12 7z',
 }
 function BieuTuong({id}) {
   return <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -97,6 +98,12 @@ function TrangChu() {
       <div className="hai-cot">
         <Nhom ten="Mục lục 11 bài" phu="Số đề">
           <ol>{mucLuc.map(({ten,so:n,bai,soDe})=>{
+            if (bai?.video) return <li key={n}><div className="bai co-video">
+              <a className="mo-slide" href={link(bai)} title={bai.tomTat}><span>{so(n)}</span><b>{ten}</b></a>
+              <a className="nut-video" href={linkVideo(bai)} aria-label={`Xem video bài ${n}, ${bai.video.phut} phút`}>
+                <BieuTuong id="play"/><span>{bai.video.phut} phút</span></a>
+              <BieuTuong id="phai"/><span>{soDe} đề</span>
+            </div></li>
             const muc=<><span>{so(n)}</span><b>{ten}</b>
               {bai?<BieuTuong id="phai"/>:<small>đang soạn</small>}<span>{soDe} đề</span></>
             return <li key={n}>{bai?<a className="bai" href={link(bai)} title={bai.tomTat}>{muc}</a>:<div className="bai mo">{muc}</div>}</li>
@@ -179,6 +186,7 @@ function MayChieu({bai,viTri,batDau}) {
   const nhan = het?'Trang chủ':b<cuoi?'Tiếp':'Trang sau'
   return <div className="may-chieu">
     <Dau><span className="chuong">Bài {bai.so} · {bai.ten}</span>
+      {bai.video && <a className="nut-dau" href={linkVideo(bai)} title="Xem video" aria-label="Xem video"><BieuTuong id="play"/><span>Video</span></a>}
       <button title="Mục lục (M)" aria-label="Mục lục (M)" onClick={()=>mo('muc')}><BieuTuong id="muc"/><span>Mục lục</span></button>
       <Nut id="lon" ten="Toàn màn hình (F)" onClick={toanMan}/>
     </Dau>
@@ -215,9 +223,36 @@ function MayChieu({bai,viTri,batDau}) {
   </div>
 }
 
+function XemVideo({bai}) {
+  const [loi,datLoi] = useState(false)
+  const ref = useRef()
+  const tiep = baiHoc.find(b=>b.so>bai.so && b.video)
+  const src = import.meta.env.BASE_URL + bai.video.tep.replace(/^\/+/,'')
+  useEffect(()=>{
+    const v = ref.current
+    if (!v) return
+    v.focus({preventScroll:true})
+    v.play?.().catch(()=>{})
+  },[])
+  return <div className="xem-video">
+    <Dau><span className="chuong">Bài {bai.so} · {bai.ten}</span></Dau>
+    <main>
+      {loi ? <div className="loi-video">
+        <p>Không tải được video của bài này.</p>
+        <a className="tiep" href={link(bai)}>Mở slide</a>
+      </div> : <video ref={ref} controls autoPlay preload="metadata" playsInline src={src} onError={()=>datLoi(true)}/>}
+    </main>
+    <footer>
+      <a className="lui" href={link(bai)}>Mở slide</a>
+      {tiep && <a className="tiep" href={linkVideo(tiep)} title={`Bài ${tiep.so} · ${tiep.ten}`}>Video bài tiếp theo<BieuTuong id="phai"/></a>}
+    </footer>
+  </div>
+}
+
 function dinhVi() {
   const [,id,ma] = location.hash.split('/')
   const bai = baiHoc.find(b=>b.id===id)
+  if (bai && ma==='video' && bai.video) return {bai,video:true}
   return {bai,viTri:bai&&Math.max(0,bai.slides.findIndex(s=>s.id===ma)),de:id==='de-thi'&&DE_THI.find(d=>d.ma===ma)}
 }
 
@@ -240,11 +275,12 @@ function App() {
     window.addEventListener('hashchange',doi)
     return ()=>window.removeEventListener('hashchange',doi)
   },[])
-  const {bai,viTri,de,batDau}=trang
+  const {bai,viTri,de,batDau,video}=trang
   useEffect(()=>{
-    document.title=(bai?.slides[viTri]?.ten||de?.ten||'Sổ tay')+' · Nhập môn CNPM'
+    document.title=(video?`Video · ${bai.ten}`:bai?.slides[viTri]?.ten||de?.ten||'Sổ tay')+' · Nhập môn CNPM'
     window.scrollTo(0,0)
   },[trang])
+  if (video) return <XemVideo key={bai.id} bai={bai}/>
   if (viTri>=0) return <MayChieu key={bai.id+viTri} {...{bai,viTri,batDau}}/>
   if (de) return <DeThi de={de}/>
   return <TrangChu/>

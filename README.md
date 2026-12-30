@@ -33,4 +33,6 @@ Mỗi slide có đường dẫn riêng, chép trên thanh địa chỉ là gửi
 
 Mỗi bài nằm trong `src/bai/<mã-bài>/index.jsx` và tự hiện ra mục lục. Đề thi ở `src/du-lieu/de-thi.js`, thành phần dùng chung ở `src/khung/`. Chạy `npm test` trước khi gửi thay đổi.
 
+Để gắn video cho một bài, đặt tệp `.mp4` (dưới 95 MB) vào `public/video/` rồi thêm trường `video: { tep: 'video/<tên-tệp>.mp4', phut: <số phút> }` trong `src/bai/<mã-bài>/index.jsx`. Nút xem video sẽ tự hiện ở mục lục và trên thanh đầu của máy chiếu.
+
 Lời giải trong bài do nhóm tự soạn để ôn tập, không phải đáp án chính thức của môn.
